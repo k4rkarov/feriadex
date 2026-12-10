@@ -37,7 +37,8 @@
   cursor: pointer;
 }
 
-.btn:hover {
+.btn:hover,
+.btn:focus-visible {
   color: var(--accent);
 }
 
@@ -50,15 +51,28 @@
   stroke-linecap: round;
 }
 
-/* Hidden native input: only used to open the browser's picker. */
+/* Native date input stacked over the icon, invisible. By default clicks
+   pass through to the button (which calls showPicker()); on touch screens
+   (pointer: coarse) it takes the tap itself so the OS picker opens.
+   16px font stops iOS zooming. */
 .wrap .native {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-  border: 0;
+  top: 50%;
+  right: 0.2rem;
+  z-index: 1;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin: 0;
   padding: 0;
+  border: 0;
+  font-size: 16px;
+  opacity: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .wrap .native {
+    pointer-events: auto;
+  }
 }

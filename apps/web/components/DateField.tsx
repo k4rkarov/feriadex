@@ -52,6 +52,12 @@ export function DateField({
           if (!parseBrDate(text)) setText(brDate(value));
         }}
       />
+      {/* Two paths to the native picker, split by pointer type (CSS):
+          - mouse: this button calls showPicker() on the input below, which
+            lets clicks pass through;
+          - touch: the transparent input sits over the icon and takes the
+            tap itself — iOS Safari / some Android only open their picker
+            for a real tap on the input, never via showPicker(). */}
       <button
         type="button"
         className={s.btn}
@@ -60,7 +66,7 @@ export function DateField({
           try {
             picker.current?.showPicker?.();
           } catch {
-            // Picker unavailable (old browser / blocked) — typing still works.
+            // Unsupported — typing the date still works.
           }
         }}
       >
