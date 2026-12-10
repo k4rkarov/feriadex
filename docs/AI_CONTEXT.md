@@ -52,7 +52,7 @@ copy is pt-BR via the i18n layer.
 **v1 working (committed "v1 done").** Monorepo with a tested `packages/core`
 engine, `packages/holidays` (computed national/state/facultativo + baked
 cities/municipal), `packages/policies` (CLT + free), `packages/i18n`, and a full
-`apps/web` Next.js static-export UI. 60 tests green. Current snapshot +
+`apps/web` Next.js static-export UI. 85 tests green. Current snapshot +
 remaining work in `PROJECT_STATE.md`; latest changes in `SESSION_SUMMARY.md`.
 Run: `corepack pnpm test`, `corepack pnpm --filter web dev`.
 

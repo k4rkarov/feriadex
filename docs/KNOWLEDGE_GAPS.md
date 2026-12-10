@@ -88,9 +88,9 @@
   full *rest span* `[start − leadingFree, end + trailingFree]` (not just booked
   days), so no calendar day is ever counted as rest twice. Core `bestAssignment`
   (`bridge/overlap.ts`) picks one conflict-free window per period maximizing
-  summed rest; `CalendarView` seeds its selection from it, makes `Máx. possível`
-  the honest achievable total, and disables month options that would collide
-  with another period's current pick.
+  summed rest; `CalendarView` seeds its selection from it (the old
+  `Máx. possível` badge was later folded into `ResultHighlight`) and disables
+  month options that would collide with another period's current pick.
 - **G-A4 — Facultativos as a level.** Carnaval (seg/ter), Quarta de Cinzas and
   Corpus Christi are modeled as a 4th "facultativo" bucket, counted as days off
   by default (owner decision), each user-uncheckable. Strict-legal mode (only

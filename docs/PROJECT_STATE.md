@@ -1,61 +1,40 @@
 # PROJECT_STATE
 
 > Living snapshot of where Feriadex is. Update every working session.
-> Last updated: 2026-07-09.
+> Last updated: 2026-12-10.
 
 ## Phase
-**v1 UI complete (committed: "v1 done").** Engine + data + compliance + full
-front-end. 60 tests green; `next build` static export clean (~103 KB first load).
+**v1 live on GitHub Pages; UI refresh + hardening merged (2026-12-10).** Engine +
+data + compliance + full front-end. 85 tests green; typecheck + lint clean;
+`next build` static export clean.
 
 Working app (`apps/web`):
 - **Regime toggle** (CLT on/off = free), searchable accent-insensitive **state
   + city** dropdowns (`SearchSelect`), working-week picker, custom period
-  (`DateField`, always `DD/MM/AAAA`). Background: mesh gradient + dot grid.
-  Hero headline, Outfit font, warm `--warm` accent, `ResultHighlight` banner.
+  (`DateField`, always `DD/MM/AAAA`; native OS picker on touch).
+- **Look**: hero headline, Outfit font (`next/font`, self-hosted), blue accent +
+  warm `--warm` orange, background = mesh-gradient glows + faint tiled vacation
+  doodles; header "Como funciona" popover + law link + theme toggle.
 - **Holiday counter**, 4 levels — national / regional / municipal /
   **facultativo** — clickable to list dates; per-day checkboxes (+ "Todos" per
   category) to exclude days you'll work; facultativos carry a short description.
 - **Split**: CLT → all law-valid partitions ranked as tabs (`SchemeTabs`);
   free → block-stepper builder; **banco de horas** as an extra block.
 - **Result**: period tabs → best-window-per-month sub-tabs (grouped by year) →
-  colored month calendar (`CalendarView`), with `Dias extras` (red) and
-  `Máx. possível` (green) badges. Two-color numbers (férias azul / extra
-  vermelho).
+  colored month calendar (`CalendarView`), headed by `ResultHighlight`
+  ("+N dias de folga de graça", vacation vs rest days). Share link, Google
+  Calendar and .ics export buttons.
+- **Share/recents**: URL params (`uf, city, clt, dias, div, banco, de, ate,
+  sem, exc, ini`) — `ini` keeps the month chosen per period; every param is
+  validated (`lib/share.ts`), recents (localStorage, up to 8) show "Cidade/UF".
+- **Input bounds** (`lib/limits.ts`): ≤60 available/banco days, ≤5 free blocks,
+  window ≤2 years and forward — guards against tab freezes from crafted links.
 - Theme toggle (system default, slider), header law link (Lei 13.467/2017),
   footer + privacy page.
 
-Remaining: deploy (Epic I — GitHub Pages/CDN), share via URL (E4), shadcn
-polish (E5), eslint/CI (A2/A3), monetization (Epic J, deferred), overlap
-handling between periods (known gap). Monorepo tooling live. Three
-packages built and **fully tested (31 tests green, typecheck clean)**:
-- `@feriadex/core` — date utils, Computus (`easterSunday`), calendar, bridge
-  optimizer (`evaluateWindow`/`optimizeSingleBlock`), split validation +
-  greedy `solveSplit`.
-- `@feriadex/holidays` — BR national + movable holidays computed at runtime
-  (`brNationalHolidays`/`brProvider`), official vs optional tagged; **state
-  (estadual) holidays baked** from an open MIT dataset (see DATA_LICENSE.md) (MIT) via
-  `scripts/import-estadual.ts` → `brStateHolidays`/`brProviderFor` (coverage
-  through 2026). Municipal deferred (chunked/lazy in app).
-- `@feriadex/policies` — BR/CLT pack + RH presets, validated against the floor.
-
-- `@feriadex/i18n` — minimal `t()` + pt-BR catalog (next-intl/locale routing later).
-
-**App shell built** (`apps/web`): Next.js App Router, **static export**
-(`output: 'export'`, builds to `out/`, ~107 KB first load, prerendered pt-BR
-for SEO), Tailwind (shared preset) + CSS Modules + dark-mode tokens. Working
-UI (`features/optimizer`): pick state + vacation days → ranked windows; CLT
-preset dropdown → split plan. Wired to all four packages. No shadcn yet; no
-custom period/working-week/URL-share yet.
-
-Form now covers state, vacation days, working-week, custom period, include-
-optional, and the **custom split editor with live CLT validation** (the
-differentiator). **CLT Art. 134 §3** (no start within 2 days before a
-holiday/weekly rest) enforced via `allowStart` gate; toggle in the UI.
-Legal/RH rule → code mapping in `docs/COMPLIANCE.md`.
-
-Verified: `next build` clean, typecheck clean (all packages + web), **42 tests
-green**. Run tests: `corepack pnpm test`; run app: `corepack pnpm --filter web dev`
-(pnpm not global — use corepack).
+Run tests: `corepack pnpm test`; app: `corepack pnpm --filter web dev`
+(pnpm not global — use corepack). Session-by-session history lives in
+`SESSION_SUMMARY.md`.
 
 ## Repository contents
 - `README.md` — one-line product description.
@@ -120,12 +99,8 @@ ramp) + F2 export (Google Calendar link + .ics, full rest span, all periods
 bundled in one file) — see BACKLOG.md and SESSION_SUMMARY for detail.
 
 ## Next steps (in order)
-0. **`bestAssignment` is exponential in period count** (core/bridge/overlap.ts):
-   equal-size blocks defeat the branch-and-bound pruning (5 blocks ≈ 1s,
-   6 ≈ 11s, 7+ freezes). Capped at `MAX_BLOCKS = 5` in `apps/web/lib/limits.ts`;
-   fix with symmetry breaking (equal-length periods pick options in
-   non-decreasing order) or a DP over the timeline, then raise the cap.
-   Also fix the stale São Jorge assertion in `br-estadual.test.ts`.
+0. **E7 — make `bestAssignment` polynomial** (5+ equal blocks blow up; capped
+   at `MAX_BLOCKS = 5` meanwhile). See BACKLOG E7.
 1. **Polish** — shadcn components, empty/error states. (E5)
 2. **F3/F4** — compare scenarios side by side; profile presets (CLT/servidor/PJ).
 3. **Enrich municipal names** — replace generic "Feriado Municipal" entries

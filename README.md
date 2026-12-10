@@ -15,7 +15,8 @@ optimization runs in the browser.
 ## What it does
 
 - Pick a **work regime** (CLT toggle), **state** and **city** (searchable,
-  accent-insensitive dropdowns), your **working week**, and a **search period**.
+  accent-insensitive dropdowns), your **working week**, and a **search period**
+  (dates always `DD/MM/AAAA`, typed or via the native picker; up to 2 years).
 - See a live **holiday counter** — Nacionais · Estaduais · Municipais ·
   Facultativos — each clickable to list its dates; **uncheck any single day**
   you'll actually work so it stops counting as time off.
@@ -28,8 +29,12 @@ optimization runs in the browser.
   - **Banco de horas:** extra days placed as an additional optimized block.
 - Results as **period tabs**: each period offers the **best window per month**
   (grouped by year) as sub-tabs; picking one shows a **colored month calendar**
-  (Férias / Fim de semana / extra) with Início · Retorno · Extras · Total, plus
-  **Dias extras** and **Máx. possível** badges.
+  (Férias / Fim de semana / extra) with Início · Retorno · Extras · Total,
+  headed by a highlight card: **"+N dias de folga de graça"** and how many
+  vacation days turn into how many rest days.
+- **Share** the study as a link (keeps every input *and* the month chosen per
+  period), **export** to Google Calendar or `.ics`, and reopen **recent
+  studies** (saved locally, labelled "Cidade/UF").
 - Enforces **CLT Art. 134** (Lei 13.467/2017): ≤3 periods, one ≥14 / others ≥5,
   no start in the 2 days before a holiday/rest. Mapped in
   [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md).
@@ -57,10 +62,15 @@ Requires Node ≥ 20 and pnpm (this environment uses `corepack pnpm`).
 
 ```bash
 pnpm install              # install workspace deps
-pnpm test                 # run the test suite (vitest — 60 tests)
+pnpm test                 # run the test suite (vitest — 85 tests)
+pnpm lint                 # ESLint (incl. the no-inline-CSS guard)
 pnpm --filter web dev     # run the app at http://localhost:3000
 pnpm --filter web build   # static export → apps/web/out/
 ```
+
+> Don't run `build` while `dev` is running — both use `apps/web/.next` and the
+> dev server breaks ("Cannot find module './NNN.js'"). Stop dev, or
+> `rm -rf apps/web/.next` and restart it.
 
 Regenerate the baked city/municipal data (build-time, one-off):
 

@@ -703,6 +703,16 @@ project's documentation baseline.
 - Tab title "Feriadex – Multiplique suas férias" (`app.pageTitle`, also OG/Twitter).
 - Dot grid replaced by tiled vacation doodles (`components/Background.doodles.svg`,
   line art used as a CSS mask; colour/strength from `--doodle` token).
-- Known pre-existing failure: `packages/holidays/test/br-estadual.test.ts`
-  (São Jorge) expects the law in `name`; commit `c48f605` moved it to
-  `description`. Not fixed yet.
+- **Mobile date picker fix**: the calendar icon called `showPicker()` on a
+  hidden 1px `pointer-events:none` input — iOS Safari / some Android ignore
+  that, and the try/catch hid it. Now a transparent native date input sits
+  over the icon: on `pointer: coarse` it takes the tap (OS picker); otherwise
+  it lets clicks through to the icon button, which calls `showPicker()`
+  (a first version without the split made desktop clicks on the icon centre
+  land in the input's text area and do nothing). Verified desktop click +
+  mobile touch emulation on an isolated build.
+- Fixed the stale São Jorge assertion in `br-estadual.test.ts` (commit
+  `c48f605` had moved the law from `name` to `description`). 85/85 green.
+- Docs audit: README, AI_CONTEXT, PROJECT_STATE, ARCHITECTURE §4,
+  CONVENTIONS (fonts via `next/font`, colocated asset rule, limits home),
+  BACKLOG (E4 `ini`, new E7 `bestAssignment`), KNOWLEDGE_GAPS brought current.

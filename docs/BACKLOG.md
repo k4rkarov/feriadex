@@ -64,9 +64,11 @@
 - [x] `done` E1. Input form: regime toggle, searchable state + city, working-week, custom period, banco de horas, available-days.
 - [x] `done` E2. Split picker: preset dropdown **+ custom editor with live CLT validation** (`SplitEditor`) → `solveSplit`. (fulfils C6)
 - [x] `done` E3. Result view: **visual calendar** (`CalendarView`) per block with color legend + Início/Retorno/Extras/Total.
-- [x] `done` E4. Shareable study via URL-encoded state (readable params, hydration-safe restore) + localStorage recents (up to 8, saved on share, click-to-reapply, removable).
+- [x] `done` E4. Shareable study via URL-encoded state (readable params, hydration-safe restore; `ini` keeps the chosen month per period; all params validated/bounded) + localStorage recents (up to 8, saved on share, click-to-reapply, removable, labelled "Cidade/UF").
 - [ ] `wip`  E5. Design system: Tailwind preset + CSS Modules + tokens/dark mode **done**; shadcn/ui components **todo**.
 - [x] `done` E6. Static export (`output: 'export'`) building to `out/` (107 KB first load, prerendered). No `/api` (deferred). CDN deploy config **todo**.
+
+- [ ] `todo` E7. **Make `core` `bestAssignment` polynomial** (`bridge/overlap.ts`): equal-size periods defeat the branch-and-bound pruning (5 blocks ≈ 1s, 6 ≈ 11s, 7+ freezes). Symmetry-break equal-length periods or DP over the timeline; then raise `MAX_BLOCKS` in `apps/web/lib/limits.ts`.
 
 ## Epic F — Differentiator features (P2)
 - [x] `done` F1. Annual calendar efficiency heatmap, per period ("Ver mapa de

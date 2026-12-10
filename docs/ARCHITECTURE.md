@@ -62,11 +62,17 @@ feriadex/
 ├── apps/
 │   └── web/                     # Next.js static-export app (no server)
 │       ├── app/                 # layout, page, /politica-privacidade
-│       ├── components/          # shared: Header, Footer, ThemeToggle, Toggle,
-│       │                        #   InfoTip, SearchSelect (+ .module.css each)
+│       ├── components/          # shared: Header, Footer, Hero, HowItWorks,
+│       │                        #   ThemeToggle, Toggle, InfoTip, SearchSelect,
+│       │                        #   DateField, Background (+ .module.css each;
+│       │                        #   Background.doodles.svg colocated mask asset)
 │       ├── features/optimizer/  # Optimizer, SplitEditor, SchemeTabs,
-│       │                        #   CalendarView, HolidayCounter,
+│       │                        #   CalendarView, ResultHighlight, HolidayCounter,
+│       │                        #   HeatmapView, MonthGrid, RecentStudies,
 │       │                        #   WorkingWeekPicker, model.ts (+ CSS modules)
+│       ├── lib/                 # app-only helpers: share (URL ⇄ study), recents,
+│       │                        #   brDate, limits, fonts (next/font), calendarExport,
+│       │                        #   asset, site
 │       └── styles/globals.css   # reset + design-token variables + color-scheme
 ├── packages/
 │   ├── core/                    # PURE engine (no I/O, no deps)

@@ -26,9 +26,10 @@
 - When a component needs custom CSS beyond utilities, use a **colocated CSS
   Module**: `ComponentName.module.css` next to `ComponentName.tsx`. Import it;
   reference classes by name. One module per component that needs one.
-- **Global** styles (reset, CSS variables/design tokens, font faces) live only
+- **Global** styles (reset, CSS variables/design tokens, font-family) live only
   in `apps/web/styles/globals.css` and `packages/ui/src/styles/`. No component
-  defines globals.
+  defines globals. Font faces come from `next/font` in `apps/web/lib/fonts.ts`
+  (self-hosted at build), exposed as a CSS variable used by `globals.css`.
 - No magic values: colors, spacing, radii, breakpoints come from tokens, not
   hardcoded hex/px scattered in modules.
 
@@ -60,6 +61,9 @@
 | App-only helper | `apps/web/lib` |
 | Global CSS / tokens | `apps/web/styles/globals.css`, `packages/ui/src/styles` |
 | Custom component CSS | `<Component>.module.css` colocated |
+| Asset used only by one component's CSS (e.g. a mask SVG) | `<Component>.<name>.svg` colocated, referenced by relative `url()` (keeps the GitHub Pages basePath working) |
+| Shared static asset (logo, icon, data) | `apps/web/public/` (prefix paths with `lib/asset.ts`) |
+| Input bounds / limits for the UI | `apps/web/lib/limits.ts` |
 
 ## 6. Definition of done for a new file
 1. It lives in the correct home per §5.
