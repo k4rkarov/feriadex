@@ -112,7 +112,7 @@ export const ptBR = {
   "cal.legend.extra": "Fim de semana",
   "cal.legend.extraHoliday": "extra",
   "cal.optConflict": "Este mês se sobrepõe a outro período já escolhido",
-  "share.copy": "Copiar link",
+  "share.copy": "Compartilhar link do estudo",
   "share.copied": "Link copiado!",
   "recents.heading": "Estudos recentes",
   "recents.national": "Nacional",

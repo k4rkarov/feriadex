@@ -6,6 +6,8 @@ const MAX = 8;
 export interface RecentStudy {
   study: Study;
   savedAt: number;
+  /** City display name, captured at save time (city lists load per UF, async). */
+  cityName?: string;
 }
 
 function read(): RecentStudy[] {
@@ -49,7 +51,9 @@ export function loadRecents(): RecentStudy[] {
         excluded: p.excluded ?? [],
         picks: p.picks ?? [],
       };
-      return [{ savedAt: r.savedAt, study }];
+      const cityName =
+        study.city != null && typeof r.cityName === "string" ? r.cityName.slice(0, 100) : undefined;
+      return [{ savedAt: r.savedAt, study, cityName }];
     } catch {
       return [];
     }
@@ -57,10 +61,10 @@ export function loadRecents(): RecentStudy[] {
 }
 
 /** Save (bumping an identical existing entry to the front instead of duplicating it), capped at 8. */
-export function saveRecent(study: Study): RecentStudy[] {
+export function saveRecent(study: Study, cityName?: string): RecentStudy[] {
   const encoded = JSON.stringify(study);
   const list = read().filter((r) => JSON.stringify(r.study) !== encoded);
-  list.unshift({ study, savedAt: Date.now() });
+  list.unshift({ study, savedAt: Date.now(), cityName });
   const capped = list.slice(0, MAX);
   write(capped);
   return capped;

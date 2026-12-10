@@ -236,7 +236,7 @@ export function Optimizer() {
       excluded: [...excluded],
       picks,
     };
-    setRecents(saveRecent(study));
+    setRecents(saveRecent(study, cities.find((c) => c.ibge === cityIbge)?.name));
     const url = `${window.location.origin}${window.location.pathname}?${encodeStudy(study)}`;
     navigator.clipboard
       ?.writeText(url)

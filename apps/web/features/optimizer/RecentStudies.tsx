@@ -9,9 +9,13 @@ import s from "./RecentStudies.module.css";
 const stateName = (uf: string): string =>
   BR_STATES.find((st) => st.uf === uf)?.name ?? t("recents.national");
 
+/** "Recife/PE" when a city was chosen (and its name stored), else the state. */
+const placeName = (r: RecentStudy): string =>
+  r.cityName ? `${r.cityName}/${r.study.uf}` : stateName(r.study.uf);
+
 function label(r: RecentStudy): string {
   const { study } = r;
-  return `${stateName(study.uf)} · ${study.availableDays}d · ${brDate(study.from)}–${brDate(study.to)}`;
+  return `${placeName(r)} · ${study.availableDays}d · ${brDate(study.from)}–${brDate(study.to)}`;
 }
 
 export function RecentStudies({
