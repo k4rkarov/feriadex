@@ -37,29 +37,10 @@
   gap: 0.4rem;
 }
 
-.actionsRow,
-.badgesRow {
+.actionsRow {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-}
-
-.extrasBadge,
-.maxBadge {
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.extrasBadge {
-  background: #ef4444;
-}
-
-.maxBadge {
-  background: #16a34a;
+  gap: 0.5rem;
 }
 
 .period,
@@ -207,16 +188,29 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   border-radius: 999px;
-  background: transparent;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
   color: var(--accent);
   cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
 }
 
-.share:hover {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+.share svg {
+  width: 20px;
+  height: 20px;
+}
+
+.share:hover,
+.share:focus-visible {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 @media (max-width: 640px) {
@@ -225,8 +219,7 @@
     width: 100%;
     flex-direction: column;
   }
-  .actionsRow,
-  .badgesRow {
+  .actionsRow {
     width: 100%;
     justify-content: center;
   }

@@ -16,6 +16,7 @@ import { t, type MessageKey } from "@feriadex/i18n";
 import { brDate, type PeriodOptions } from "./model";
 import { Balloon, MonthGrid, MonthsRow, monthsBetween } from "./MonthGrid";
 import { HeatmapView } from "./HeatmapView";
+import { ResultHighlight } from "./ResultHighlight";
 import { downloadText, toGoogleCalendarUrl, toIcsText, type ExportEvent } from "../../lib/calendarExport";
 import s from "./CalendarView.module.css";
 
@@ -43,14 +44,20 @@ export function CalendarView({
   to,
   onShare,
   copied,
+  initialPicks,
+  onPicksApplied,
 }: {
   periods: PeriodOptions[];
   cal: Calendar;
   names: Map<string, string>;
   from: string;
   to: string;
-  onShare: () => void;
+  /** Receives the start date of the window chosen in each period. */
+  onShare: (picks: string[]) => void;
   copied: boolean;
+  /** Windows to select from a shared link / recent (start date per period). */
+  initialPicks?: string[] | null;
+  onPicksApplied?: () => void;
 }) {
   const [activePeriod, setActivePeriod] = useState(0);
   const [openDay, setOpenDay] = useState<string | null>(null);
@@ -73,6 +80,22 @@ export function CalendarView({
     setSel(assignment?.picks ?? periods.map(() => 0));
   }, [periods, assignment]);
 
+  // A restored study carries the months the user had picked. Apply them once
+  // they match the computed periods (results arrive in stages while the
+  // restored inputs settle); until then keep waiting. Declared after the
+  // reset above so it wins when both run.
+  useEffect(() => {
+    if (!initialPicks || initialPicks.length !== periods.length) return;
+    const idx = initialPicks.map((d, i) =>
+      periods[i]!.options.findIndex((o) => o.startDate === d),
+    );
+    if (idx.some((j) => j < 0)) return;
+    setActivePeriod(0);
+    setSel(idx);
+    onPicksApplied?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialPicks, periods]);
+
   const pi = Math.min(activePeriod, periods.length - 1);
   const period = periods[pi]!;
   const oi = Math.min(sel[pi] ?? 0, period.options.length - 1);
@@ -85,11 +108,6 @@ export function CalendarView({
       return next;
     });
 
-  // Best achievable total that all periods can hold at once (no overlap).
-  const maxTotal =
-    assignment?.total ??
-    periods.reduce((sum, p) => sum + (p.options[0]?.totalRestDays ?? 0), 0);
-
   // Windows currently chosen by the OTHER periods — options that overlap any of
   // them are unpickable (would double-book a day). Keeps the plan conflict-free.
   const otherSelected = periods
@@ -100,10 +118,19 @@ export function CalendarView({
     const w = p.options[Math.min(sel[i] ?? 0, p.options.length - 1)];
     return sum + (w ? extrasOf(w) : 0);
   }, 0);
+  const vacationDays = periods.reduce((sum, p) => sum + p.length, 0);
+  const restDays = periods.reduce((sum, p, i) => {
+    const w = p.options[Math.min(sel[i] ?? 0, p.options.length - 1)];
+    return sum + (w ? w.totalRestDays : 0);
+  }, 0);
 
   const eventTitle = (n: number) => `${t("export.eventTitle")} ${n}`;
   const exportGoogleCalendar = () => {
-    window.open(toGoogleCalendarUrl(toExportEvent(win, eventTitle(pi + 1))), "_blank");
+    window.open(
+      toGoogleCalendarUrl(toExportEvent(win, eventTitle(pi + 1))),
+      "_blank",
+      "noopener,noreferrer",
+    );
   };
   const exportIcs = () => {
     const events =
@@ -121,6 +148,7 @@ export function CalendarView({
 
   return (
     <div className={s.wrap}>
+      <ResultHighlight extras={diasExtras} vacationDays={vacationDays} restDays={restDays} />
       <div className={s.periodTabs}>
         {periods.map((p, i) => {
           const w = p.options[Math.min(sel[i] ?? 0, p.options.length - 1)]!;
@@ -144,7 +172,13 @@ export function CalendarView({
             <button
               type="button"
               className={s.share}
-              onClick={onShare}
+              onClick={() =>
+                onShare(
+                  periods.map(
+                    (p, i) => p.options[Math.min(sel[i] ?? 0, p.options.length - 1)]!.startDate,
+                  ),
+                )
+              }
               aria-label={t("share.copy")}
               title={copied ? t("share.copied") : t("share.copy")}
             >
@@ -187,14 +221,6 @@ export function CalendarView({
                 <path d="M4 19h16" />
               </svg>
             </button>
-          </span>
-          <span className={s.badgesRow}>
-            <span className={s.extrasBadge}>
-              {t("cal.extrasBadge")}: {diasExtras}
-            </span>
-            <span className={s.maxBadge}>
-              {t("cal.maxLabel")}: +{maxTotal}
-            </span>
           </span>
         </span>
       </div>

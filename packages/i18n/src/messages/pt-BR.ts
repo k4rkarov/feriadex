@@ -4,8 +4,22 @@ export const ptBR = {
   "app.tagline":
     "Planeje suas férias de forma inteligente: o Feriadex cruza os feriados nacionais, estaduais e municipais com os fins de semana e a lei da CLT para mostrar as melhores datas de emendar, descansar mais dias corridos e sacrificar menos dias úteis de trabalho.",
 
+  "hero.title": "Multiplicando dias de descanso",
+  "hero.subtitle":
+    "Descubra as melhores datas pra emendar feriados e fins de semana nas suas férias.",
+  "hero.more": "Como funciona",
+
+  "celebrate.day": "dia de folga de graça",
+  "celebrate.days": "dias de folga de graça",
+  "celebrate.emoji": "🎉",
+  "celebrate.none": "Nenhuma emenda nessas datas — tente outro mês.",
+  "celebrate.sub.a": "Tirando",
+  "celebrate.sub.b": "dias de férias, você descansa",
+  "celebrate.sub.c": "dias.",
+
   "header.lawInfo":
     "Regras CLT (Art. 134): até 3 períodos, um ≥14 dias, demais ≥5, e não iniciar 2 dias antes de feriado/folga. Clique para ler a lei.",
+  "common.close": "Fechar",
   "theme.toggle": "Alternar tema claro/escuro",
 
   "footer.privacy": "Política de privacidade",
@@ -27,6 +41,10 @@ export const ptBR = {
   "form.period": "Período de busca",
   "form.from": "De",
   "form.to": "Até",
+  "form.datePlaceholder": "DD/MM/AAAA",
+  "form.rangeReversed": "A data final precisa ser depois da inicial.",
+  "form.rangeTooLong": "Escolha um período de no máximo 2 anos.",
+  "form.openCalendar": "Abrir calendário",
   "form.includeOptional": "Considerar pontos facultativos (Carnaval, Corpus Christi)",
   "form.followClt": "Regime CLT",
   "form.followClt.info":
@@ -93,8 +111,6 @@ export const ptBR = {
   "cal.legend.vacation": "Férias",
   "cal.legend.extra": "Fim de semana",
   "cal.legend.extraHoliday": "extra",
-  "cal.maxLabel": "Máx. possível",
-  "cal.extrasBadge": "Dias extras",
   "cal.optConflict": "Este mês se sobrepõe a outro período já escolhido",
   "share.copy": "Copiar link",
   "share.copied": "Link copiado!",

@@ -34,11 +34,7 @@ export const plusYearsISO = (iso: string, n: number): string => {
   return d.toISOString().slice(0, 10);
 };
 
-/** `YYYY-MM-DD` → `DD/MM/YYYY`. */
-export const brDate = (iso: string): string => {
-  const [y, m, d] = iso.split("-");
-  return `${d}/${m}/${y}`;
-};
+export { brDate } from "../../lib/brDate";
 
 export interface HolidaySets {
   national: Holiday[];

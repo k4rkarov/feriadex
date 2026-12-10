@@ -640,3 +640,64 @@ project's documentation baseline.
   check (loads, no console/server errors) — not by actually clicking through
   them in a real browser. Recommended the user try it locally and report
   back before considering this fully done.
+
+## Session — 2026-12-10 — BR date input + modern background
+**Done**
+- **Date fields always `DD/MM/AAAA`.** Native `<input type="date">` renders in
+  the browser/OS locale (ignores `lang="pt-BR"`), so US users of the browser
+  saw `MM/DD/YYYY`. New `components/DateField` (masked text input + calendar
+  button that opens the native picker via `showPicker()`); emits ISO only for
+  complete, real dates. Helpers in `lib/brDate.ts` (`brDate`, `parseBrDate`,
+  `maskBrDate`, validated through core's `toUTC`/`toISO`) + 4 tests.
+  `model.ts` re-exports `brDate`. i18n: `form.datePlaceholder`, `form.openCalendar`.
+- **Background redesigned**: palms/sun/moon/clouds removed; now a mesh
+  gradient (two accent/violet glows) under a top-faded dot grid, pure CSS,
+  theme tokens `--dot`/`--glow-a`/`--glow-b` in `globals.css`. Dropped the
+  ESLint inline-style exception for `Background.tsx` (no longer needed).
+- **Less formal look**: `components/Hero` (short headline with accent→warm
+  gradient text + subtitle; the long `app.tagline` moved into a "Como
+  funciona?" `<details>`, still used for SEO metadata). **Outfit** font via
+  `next/font` (`lib/fonts.ts`, self-hosted at build — no runtime request).
+  New `--warm` token (orange `#f97316` / `#fb923c`); second background glow
+  is now warm. `features/optimizer/ResultHighlight` shows the gain big
+  ("+N dias de folga de graça 🎉" + vacation vs rest days) with a pop-in
+  animation (off under reduced motion); replaces the red "Dias extras" badge
+  (`cal.extrasBadge` removed).
+- Tweaks: hero title/subtitle smaller + `text-wrap: balance`; "Como
+  funciona?" moved to the header (`components/HowItWorks`, popover anchored to
+  the header actions row). "Máx. possível" badge removed (`cal.maxLabel`
+  dropped) — the `ResultHighlight` card covers it. Share / Google Calendar /
+  .ics buttons enlarged with tinted fill + border, solid accent on hover.
+- Site container widened `max-w-4xl` → `max-w-6xl` so the hero fits one
+  line on desktop (measured Outfit 800: title ≈ 21× font-size wide → title
+  `clamp(1.75rem, 4.4vw, 3rem)`); `text-wrap: balance` reverted. Checked via
+  headless-Chrome screenshots at 1440/1100/390px.
+- Hero spacing: one `--hero-space` (`clamp(2rem, 5vw, 3rem)`) drives top
+  padding, title↔subtitle gap and bottom padding (no card/border/background);
+  `text-box: trim-both cap alphabetic` removes line-height leading so the gaps
+  measure equal (Chrome: 51px desktop, 34px mobile).
+- Title emoji removed; "Como funciona" button gets an info icon (no "?").
+- **Review / hardening** (verified by loading crafted links in headless Chrome):
+  - `?de=foo` crashed the whole app ("Application error"); `?de=2026-13-45`
+    was accepted; `?de=1900-01-01&ate=9999-12-31` and `?dias=100000` froze the
+    tab (a shared link could hang whoever opened it). `parseStudy` now
+    validates every param (real ISO dates, known UF, bounded integers, capped
+    `exc`); stored recents go through the same parser; bounds live in
+    `apps/web/lib/limits.ts`. Optimizer refuses reversed or >2-year windows
+    with a pt-BR message; SplitEditor caps available days / banco / blocks.
+  - Free-mode with many blocks froze the tab (exponential `bestAssignment`) →
+    `MAX_BLOCKS = 5`; algorithmic fix logged in PROJECT_STATE next steps.
+  - `window.open` for Google Calendar now passes `noopener,noreferrer`;
+    `showPicker()` wrapped in try/catch.
+  - +5 `share.test.ts` tests (84 total; 1 pre-existing failure).
+- Container reverted to `max-w-4xl` (owner preferred the narrower sides).
+- **Shared link lost the chosen months.** Links only carried inputs, so on
+  open the app re-picked the automatic best assignment (e.g. P1 = Março
+  instead of the user's Agosto). New `ini` param = start date of the window
+  chosen per period (`Study.picks`, validated ISO, ≤ MAX_BLOCKS+1);
+  CalendarView applies it once the restored periods match, then clears it.
+  Also stored in recents. Verified end-to-end by driving Chrome via CDP
+  against the dev server (pick Ago/Fev → copy → reopen → Ago/Fev).
+- Known pre-existing failure: `packages/holidays/test/br-estadual.test.ts`
+  (São Jorge) expects the law in `name`; commit `c48f605` moved it to
+  `description`. Not fixed yet.

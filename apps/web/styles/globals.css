@@ -11,6 +11,10 @@
   --muted: #6b7280;
   --accent: #2563eb;
   --border: #e5e7eb;
+  --dot: rgba(37, 99, 235, 0.28);
+  --glow-a: rgba(37, 99, 235, 0.14);
+  --glow-b: rgba(249, 115, 22, 0.12);
+  --warm: #f97316;
 }
 
 /* System preference applies only when the user hasn't chosen explicitly. */
@@ -23,6 +27,10 @@
     --muted: #9aa1ac;
     --accent: #3b82f6;
     --border: #262b34;
+    --dot: rgba(255, 255, 255, 0.08);
+    --glow-a: rgba(59, 130, 246, 0.22);
+    --glow-b: rgba(251, 146, 60, 0.16);
+    --warm: #fb923c;
   }
 }
 
@@ -35,6 +43,10 @@
   --muted: #9aa1ac;
   --accent: #3b82f6;
   --border: #262b34;
+  --dot: rgba(255, 255, 255, 0.08);
+  --glow-a: rgba(59, 130, 246, 0.22);
+  --glow-b: rgba(251, 146, 60, 0.16);
+  --warm: #fb923c;
 }
 :root[data-theme="light"] {
   --bg: #f6f7f9;
@@ -43,6 +55,10 @@
   --muted: #6b7280;
   --accent: #2563eb;
   --border: #e5e7eb;
+  --dot: rgba(37, 99, 235, 0.28);
+  --glow-a: rgba(37, 99, 235, 0.14);
+  --glow-b: rgba(249, 115, 22, 0.12);
+  --warm: #f97316;
 }
 
 html {
@@ -56,4 +72,5 @@ body {
   overflow-x: hidden;
   background: var(--bg);
   color: var(--fg);
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }

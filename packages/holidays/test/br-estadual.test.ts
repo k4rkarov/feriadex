@@ -8,7 +8,8 @@ describe("brStateHolidays (computed, any year)", () => {
     expect(rj).toEqual([
       {
         date: "2027-04-23",
-        name: "Dia de São Jorge (Lei nº 5.198/2008)",
+        name: "Dia de São Jorge",
+        description: "Lei nº 5.198/2008",
         level: "regional",
         observance: "official",
       },

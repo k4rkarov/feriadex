@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { addDays, bestSplit, type WorkingWeek } from "@feriadex/core";
+import { addDays, bestSplit, diffDays, type WorkingWeek } from "@feriadex/core";
 import {
   brCities,
   holidayLists,
@@ -24,10 +24,12 @@ import {
 } from "./model";
 import { encodeStudy, parseStudy, type Study } from "../../lib/share";
 import { asset } from "../../lib/asset";
+import { MAX_RANGE_DAYS } from "../../lib/limits";
 import { loadRecents, removeRecent, saveRecent, type RecentStudy } from "../../lib/recents";
 import { InfoTip } from "../../components/InfoTip";
 import { Toggle } from "../../components/Toggle";
 import { SearchSelect } from "../../components/SearchSelect";
+import { DateField } from "../../components/DateField";
 import { WorkingWeekPicker } from "./WorkingWeekPicker";
 import { SplitEditor, type SplitInitial } from "./SplitEditor";
 import { HolidayCounter } from "./HolidayCounter";
@@ -51,6 +53,7 @@ export function Optimizer() {
   const [copied, setCopied] = useState(false);
   const [splitInitial, setSplitInitial] = useState<SplitInitial | null>(null);
   const [wantDiv, setWantDiv] = useState<number[] | null>(null);
+  const [wantPicks, setWantPicks] = useState<string[] | null>(null);
   const [recents, setRecents] = useState<RecentStudy[]>([]);
 
   // Apply a study (from the shared-link URL or a saved recent) to every
@@ -68,6 +71,7 @@ export function Optimizer() {
     if (p.excluded) setExcluded(new Set(p.excluded));
     appliedDiv.current = false;
     setWantDiv(p.div ?? null);
+    setWantPicks(p.picks?.length ? p.picks : null);
     setSplitInitial({
       availableDays: p.availableDays,
       periods: p.div?.length,
@@ -97,8 +101,19 @@ export function Optimizer() {
     };
   }, [uf]);
 
+  // Search window must run forward and stay bounded (a huge range would
+  // freeze the tab). Dates themselves are already validated by DateField /
+  // parseStudy.
+  const span = diffDays(to, from);
+  const rangeError =
+    span < 0 ? t("form.rangeReversed") : span > MAX_RANGE_DAYS ? t("form.rangeTooLong") : null;
+
   // Load holiday sets whenever state / city / period change.
   useEffect(() => {
+    if (rangeError) {
+      setSets(null);
+      return;
+    }
     let live = true;
     loadHolidays(uf, cityIbge, from, to).then((res) => {
       if (live) setSets(res);
@@ -106,7 +121,7 @@ export function Optimizer() {
     return () => {
       live = false;
     };
-  }, [uf, cityIbge, from, to]);
+  }, [uf, cityIbge, from, to, rangeError]);
 
   const lists = sets
     ? holidayLists(
@@ -203,7 +218,7 @@ export function Optimizer() {
     return m;
   }, [sets]);
 
-  const copyLink = () => {
+  const copyLink = (picks: string[]) => {
     const cur =
       schemeData?.schemes[
         Math.min(schemeIdx, (schemeData?.schemes.length ?? 1) - 1)
@@ -219,6 +234,7 @@ export function Optimizer() {
       to,
       week,
       excluded: [...excluded],
+      picks,
     };
     setRecents(saveRecent(study));
     const url = `${window.location.origin}${window.location.pathname}?${encodeStudy(study)}`;
@@ -318,11 +334,11 @@ export function Optimizer() {
         </div>
         <label className={s.field}>
           <span>{t("form.from")}</span>
-          <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+          <DateField value={from} onChange={setFrom} label={t("form.from")} />
         </label>
         <label className={s.field}>
           <span>{t("form.to")}</span>
-          <input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+          <DateField value={to} onChange={setTo} label={t("form.to")} />
         </label>
       </div>
 
@@ -343,6 +359,7 @@ export function Optimizer() {
           onSelectScheme={setSchemeIdx}
           initial={splitInitial ?? undefined}
         />
+        {rangeError && <p className={s.error}>{rangeError}</p>}
         {noFit && <p className={s.error}>{t("result.noFit")}</p>}
         {periods && schemeData && (
           <CalendarView
@@ -353,6 +370,8 @@ export function Optimizer() {
             to={to}
             onShare={copyLink}
             copied={copied}
+            initialPicks={wantPicks}
+            onPicksApplied={() => setWantPicks(null)}
           />
         )}
       </div>

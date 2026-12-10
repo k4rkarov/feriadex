@@ -1,4 +1,4 @@
-import type { Study } from "./share";
+import { encodeStudy, parseStudy, type Study } from "./share";
 
 const KEY = "feriadex:recents";
 const MAX = 8;
@@ -26,8 +26,34 @@ function write(list: RecentStudy[]): void {
   }
 }
 
+/**
+ * Stored studies are re-validated through the shared-link parser (storage can
+ * be stale or edited); entries that don't survive the round-trip are dropped.
+ */
 export function loadRecents(): RecentStudy[] {
-  return read();
+  return read().flatMap((r) => {
+    try {
+      if (typeof r?.savedAt !== "number") return [];
+      const p = parseStudy(encodeStudy(r.study));
+      if (!p.from || !p.to || p.availableDays === undefined || !p.week) return [];
+      const study: Study = {
+        uf: p.uf ?? "",
+        city: p.city ?? null,
+        clt: p.clt ?? true,
+        availableDays: p.availableDays,
+        div: p.div ?? [],
+        banco: p.banco ?? 0,
+        from: p.from,
+        to: p.to,
+        week: p.week,
+        excluded: p.excluded ?? [],
+        picks: p.picks ?? [],
+      };
+      return [{ savedAt: r.savedAt, study }];
+    } catch {
+      return [];
+    }
+  });
 }
 
 /** Save (bumping an identical existing entry to the front instead of duplicating it), capped at 8. */

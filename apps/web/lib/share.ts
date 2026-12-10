@@ -1,4 +1,7 @@
 import type { WorkingWeek } from "@feriadex/core";
+import { BR_STATES } from "@feriadex/holidays";
+import { isISODate } from "./brDate";
+import { MAX_AVAILABLE_DAYS, MAX_BANCO_DAYS, MAX_BLOCKS, MAX_EXCLUDED } from "./limits";
 
 /** A shareable study, encoded as readable query params. */
 export interface Study {
@@ -12,6 +15,7 @@ export interface Study {
   to: string;
   week: WorkingWeek;
   excluded: string[]; // holiday dates the user unchecked
+  picks: string[]; // start date of the window chosen in each period
 }
 
 const weekToStr = (w: WorkingWeek): string =>
@@ -35,27 +39,50 @@ export function encodeStudy(s: Study): string {
   p.set("ate", s.to);
   p.set("sem", weekToStr(s.week));
   if (s.excluded.length) p.set("exc", s.excluded.join(","));
+  if (s.picks?.length) p.set("ini", s.picks.join(","));
   return p.toString();
 }
 
-/** Parse whatever params are present; everything is optional. */
+const UFS = new Set(BR_STATES.map((s) => s.uf));
+
+/** Integer in [min, max], or undefined. */
+const intIn = (raw: string | null, min: number, max: number): number | undefined => {
+  if (raw == null || !/^\d+$/.test(raw)) return undefined;
+  const v = Number(raw);
+  return v >= min && v <= max ? v : undefined;
+};
+
+/**
+ * Parse whatever params are present; everything is optional. Untrusted input
+ * (shared links, stored recents): anything malformed or out of bounds is
+ * dropped, so the field keeps its default instead of crashing or hanging.
+ */
 export function parseStudy(qs: string): Partial<Study> {
   const p = new URLSearchParams(qs);
   const out: Partial<Study> = {};
-  const num = (k: string) => {
-    const v = Number(p.get(k));
-    return Number.isFinite(v) ? v : undefined;
-  };
-  if (p.has("uf")) out.uf = p.get("uf") ?? "";
-  if (p.has("city")) out.city = num("city") ?? null;
+  if (p.has("uf")) {
+    const uf = p.get("uf") ?? "";
+    if (uf === "" || UFS.has(uf)) out.uf = uf;
+  }
+  if (p.has("city")) out.city = intIn(p.get("city"), 1, 9_999_999) ?? null;
   if (p.has("clt")) out.clt = p.get("clt") === "1";
-  if (p.has("dias")) out.availableDays = num("dias");
-  if (p.has("div"))
-    out.div = p.get("div")!.split("-").map(Number).filter((n) => n > 0);
-  if (p.has("banco")) out.banco = num("banco");
-  if (p.has("de")) out.from = p.get("de") ?? undefined;
-  if (p.has("ate")) out.to = p.get("ate") ?? undefined;
+  if (p.has("dias")) out.availableDays = intIn(p.get("dias"), 1, MAX_AVAILABLE_DAYS);
+  if (p.has("div")) {
+    const div = p.get("div")!.split("-").map((n) => intIn(n, 1, MAX_AVAILABLE_DAYS));
+    if (div.length <= MAX_BLOCKS && div.every((n) => n !== undefined)) out.div = div as number[];
+  }
+  if (p.has("banco")) out.banco = intIn(p.get("banco"), 0, MAX_BANCO_DAYS);
+  const de = p.get("de");
+  if (de && isISODate(de)) out.from = de;
+  const ate = p.get("ate");
+  if (ate && isISODate(ate)) out.to = ate;
   if (p.has("sem")) out.week = strToWeek(p.get("sem")!);
-  if (p.has("exc")) out.excluded = p.get("exc")!.split(",").filter(Boolean);
+  if (p.has("exc"))
+    out.excluded = p.get("exc")!.split(",").filter(isISODate).slice(0, MAX_EXCLUDED);
+  if (p.has("ini")) {
+    const picks = p.get("ini")!.split(",");
+    // +1: the banco de horas block is an extra period.
+    if (picks.length <= MAX_BLOCKS + 1 && picks.every(isISODate)) out.picks = picks;
+  }
   return out;
 }

@@ -68,13 +68,6 @@
   color: var(--fg);
 }
 
-/* iOS date inputs have a fixed intrinsic width that overflows — reset it. */
-.field input[type="date"] {
-  -webkit-appearance: none;
-  appearance: none;
-  max-width: 100%;
-}
-
 .field select {
   padding-right: 1.9rem;
 }

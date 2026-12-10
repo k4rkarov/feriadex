@@ -5,6 +5,7 @@ import { Footer } from "../components/Footer";
 import { Background } from "../components/Background";
 import { asset } from "../lib/asset";
 import { SITE_URL } from "../lib/site";
+import { outfit } from "../lib/fonts";
 import "../styles/globals.css";
 
 const OG_IMAGE = `${SITE_URL}/images/icon.png`;
@@ -58,7 +59,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" className={outfit.variable} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <Background />

@@ -9,7 +9,9 @@ front-end. 60 tests green; `next build` static export clean (~103 KB first load)
 
 Working app (`apps/web`):
 - **Regime toggle** (CLT on/off = free), searchable accent-insensitive **state
-  + city** dropdowns (`SearchSelect`), working-week picker, custom period.
+  + city** dropdowns (`SearchSelect`), working-week picker, custom period
+  (`DateField`, always `DD/MM/AAAA`). Background: mesh gradient + dot grid.
+  Hero headline, Outfit font, warm `--warm` accent, `ResultHighlight` banner.
 - **Holiday counter**, 4 levels — national / regional / municipal /
   **facultativo** — clickable to list dates; per-day checkboxes (+ "Todos" per
   category) to exclude days you'll work; facultativos carry a short description.
@@ -118,6 +120,12 @@ ramp) + F2 export (Google Calendar link + .ics, full rest span, all periods
 bundled in one file) — see BACKLOG.md and SESSION_SUMMARY for detail.
 
 ## Next steps (in order)
+0. **`bestAssignment` is exponential in period count** (core/bridge/overlap.ts):
+   equal-size blocks defeat the branch-and-bound pruning (5 blocks ≈ 1s,
+   6 ≈ 11s, 7+ freezes). Capped at `MAX_BLOCKS = 5` in `apps/web/lib/limits.ts`;
+   fix with symmetry breaking (equal-length periods pick options in
+   non-decreasing order) or a DP over the timeline, then raise the cap.
+   Also fix the stale São Jorge assertion in `br-estadual.test.ts`.
 1. **Polish** — shadcn components, empty/error states. (E5)
 2. **F3/F4** — compare scenarios side by side; profile presets (CLT/servidor/PJ).
 3. **Enrich municipal names** — replace generic "Feriado Municipal" entries

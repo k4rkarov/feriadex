@@ -1,5 +1,6 @@
 import { t } from "@feriadex/i18n";
 import { ThemeToggle } from "./ThemeToggle";
+import { HowItWorks } from "./HowItWorks";
 import { asset } from "../lib/asset";
 import s from "./Header.module.css";
 
@@ -16,6 +17,7 @@ export function Header() {
         alt={t("app.title")}
       />
       <div className={s.actions}>
+        <HowItWorks />
         <a
           className={s.law}
           href={LAW_URL}

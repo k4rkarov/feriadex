@@ -1,0 +1,41 @@
+/* One spacing value drives top padding, title↔subtitle gap and bottom
+   padding, so the three gaps are always equal. */
+.hero {
+  --hero-space: clamp(2rem, 5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hero-space);
+  margin: 0;
+  padding: var(--hero-space) 0;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  /* Fluid size, capped at 3rem; long titles wrap on narrow screens. */
+  font-size: clamp(1.75rem, 4.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* Trim line-height leading so the visible gaps are truly equal (progressive:
+   browsers without support fall back to near-equal spacing). */
+.title,
+.subtitle {
+  text-box: trim-both cap alphabetic;
+}
+
+.gradient {
+  background: linear-gradient(90deg, var(--accent), var(--warm));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

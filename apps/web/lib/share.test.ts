@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest";
+import { encodeStudy, parseStudy, type Study } from "./share";
+
+const study: Study = {
+  uf: "RJ",
+  city: 3304557,
+  clt: true,
+  availableDays: 30,
+  div: [14, 11, 5],
+  banco: 2,
+  from: "2026-12-10",
+  to: "2027-12-09",
+  week: [false, true, true, true, true, true, false],
+  excluded: ["2027-04-23"],
+  picks: ["2027-08-02", "2028-02-07"],
+};
+
+describe("parseStudy", () => {
+  it("round-trips a valid study", () => {
+    expect(parseStudy(encodeStudy(study))).toEqual(study);
+  });
+
+  it("drops malformed dates instead of passing them on", () => {
+    expect(parseStudy("de=foo&ate=2026-13-45")).toEqual({});
+  });
+
+  it("drops out-of-bounds numbers", () => {
+    const p = parseStudy("dias=100000&banco=99999&city=abc&div=1-x-3");
+    expect(p.availableDays).toBeUndefined();
+    expect(p.banco).toBeUndefined();
+    expect(p.city).toBeNull();
+    expect(p.div).toBeUndefined();
+  });
+
+  it("only accepts known states", () => {
+    expect(parseStudy("uf=__proto__").uf).toBeUndefined();
+    expect(parseStudy("uf=SP").uf).toBe("SP");
+  });
+
+  it("drops picks when any date is malformed", () => {
+    expect(parseStudy("ini=2027-08-02,nope").picks).toBeUndefined();
+  });
+
+  it("filters invalid excluded dates", () => {
+    expect(parseStudy("exc=2027-01-01,nope,2027-02-30").excluded).toEqual(["2027-01-01"]);
+  });
+});

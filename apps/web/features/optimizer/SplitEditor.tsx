@@ -3,6 +3,7 @@ import { partitionsInto } from "@feriadex/core";
 import type { LaborPolicy } from "@feriadex/policies";
 import { t } from "@feriadex/i18n";
 import { InfoTip } from "../../components/InfoTip";
+import { MAX_AVAILABLE_DAYS, MAX_BANCO_DAYS, MAX_BLOCKS } from "../../lib/limits";
 import { SchemeTabs } from "./SchemeTabs";
 import { type Scheme, type SplitConfig } from "./model";
 import s from "./SplitEditor.module.css";
@@ -65,9 +66,14 @@ export function SplitEditor({
     allowCustom || otherMode
       ? Math.trunc(Number(availText))
       : Number(availSelect);
-  const availValid = Number.isFinite(availableDays) && availableDays >= 1;
-  const banco =
-    bancoText.trim() === "" ? 0 : Math.max(0, Math.trunc(Number(bancoText)));
+  const availValid =
+    Number.isFinite(availableDays) &&
+    availableDays >= 1 &&
+    availableDays <= MAX_AVAILABLE_DAYS;
+  const bancoNum = bancoText.trim() === "" ? 0 : Math.trunc(Number(bancoText));
+  const banco = Number.isFinite(bancoNum)
+    ? Math.min(MAX_BANCO_DAYS, Math.max(0, bancoNum))
+    : 0;
 
   // CLT: only period counts that yield a valid partition. (Skip in free mode;
   // PJ.maxPeriods is huge, so never loop over it.)
@@ -92,6 +98,7 @@ export function SplitEditor({
   const blockSum = blockNums.reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0);
   const blocksValid =
     availValid &&
+    blockNums.length <= MAX_BLOCKS &&
     blockNums.every((b) => Number.isFinite(b) && b >= 1) &&
     blockSum === availableDays;
 
@@ -123,6 +130,7 @@ export function SplitEditor({
             <input
               type="number"
               min={1}
+              max={MAX_AVAILABLE_DAYS}
               value={availText}
               onChange={(e) => setAvailText(e.target.value)}
             />
@@ -141,6 +149,7 @@ export function SplitEditor({
             <input
               type="number"
               min={1}
+              max={MAX_AVAILABLE_DAYS}
               value={availText}
               onChange={(e) => setAvailText(e.target.value)}
             />
@@ -155,6 +164,7 @@ export function SplitEditor({
           <input
             type="number"
             min={0}
+            max={MAX_BANCO_DAYS}
             value={bancoText}
             onChange={(e) => setBancoText(e.target.value)}
           />
@@ -180,6 +190,7 @@ export function SplitEditor({
                 type="button"
                 className={s.stepBtn}
                 onClick={() => setBlockCount(blocks.length + 1)}
+                disabled={blocks.length >= MAX_BLOCKS}
               >
                 +
               </button>
