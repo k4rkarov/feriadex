@@ -11,7 +11,7 @@
   --muted: #6b7280;
   --accent: #2563eb;
   --border: #e5e7eb;
-  --dot: rgba(37, 99, 235, 0.28);
+  --doodle: rgba(37, 99, 235, 0.09);
   --glow-a: rgba(37, 99, 235, 0.14);
   --glow-b: rgba(249, 115, 22, 0.12);
   --warm: #f97316;
@@ -27,7 +27,7 @@
     --muted: #9aa1ac;
     --accent: #3b82f6;
     --border: #262b34;
-    --dot: rgba(255, 255, 255, 0.08);
+    --doodle: rgba(255, 255, 255, 0.06);
     --glow-a: rgba(59, 130, 246, 0.22);
     --glow-b: rgba(251, 146, 60, 0.16);
     --warm: #fb923c;
@@ -43,7 +43,7 @@
   --muted: #9aa1ac;
   --accent: #3b82f6;
   --border: #262b34;
-  --dot: rgba(255, 255, 255, 0.08);
+  --doodle: rgba(255, 255, 255, 0.06);
   --glow-a: rgba(59, 130, 246, 0.22);
   --glow-b: rgba(251, 146, 60, 0.16);
   --warm: #fb923c;
@@ -55,7 +55,7 @@
   --muted: #6b7280;
   --accent: #2563eb;
   --border: #e5e7eb;
-  --dot: rgba(37, 99, 235, 0.28);
+  --doodle: rgba(37, 99, 235, 0.09);
   --glow-a: rgba(37, 99, 235, 0.14);
   --glow-b: rgba(249, 115, 22, 0.12);
   --warm: #f97316;

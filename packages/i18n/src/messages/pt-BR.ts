@@ -1,12 +1,13 @@
 /** pt-BR message catalog. Primary/default locale (MVP). */
 export const ptBR = {
   "app.title": "Feriadex",
+  "app.pageTitle": "Feriadex – Multiplique suas férias",
   "app.tagline":
     "Planeje suas férias de forma inteligente: o Feriadex cruza os feriados nacionais, estaduais e municipais com os fins de semana e a lei da CLT para mostrar as melhores datas de emendar, descansar mais dias corridos e sacrificar menos dias úteis de trabalho.",
 
-  "hero.title": "Multiplicando dias de descanso",
+  "hero.title": "Multiplique seus dias de descanso",
   "hero.subtitle":
-    "Descubra as melhores datas pra emendar feriados e fins de semana nas suas férias.",
+    "Descubra as melhores datas pra emendar feriados e fins de semana nas suas férias",
   "hero.more": "Como funciona",
 
   "celebrate.day": "dia de folga de graça",

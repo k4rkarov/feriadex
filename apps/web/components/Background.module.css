@@ -9,14 +9,18 @@
     radial-gradient(ellipse 50% 40% at 90% 5%, var(--glow-b), transparent 70%);
 }
 
-/* Dot grid, faded radially from the top centre so it never competes with content. */
-.dots {
+/* Vacation doodles, tiled. The SVG is a mask so the colour comes from the
+   theme token (--doodle) and stays very faint in both themes. */
+.doodles {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 85%);
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 85%);
+  background-color: var(--doodle);
+  -webkit-mask-image: url("./Background.doodles.svg");
+  mask-image: url("./Background.doodles.svg");
+  -webkit-mask-size: 320px 320px;
+  mask-size: 320px 320px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
 }

@@ -700,6 +700,9 @@ project's documentation baseline.
   against the dev server (pick Ago/Fev → copy → reopen → Ago/Fev).
 - Recents chips show "Cidade/UF" when a city was chosen: `RecentStudy.cityName`
   captured at save time (city lists load async per UF); state name otherwise.
+- Tab title "Feriadex – Multiplique suas férias" (`app.pageTitle`, also OG/Twitter).
+- Dot grid replaced by tiled vacation doodles (`components/Background.doodles.svg`,
+  line art used as a CSS mask; colour/strength from `--doodle` token).
 - Known pre-existing failure: `packages/holidays/test/br-estadual.test.ts`
   (São Jorge) expects the law in `name`; commit `c48f605` moved it to
   `description`. Not fixed yet.

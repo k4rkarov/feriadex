@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Tileable vacation doodles, used as a CSS mask (only alpha matters). -->
+
+  <!-- sun -->
+  <g transform="translate(44 44)">
+    <circle r="10" />
+    <path d="M0 -17v-6M0 17v6M-17 0h-6M17 0h6M-12 -12l-4 -4M12 12l4 4M-12 12l-4 4M12 -12l4 -4" />
+  </g>
+
+  <!-- palm tree -->
+  <g transform="translate(160 30)">
+    <path d="M2 62c-2 -18 -1 -34 4 -48" />
+    <path d="M6 14c-8 -10 -20 -12 -30 -6M6 14c4 -12 14 -18 26 -16M6 14c-12 -2 -22 4 -26 14M6 14c12 -2 22 4 26 14" />
+    <path d="M-14 62h34" />
+  </g>
+
+  <!-- airplane -->
+  <g transform="translate(268 48) rotate(-20)">
+    <path d="M-24 0h40c6 0 8 4 0 4h-40z" />
+    <path d="M-2 0l-10 -14h6l14 14M-2 4l-10 14h6l14 -14M-20 0l-6 -8h4l8 8" />
+  </g>
+
+  <!-- suitcase -->
+  <g transform="translate(52 150) rotate(-8)">
+    <rect x="-20" y="-12" width="40" height="28" rx="4" />
+    <path d="M-7 -12v-6h14v6M-9 -12v28M9 -12v28" />
+  </g>
+
+  <!-- sunglasses -->
+  <g transform="translate(168 160) rotate(6)">
+    <path d="M-26 -4h20c0 10 -4 14 -10 14s-10 -4 -10 -14zM6 -4h20c0 10 -4 14 -10 14s-10 -4 -10 -14z" />
+    <path d="M-6 -2c3 -3 9 -3 12 0M-26 -4l-6 -6M26 -4l6 -6" />
+  </g>
+
+  <!-- beach umbrella -->
+  <g transform="translate(272 150) rotate(12)">
+    <path d="M-24 0a24 20 0 0 1 48 0c-4 -4 -8 -4 -12 0c-4 -4 -8 -4 -12 0c-4 -4 -8 -4 -12 0c-4 -4 -8 -4 -12 0z" />
+    <path d="M0 -20v-3M0 0v32M0 32c0 4 6 4 6 0" />
+  </g>
+
+  <!-- waves -->
+  <g transform="translate(40 262)">
+    <path d="M-24 0c6 -6 12 -6 18 0s12 6 18 0s12 -6 18 0s12 6 18 0" />
+    <path d="M-16 12c6 -6 12 -6 18 0s12 6 18 0s12 -6 18 0" />
+  </g>
+
+  <!-- ice cream -->
+  <g transform="translate(160 258) rotate(-10)">
+    <path d="M-12 0l12 30l12 -30" />
+    <path d="M-14 0a14 13 0 0 1 28 0z" />
+    <path d="M-6 8l10 6M-3 16l6 4" />
+  </g>
+
+  <!-- starfish -->
+  <g transform="translate(272 268) rotate(15)">
+    <path d="M0 -20l6 12l14 2l-10 9l3 14l-13 -7l-13 7l3 -14l-10 -9l14 -2z" />
+  </g>
+
+  <!-- small accents between doodles -->
+  <g transform="translate(104 98)"><path d="M0 -5v10M-5 0h10" /></g>
+  <g transform="translate(224 104)"><circle r="3" /></g>
+  <g transform="translate(108 210)"><circle r="3" /></g>
+  <g transform="translate(222 222)"><path d="M0 -5v10M-5 0h10" /></g>
+</svg>

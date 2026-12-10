@@ -12,7 +12,7 @@ const OG_IMAGE = `${SITE_URL}/images/icon.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: t("app.title"),
+  title: t("app.pageTitle"),
   description: t("app.tagline"),
   keywords: [
     "férias",
@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: SITE_URL,
     siteName: t("app.title"),
-    title: t("app.title"),
+    title: t("app.pageTitle"),
     description: t("app.tagline"),
     images: [{ url: OG_IMAGE }],
   },
   twitter: {
     card: "summary",
-    title: t("app.title"),
+    title: t("app.pageTitle"),
     description: t("app.tagline"),
     images: [OG_IMAGE],
   },
