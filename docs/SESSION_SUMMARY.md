@@ -860,3 +860,27 @@ banco days may be used; (2) merge free banco days into a vacation period.
   - `scripts/curated/RJ.json` is now the source of truth for RJ (the TSV
     merge step is done; the 6 RJ cities in the inline CURATED moved there).
     `holidayConfidence` also accepts "Resolução".
+
+## Session — 2026-12-14 (cont.) — D19 PE municipal
+
+- TJPE publishes "Feriados Oficiais nas Comarcas de Pernambuco" (updated
+  14/01/2026) as one HTML page with every comarca and attached town:
+  parsed it into a baseline for 151 cities (dates/names, medium confidence;
+  description "Consta na relação de feriados do TJPE; lei não identificada"
+  when no law). Generic entries absent from the court list were removed;
+  named ones absent were kept. Rule-based dates ("2ª segunda-feira de…")
+  left out → new BACKLOG D20.
+- 8 agents: 2 for the 34 cities outside the list (nothing confirmable —
+  AMUPE gazette behind Cloudflare, prefeitura PDFs 403), 6 for laws of the
+  151 (26 laws found). The session's shared web-search budget (200) ran
+  out mid-run; 3 law agents were stopped to avoid wasted tokens.
+- Applied sourced fixes: Caruaru 29/06 removed (Lei 7.333/2024 revoked Lei
+  3.564/1993); Cabrobó 24/06 and Carpina 13/06 added; Paudalho Divino
+  Espírito Santo = Easter + 50 (Lei 877/2018). Recife moved from the inline
+  CURATED list into scripts/curated/PE.json.
+- Suspicious TJPE entries kept but noted: Goiana 27/10 "Cosme e Damião"
+  (feast is 27/09; mirrors Igarassu's list), Gravatá 15/03 (looks like Chã
+  Grande's), Limoeiro 06/04 vs 27/07, Mirandiba 28/01, Orocó 20/01/20/12
+  names, João Alfredo 10/10.
+- Result PE: generic 276 → 16; cities with no holiday 45 → 26; with law
+  4 → 26; 406 entries backed by the TJPE list.

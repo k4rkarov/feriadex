@@ -99,7 +99,7 @@ describe("legal basis lives in description", () => {
   it("carries the municipal law as description", async () => {
     const recife = await brMunicipalHolidays("PE", 2611606, 2027, 2027);
     expect(recife.find((h) => h.date === "2027-07-16")).toMatchObject({
-      name: "Nossa Senhora do Carmo (Padroeira)",
+      name: "Dia da Padroeira Nossa Senhora do Carmo",
       description: "Lei nº 9.777/1967",
     });
     const sp = await brMunicipalHolidays("SP", 3550308, 2027, 2027);

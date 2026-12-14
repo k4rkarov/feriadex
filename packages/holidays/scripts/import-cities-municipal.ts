@@ -70,13 +70,7 @@ interface CityRecord { name: string; holidays: HolidayRow[] }
  * excluded) and replaces whatever the open dataset has for that city.
  */
 const CURATED: Record<number, HolidayRow[]> = {
-  // Recife — Lei nº 9.777/1967 (Prefeitura do Recife, "Feriados Municipais").
-  2611606: [
-    { month: 6, day: 24, name: "São João", description: "Lei nº 9.777/1967" },
-    { month: 7, day: 16, name: "Nossa Senhora do Carmo (Padroeira)", description: "Lei nº 9.777/1967" },
-    { month: 12, day: 8, name: "N. Sra. da Conceição", description: "Lei nº 9.777/1967" },
-    { easter: -2, name: "Sexta-feira Santa", description: "Lei nº 9.777/1967" },
-  ],
+  // Recife and other PE cities: scripts/curated/PE.json.
   // Rio de Janeiro — Lei nº 5.146/2010 consolidates the city calendar.
   3304557: [
     { month: 1, day: 20, name: "Dia de São Sebastião (Padroeiro)", description: "Lei nº 5.146/2010" },
