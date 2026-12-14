@@ -39,6 +39,19 @@
 - [ ] `todo` D8. Enrich capital municipal names where the open dataset is generic
       (~79% of entries). Now a direct edit to `src/br/data/{UF}.json`
       (one flat file per UF, `{month, day, name, description?}`, no year noise) — no code change.
+      Superseded by the plan below (D10–D18).
+
+### Holiday data quality plan (agreed 2026-12-14, easiest → costliest)
+- [x] `done` D10. Legal basis always in `description`, never in the name (guard test).
+- [x] `done` D11. "Reportar" link under the municipal list → prefilled GitHub issue.
+- [x] `done` D12. Confidence badge on municipal holidays: lei citada / base colaborativa / não confirmado (`holidayConfidence`).
+- [x] `done` D13. "Meus feriados" tab: user-created holidays (date + name, optional yearly), saved in the browser (localStorage), count as rest, deletable, shared via `meus` param and kept in recents.
+- [ ] `todo` D14. Evaluate `feriados-dev-oss` as a second source (data origin, license, coverage vs joaopbini).
+- [ ] `todo` D15. Audit all 27 state holiday sets: missing / wrong dates / revoked laws / law filled; table with sources + tests.
+- [ ] `todo` D16. Movable municipal holidays by law (Corpus Christi, Sexta-feira Santa as `easter ± N`), official in that city (e.g. SP Lei 14.485/2007).
+- [ ] `todo` D17. Importer fetches upcoming years; scheduled GitHub Action re-runs it and opens a diff PR (never overwriting curated cities).
+- [ ] `todo` D18. Build-time cross-check of municipal dates against BCB bank holidays (OData); mismatches → review list.
+- [ ] `todo` D19. Research the ~6,700 generic "Feriado Municipal" entries (name + law + source URL + verified date), in batches by population (pilot: 27 capitals → >500k → >100k → rest); only sourced facts enter; each batch is a PR for spot-check.
 - [x] `done` D9. Merge `cities/{UF}.json` into `municipal/{UF}.json` (one file,
       one loader); dedupe holiday rows across years (`{date}` → `{month, day}`,
       -63% rows); drop movable-feast entries incorrectly stored as fixed dates;

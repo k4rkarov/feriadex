@@ -54,6 +54,7 @@ export function loadRecents(): RecentStudy[] {
         week: p.week,
         excluded: p.excluded ?? [],
         picks: p.picks ?? [],
+        custom: p.custom ?? [],
       };
       const cityName =
         study.city != null && typeof r.cityName === "string" ? r.cityName.slice(0, 100) : undefined;

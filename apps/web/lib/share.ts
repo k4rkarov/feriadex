@@ -1,6 +1,7 @@
 import type { DateRule, ExtraMode, ExtraTarget, WorkingWeek } from "@feriadex/core";
 import { BR_STATES } from "@feriadex/holidays";
 import { isISODate } from "./brDate";
+import { decodeCustom, encodeCustom, type CustomHoliday } from "./customHolidays";
 import {
   MAX_AVAILABLE_DAYS,
   MAX_BANCO_DAYS,
@@ -25,6 +26,7 @@ export interface Study {
   week: WorkingWeek;
   excluded: string[]; // holiday dates the user unchecked
   picks: string[]; // start date of the window chosen in each period
+  custom: CustomHoliday[]; // "Meus feriados"
 }
 
 /** `m_2` = any day of February; any date → "" (omitted). */
@@ -67,6 +69,7 @@ export function encodeStudy(s: Study): string {
   p.set("sem", weekToStr(s.week));
   if (s.excluded.length) p.set("exc", s.excluded.join(","));
   if (s.picks?.length) p.set("ini", s.picks.join(","));
+  if (s.custom?.length) p.set("meus", encodeCustom(s.custom));
   return p.toString();
 }
 
@@ -120,6 +123,10 @@ export function parseStudy(qs: string): Partial<Study> {
     const picks = p.get("ini")!.split(",");
     // +1: banco days placed as a block of their own are an extra period.
     if (picks.length <= MAX_BLOCKS + 1 && picks.every(isISODate)) out.picks = picks;
+  }
+  if (p.has("meus")) {
+    const custom = decodeCustom(p.get("meus")!);
+    if (custom.length) out.custom = custom;
   }
   return out;
 }

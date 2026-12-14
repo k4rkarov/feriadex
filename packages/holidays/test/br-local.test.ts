@@ -8,6 +8,7 @@ import { brMunicipalHolidays } from "../src/br/municipal";
 import { brNationalHolidays } from "../src/br/national";
 import { brStateHolidays } from "../src/br/estadual";
 import { BR_STATES } from "../src/br/states";
+import { holidayConfidence } from "../src/br/confidence";
 import { countHolidays } from "../src/br/counts";
 
 // The loaders fetch a static JSON asset (no manifest/basePath in tests, and
@@ -103,5 +104,15 @@ describe("legal basis lives in description", () => {
     });
     const sp = await brMunicipalHolidays("SP", 3550308, 2027, 2027);
     expect(sp.find((h) => h.date === "2027-01-25")?.description).toBe("Lei nº 14.485/2007");
+  });
+});
+
+describe("holidayConfidence", () => {
+  it("grades by cited law, name, or generic placeholder", () => {
+    const d = "2027-01-01";
+    expect(holidayConfidence({ date: d, name: "São João", description: "Lei nº 9.777/1967" })).toBe("verified");
+    expect(holidayConfidence({ date: d, name: "Santo Amaro", description: "Consta na relação do TJRJ" })).toBe("community");
+    expect(holidayConfidence({ date: d, name: "Padroeiro" })).toBe("community");
+    expect(holidayConfidence({ date: d, name: "Feriado Municipal" })).toBe("unknown");
   });
 });

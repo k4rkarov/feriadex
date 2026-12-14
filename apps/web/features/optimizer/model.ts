@@ -52,6 +52,8 @@ export interface HolidaySets {
   regional: Holiday[];
   municipal: Holiday[];
   facultative: Holiday[];
+  /** The user's own holidays ("Meus feriados"), expanded to dates. */
+  custom: Holiday[];
 }
 
 /**
@@ -186,6 +188,7 @@ export async function loadHolidays(
     regional: regional.filter(inRange),
     municipal: municipal.filter(inRange),
     facultative: facultative.filter(inRange),
+    custom: [],
   };
 }
 
@@ -203,6 +206,7 @@ export function buildCalendar(
     ...sets.regional,
     ...sets.municipal,
     ...sets.facultative,
+    ...sets.custom,
   ].filter((h) => !excluded.has(h.date));
   return createCalendar(week, hs);
 }

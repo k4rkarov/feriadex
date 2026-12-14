@@ -35,6 +35,15 @@ import {
 } from "./model";
 import { encodeStudy, parseStudy, type Study } from "../../lib/share";
 import { asset } from "../../lib/asset";
+import {
+  customKey,
+  expandCustom,
+  loadCustom,
+  mergeCustom,
+  saveCustom,
+  type CustomHoliday,
+} from "../../lib/customHolidays";
+import { holidayReportUrl } from "../../lib/report";
 import { MAX_RANGE_DAYS } from "../../lib/limits";
 import { loadRecents, removeRecent, saveRecent, type RecentStudy } from "../../lib/recents";
 import { InfoTip } from "../../components/InfoTip";
@@ -70,6 +79,14 @@ export function Optimizer() {
   const [bancoChoice, setBancoChoice] = useState<ExtraTarget | null>(null);
   const [wantBancoTarget, setWantBancoTarget] = useState<ExtraTarget | null>(null);
   const [recents, setRecents] = useState<RecentStudy[]>([]);
+  // "Meus feriados": saved in the browser; a shared study's ones are merged in.
+  const [custom, setCustom] = useState<CustomHoliday[]>([]);
+  const updateCustom = (f: (prev: CustomHoliday[]) => CustomHoliday[]) =>
+    setCustom((prev) => {
+      const next = f(prev);
+      saveCustom(next);
+      return next;
+    });
 
   // Apply a study (from the shared-link URL or a saved recent) to every
   // field it touches. `appliedDiv` is reset here so the scheme-matching
@@ -84,6 +101,7 @@ export function Optimizer() {
     if (p.from) setFrom(p.from);
     if (p.to) setTo(p.to);
     if (p.excluded) setExcluded(new Set(p.excluded));
+    if (p.custom?.length) updateCustom((prev) => mergeCustom(prev, p.custom!));
     appliedDiv.current = false;
     setWantDiv(p.div ?? null);
     setWantPicks(p.picks?.length ? p.picks : null);
@@ -101,8 +119,10 @@ export function Optimizer() {
   // Apply a shared study from the URL, and load saved recents — both once,
   // after hydration.
   useEffect(() => {
+    setCustom(loadCustom());
     applyStudy(parseStudy(window.location.search));
     setRecents(loadRecents());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const policy = followClt ? CLT : PJ;
@@ -141,6 +161,13 @@ export function Optimizer() {
     };
   }, [uf, cityIbge, from, to, rangeError]);
 
+  // Official sets + the user's own holidays for the window.
+  const customDates = useMemo(() => expandCustom(custom, from, to), [custom, from, to]);
+  const allSets = useMemo(
+    () => (sets ? { ...sets, custom: customDates } : null),
+    [sets, customDates],
+  );
+
   const lists = sets
     ? holidayLists(
         sets.national,
@@ -152,8 +179,8 @@ export function Optimizer() {
 
   // Valid split schemes (ranked), for the current inputs.
   const schemeData = useMemo(() => {
-    if (!config || !sets) return null;
-    const calendar = buildCalendar(week, sets, excluded);
+    if (!config || !allSets) return null;
+    const calendar = buildCalendar(week, allSets, excluded);
     const allowStart = policy.vacationStartAllowed;
     const isPJ = policy.minMainBlockDays <= 1;
     const extra = bancoPlacement(config, from, to);
@@ -190,7 +217,7 @@ export function Optimizer() {
       );
     }
     return schemes.length ? { schemes, cal: calendar, allowStart, extra } : null;
-  }, [config, sets, week, policy, from, to, excluded]);
+  }, [config, allSets, week, policy, from, to, excluded]);
 
   const [schemeIdx, setSchemeIdx] = useState(0);
   useEffect(() => {
@@ -258,18 +285,19 @@ export function Optimizer() {
   // date → holiday name, for the clickable calendar days.
   const holidayNames = useMemo(() => {
     const m = new Map<string, string>();
-    if (sets) {
+    if (allSets) {
       for (const h of [
-        ...sets.national,
-        ...sets.regional,
-        ...sets.municipal,
-        ...sets.facultative,
+        ...allSets.national,
+        ...allSets.regional,
+        ...allSets.municipal,
+        ...allSets.facultative,
+        ...allSets.custom,
       ]) {
         if (!m.has(h.date)) m.set(h.date, h.name);
       }
     }
     return m;
-  }, [sets]);
+  }, [allSets]);
 
   const copyLink = (picks: string[]) => {
     const cur =
@@ -291,6 +319,7 @@ export function Optimizer() {
       week,
       excluded: [...excluded],
       picks,
+      custom,
     };
     setRecents(saveRecent(study, cities.find((c) => c.ibge === cityIbge)?.name));
     const url = `${window.location.origin}${window.location.pathname}?${encodeStudy(study)}`;
@@ -371,6 +400,16 @@ export function Optimizer() {
               return next;
             })
           }
+          custom={custom}
+          customDefaultDate={from}
+          onAddCustom={(h) => updateCustom((prev) => mergeCustom(prev, [h]))}
+          onDeleteCustom={(h) =>
+            updateCustom((prev) => prev.filter((x) => customKey(x) !== customKey(h)))
+          }
+          reportUrl={holidayReportUrl(
+            [cities.find((c) => c.ibge === cityIbge)?.name, uf].filter(Boolean).join("/") ||
+              t("form.stateNone"),
+          )}
           onToggleAll={(dates, include) =>
             setExcluded((prev) => {
               const next = new Set(prev);

@@ -16,6 +16,7 @@ const study: Study = {
   week: [false, true, true, true, true, true, false],
   excluded: ["2027-04-23"],
   picks: ["2027-08-02", "2028-02-07"],
+  custom: [{ date: "2027-03-12", name: "Aniversário, cidade", yearly: true }],
 };
 
 describe("parseStudy", () => {

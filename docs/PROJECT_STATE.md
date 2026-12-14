@@ -19,7 +19,12 @@ Working app (`apps/web`):
   **facultativo** — clickable to list dates; per-day checkboxes (+ "Todos" per
   category) to exclude days you'll work. The legal basis (law/decree) is
   always the holiday's `description`, never its name (guard test in
-  `br-local.test.ts`); facultativos carry a short note instead.
+  `br-local.test.ts`); facultativos carry a short note instead. Municipal
+  entries show a confidence badge (`holidayConfidence`) and a "Reportar"
+  link (prefilled GitHub issue). 5th tab **"Meus feriados"**
+  (`CustomHolidays`, `lib/customHolidays.ts`): user-created holidays, optional
+  yearly, saved in localStorage, deletable, count as rest; shared via `meus`.
+  Data-quality roadmap: BACKLOG D14–D19.
 - **Split**: CLT → all law-valid partitions ranked as tabs (`SchemeTabs`);
   free → block-stepper builder; **banco de horas** (`BancoEditor`): mode
   "Junto às férias" (attach when it fits, else separate) / "Separado"; rule
@@ -32,7 +37,7 @@ Working app (`apps/web`):
   ("+N dias de folga de graça", vacation vs rest days). Share link, Google
   Calendar and .ics export buttons.
 - **Share/recents**: URL params (`uf, city, clt, dias, div, banco, bm, bq, bp,
-  de, ate, sem, exc, ini`) — `ini` keeps the month chosen per period; `bm=s` =
+  de, ate, sem, exc, ini, meus`) — `ini` keeps the month chosen per period; `bm=s` =
   separate banco (absent = attach), `bq=m_<1-12>` = month rule, `bp` =
   placement (period 1-based, `0` = separate); every param is
   validated (`lib/share.ts`), recents (localStorage, up to 8) show "Cidade/UF".

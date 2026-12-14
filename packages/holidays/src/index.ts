@@ -13,3 +13,4 @@ export {
   type HolidayCounts,
   type HolidayLists,
 } from "./br/counts";
+export { holidayConfidence, type HolidayConfidence } from "./br/confidence";

@@ -4,7 +4,8 @@ import type { ISODate } from "./calendar/date";
 export interface Holiday {
   date: ISODate;
   name: string;
-  level?: "national" | "regional" | "municipal";
+  /** `custom` = added by the user (not from any official source). */
+  level?: "national" | "regional" | "municipal" | "custom";
   /**
    * `"official"` = a legal holiday. `"optional"` = a widely-observed optional
    * point (ponto facultativo, e.g. Carnaval, Corpus Christi) that is not a

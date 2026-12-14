@@ -777,3 +777,19 @@ banco days may be used; (2) merge free banco days into a vacation period.
   Orgânica).
 - Importer: curated cities now REPLACE the source rows (before, a source
   name won over the curated one) and carry descriptions.
+
+## Session — 2026-12-14 (cont.) — holiday data plan, "Meus feriados"
+
+- Agreed a data-quality plan (BACKLOG D10–D19, easiest → costliest).
+- Done this session: D11 "Reportar" link (GitHub issue prefilled with
+  city/UF, `lib/report.ts`, `REPO_URL` in `lib/site.ts`); D12 confidence
+  badge (`holidayConfidence` in `packages/holidays/src/br/confidence.ts`:
+  law-like description → verified, generic "Feriado Municipal" → unknown,
+  else community); D13 "Meus feriados" tab (`CustomHolidays.tsx`,
+  `lib/customHolidays.ts`: validated/deduped/capped entries, yearly
+  expansion incl. Feb 29 only in leap years, localStorage, share param
+  `meus=2027-06-12*~Nome|…` merged into the browser list on open; core
+  `Holiday.level` gains `custom`; `HolidaySets.custom` feeds the calendar).
+- Verified on an isolated build via CDP (Recife): badges, report URL, add
+  a yearly Friday holiday → +10 → +11, survives reload, delete → back to
+  +10. 108 tests, typecheck + lint clean.

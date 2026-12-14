@@ -20,5 +20,11 @@ export const MAX_BLOCKS = 5;
 /** Max search window, in days (~2 years). */
 export const MAX_RANGE_DAYS = 2 * 366;
 
+/** Max holidays a user can create ("Meus feriados"). */
+export const MAX_CUSTOM_HOLIDAYS = 50;
+
+/** Max length of a user-created holiday name. */
+export const MAX_CUSTOM_NAME = 60;
+
 /** Max excluded holiday dates carried in a study. */
 export const MAX_EXCLUDED = 500;

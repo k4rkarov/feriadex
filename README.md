@@ -19,7 +19,12 @@ optimization runs in the browser.
   (dates always `DD/MM/AAAA`, typed or via the native picker; up to 2 years).
 - See a live **holiday counter** — Nacionais · Estaduais · Municipais ·
   Facultativos — each clickable to list its dates; **uncheck any single day**
-  you'll actually work so it stops counting as time off.
+  you'll actually work so it stops counting as time off. Municipal entries
+  show how reliable they are (law cited / community data / unconfirmed) and
+  a "Reportar" link.
+- **"Meus feriados"**: add your own days off (date + name, optionally every
+  year) — saved in the browser, deletable, counted in the plan and carried
+  in the shared link.
 - Configure the **split**:
   - **CLT on:** available days (30 / 20 + abono / other) + "Dividir em" (1–3)
     → all law-valid partitions (one block ≥14, others ≥5) appear as tabs,
