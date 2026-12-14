@@ -19,13 +19,20 @@ Working app (`apps/web`):
   **facultativo** — clickable to list dates; per-day checkboxes (+ "Todos" per
   category) to exclude days you'll work; facultativos carry a short description.
 - **Split**: CLT → all law-valid partitions ranked as tabs (`SchemeTabs`);
-  free → block-stepper builder; **banco de horas** as an extra block.
+  free → block-stepper builder; **banco de horas** (`BancoEditor`): mode
+  "Junto às férias" (attach when it fits, else separate) / "Separado"; rule
+  any date / specific month, with a "Ativar no período" radio for the month
+  case. Core: `calendar/date-rule.ts` (also supports range/dates, unused by
+  the UI), `bridge/banco.ts` (attach / own block, working days only),
+  `split/extra-plan.ts` (rank placements; `solveSplit` `extra` option).
 - **Result**: period tabs → best-window-per-month sub-tabs (grouped by year) →
   colored month calendar (`CalendarView`), headed by `ResultHighlight`
   ("+N dias de folga de graça", vacation vs rest days). Share link, Google
   Calendar and .ics export buttons.
-- **Share/recents**: URL params (`uf, city, clt, dias, div, banco, de, ate,
-  sem, exc, ini`) — `ini` keeps the month chosen per period; every param is
+- **Share/recents**: URL params (`uf, city, clt, dias, div, banco, bm, bq, bp,
+  de, ate, sem, exc, ini`) — `ini` keeps the month chosen per period; `bm=s` =
+  separate banco (absent = attach), `bq=m_<1-12>` = month rule, `bp` =
+  placement (period 1-based, `0` = separate); every param is
   validated (`lib/share.ts`), recents (localStorage, up to 8) show "Cidade/UF".
 - **Input bounds** (`lib/limits.ts`): ≤60 available/banco days, ≤5 free blocks,
   window ≤2 years and forward — guards against tab freezes from crafted links.

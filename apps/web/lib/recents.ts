@@ -1,3 +1,4 @@
+import { ANY_DATE } from "@feriadex/core";
 import { encodeStudy, parseStudy, type Study } from "./share";
 
 const KEY = "feriadex:recents";
@@ -45,6 +46,9 @@ export function loadRecents(): RecentStudy[] {
         availableDays: p.availableDays,
         div: p.div ?? [],
         banco: p.banco ?? 0,
+        bancoMode: p.bancoMode ?? "attach",
+        bancoRule: p.bancoRule ?? ANY_DATE,
+        bancoTarget: p.bancoTarget ?? null,
         from: p.from,
         to: p.to,
         week: p.week,

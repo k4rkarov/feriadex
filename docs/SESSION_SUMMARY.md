@@ -716,3 +716,45 @@ project's documentation baseline.
 - Docs audit: README, AI_CONTEXT, PROJECT_STATE, ARCHITECTURE §4,
   CONVENTIONS (fonts via `next/font`, colocated asset rule, limits home),
   BACKLOG (E4 `ini`, new E7 `bestAssignment`), KNOWLEDGE_GAPS brought current.
+## Session — 2026-12-14 — banco de horas: attach + date rules
+
+Owner request: a 1-day banco (birthday day off, usable any day of February)
+showed up as a separate 3rd period and in July. Two asks: (1) restrict when
+banco days may be used; (2) merge free banco days into a vacation period.
+
+- **Core** (pure, +12 tests in `test/banco.test.ts`):
+  - `calendar/date-rule.ts` — `DateRule` (`any` · `month` · `range` ·
+    `dates`) + `ruleAllows`.
+  - `bridge/banco.ts` — `attachExtraDays` (best before/after split around a
+    window's rest span; extra days only on working days; rest unlocked beyond
+    them counts) and `extraDaysBlocks` (own block of N working days, rest days
+    inside free). Fixes the old behaviour where banco was N *calendar* days
+    (a Fri–Sun block "spent" 3 banco days).
+  - `split/extra-plan.ts` — `rankExtraPlans` (each placement solved with
+    `bestAssignment`) + `chooseExtraPlan`; `ExtraMode`.
+  - `solveSplit`/`bestSplit` take `extra` (+ `extraCache`) so scheme ranking
+    includes the banco placement. `VacationWindow.extraDates`, DayKind
+    `extra-day`.
+- **Finding**: by raw total rest a separate day almost always wins (Fri +
+  weekend = 3 vs +1 attached), so a pure "best total" auto would keep
+  producing the 3rd period. `auto` therefore prefers attaching when it fits,
+  falls back to separate; the result shows every placement with its total
+  ("Banco de horas: Período 1 31 · Período 2 30 · Separado 34") to switch.
+- **Web**: `BancoEditor` (mode + rule; month select, range DateFields, date
+  list with chips; `MAX_BANCO_DATES`), `computeBancoOptions` /
+  `periodsForTarget` in model, banco tab "Banco", orange `--warm` days +
+  legend, summary "Banco dd/mm", "Tirando X dias de férias + N de banco",
+  Retorno after the last booked day. Share params `bm`/`bq`/`bp` (+5 tests);
+  restored placement waits for its month picks.
+- Verified on an isolated static build via CDP: owner's PE/Recife link →
+  auto attaches to P1; `bq=m_2` → attaches to P2 in Feb; `bm=s` → separate;
+  `bp` restores; specific-dates rule; mobile layout. 100/100 tests, typecheck
+  + lint clean.
+- **Owner follow-up (same day)**: simplified. Modes are now only "Junto às
+  férias" (= the former auto: attach, fall back to separate) and "Separado";
+  rules only "Qualquer data" / "Mês específico" (range/dates removed from UI
+  and URL; core `DateRule` keeps them). The placement chips in the result
+  were replaced by a "Ativar no período 1/2/3" radio next to the month
+  (disabled where it can't fit; default = suggested period). Headline fixed:
+  "+N dias de folga" = rest − vacation days (banco days count as gained; it
+  showed +10 instead of +11). `bm` is now just `s`; `bq` only `m_<n>`.

@@ -26,7 +26,12 @@ import s from "./CalendarView.module.css";
 // different framing — just not reachable from the UI for now.
 const HEATMAP_ENABLED = false;
 
-const extrasOf = (w: VacationWindow) => w.leadingFree + w.trailingFree;
+/** Rest days gained for free: the stretch minus every day booked in it. */
+const extrasOf = (w: VacationWindow, p: PeriodOptions) =>
+  w.totalRestDays - p.length - p.attachedDays;
+/** Last booked day (vacation or an attached banco day after it). */
+const lastBooked = (w: VacationWindow) =>
+  (w.extraDates ?? []).reduce((m, d) => (d > m ? d : m), w.endDate);
 const monthName = (iso: string) =>
   t(`month.${Number(iso.slice(5, 7)) - 1}` as MessageKey);
 
@@ -113,21 +118,25 @@ export function CalendarView({
   const otherSelected = periods
     .map((p, i) => (i === pi ? null : p.options[Math.min(sel[i] ?? 0, p.options.length - 1)]))
     .filter((w): w is VacationWindow => w != null);
-  // Extra days actually gained across the currently selected months.
-  const diasExtras = periods.reduce((sum, p, i) => {
-    const w = p.options[Math.min(sel[i] ?? 0, p.options.length - 1)];
-    return sum + (w ? extrasOf(w) : 0);
-  }, 0);
-  const vacationDays = periods.reduce((sum, p) => sum + p.length, 0);
+  const vacationDays = periods.reduce((sum, p) => sum + (p.kind === "vacation" ? p.length : 0), 0);
+  const bancoDays = periods.reduce(
+    (sum, p) => sum + p.attachedDays + (p.kind === "extra" ? p.length : 0),
+    0,
+  );
+  const hasBanco = bancoDays > 0;
   const restDays = periods.reduce((sum, p, i) => {
     const w = p.options[Math.min(sel[i] ?? 0, p.options.length - 1)];
     return sum + (w ? w.totalRestDays : 0);
   }, 0);
+  // Headline: every rest day beyond the vacation days spent — banco days are
+  // time off that costs no vacation, so they count as gained too.
+  const diasExtras = restDays - vacationDays;
 
-  const eventTitle = (n: number) => `${t("export.eventTitle")} ${n}`;
+  const eventTitle = (i: number) =>
+    periods[i]!.kind === "extra" ? t("export.bancoTitle") : `${t("export.eventTitle")} ${i + 1}`;
   const exportGoogleCalendar = () => {
     window.open(
-      toGoogleCalendarUrl(toExportEvent(win, eventTitle(pi + 1))),
+      toGoogleCalendarUrl(toExportEvent(win, eventTitle(pi))),
       "_blank",
       "noopener,noreferrer",
     );
@@ -137,9 +146,9 @@ export function CalendarView({
       periods.length > 1
         ? periods.map((p, i) => {
             const w = p.options[Math.min(sel[i] ?? 0, p.options.length - 1)]!;
-            return toExportEvent(w, eventTitle(i + 1));
+            return toExportEvent(w, eventTitle(i));
           })
-        : [toExportEvent(win, eventTitle(1))];
+        : [toExportEvent(win, eventTitle(0))];
     downloadText("feriadex.ics", toIcsText(events), "text/calendar;charset=utf-8");
   };
 
@@ -148,7 +157,12 @@ export function CalendarView({
 
   return (
     <div className={s.wrap}>
-      <ResultHighlight extras={diasExtras} vacationDays={vacationDays} restDays={restDays} />
+      <ResultHighlight
+        extras={diasExtras}
+        vacationDays={vacationDays}
+        bancoDays={bancoDays}
+        restDays={restDays}
+      />
       <div className={s.periodTabs}>
         {periods.map((p, i) => {
           const w = p.options[Math.min(sel[i] ?? 0, p.options.length - 1)]!;
@@ -159,10 +173,15 @@ export function CalendarView({
               className={i === pi ? s.periodActive : s.period}
               onClick={() => setActivePeriod(i)}
             >
-              {t("cal.period")} {i + 1}
+              {p.kind === "extra" ? t("cal.banco") : `${t("cal.period")} ${i + 1}`}
               <em>
-                <span className={s.numFerias}>{p.length}</span>+
-                <span className={s.numExtra}>{extrasOf(w)}</span>
+                <span className={p.kind === "extra" ? s.numBanco : s.numFerias}>{p.length}</span>
+                {p.attachedDays > 0 && (
+                  <>
+                    +<span className={s.numBanco}>{p.attachedDays}</span>
+                  </>
+                )}
+                +<span className={s.numExtra}>{extrasOf(w, p)}</span>
               </em>
             </button>
           );
@@ -265,7 +284,7 @@ export function CalendarView({
                         title={conflict ? t("cal.optConflict") : undefined}
                       >
                         {monthName(o.startDate)}{" "}
-                        <em className={s.numExtra}>+{extrasOf(o)}</em>
+                        <em className={s.numExtra}>+{extrasOf(o, period)}</em>
                       </button>
                     );
                   })}
@@ -279,10 +298,16 @@ export function CalendarView({
               {t("cal.inicio")} <strong>{brDate(win.startDate)}</strong>
             </span>
             <span>
-              {t("cal.retorno")} <strong>{brDate(addDays(win.endDate, 1))}</strong>
+              {t("cal.retorno")} <strong>{brDate(addDays(lastBooked(win), 1))}</strong>
             </span>
+            {period.kind === "vacation" && win.extraDates?.length ? (
+              <span>
+                {t("cal.bancoDates")}{" "}
+                <strong>{win.extraDates.map((d) => brDate(d).slice(0, 5)).join(", ")}</strong>
+              </span>
+            ) : null}
             <span>
-              {t("cal.extras")} <strong>{extrasOf(win)}</strong>
+              {t("cal.extras")} <strong>{extrasOf(win, period)}</strong>
             </span>
             <span>
               {t("cal.total")} <strong>{win.totalRestDays}</strong>
@@ -296,7 +321,7 @@ export function CalendarView({
             openDay={openDay}
             onToggle={(d) => setOpenDay((cur) => (cur === d ? null : d))}
           />
-          <Legend />
+          <Legend banco={hasBanco} />
         </>
       )}
     </div>
@@ -365,16 +390,22 @@ function kindClass(kind: DayKind | undefined, styles: typeof s): string {
   if (kind === "vacation") return styles.vacation!;
   if (kind === "extra") return styles.extra!;
   if (kind === "extra-holiday") return styles.extraHoliday!;
+  if (kind === "extra-day") return styles.bancoDay!;
   return "";
 }
 
-function Legend() {
+function Legend({ banco }: { banco: boolean }) {
   return (
     <div className={s.legend}>
       <span className={`${s.dot} ${s.vacation}`} /> {t("cal.legend.vacation")}
       <span className={`${s.dot} ${s.extra}`} /> {t("cal.legend.extra")}
       <span className={`${s.dot} ${s.extraHoliday}`} />{" "}
       {t("cal.legend.extraHoliday")}
+      {banco && (
+        <>
+          <span className={`${s.dot} ${s.bancoDay}`} /> {t("cal.legend.banco")}
+        </>
+      )}
     </div>
   );
 }

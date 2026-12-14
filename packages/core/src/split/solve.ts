@@ -3,6 +3,8 @@ import { compareDate, type ISODate } from "../calendar/date";
 import type { VacationWindow } from "../types";
 import { optimizeSingleBlock } from "../bridge/optimize";
 import { bestAssignment } from "../bridge/overlap";
+import { attachExtraDays, extraDaysBlocks, type ExtraDays } from "../bridge/banco";
+import { chooseExtraPlan, rankExtraPlans, type ExtraTarget } from "./extra-plan";
 import type { SplitConstraints, SplitScheme } from "./scheme";
 import { partitionsInto } from "./partitions";
 
@@ -18,6 +20,27 @@ export interface SolveOptions {
    * every CLT partition of 30 days). Callers own the Map's lifetime.
    */
   candidateCache?: Map<number, VacationWindow[]>;
+  /**
+   * Extra non-vacation days off (banco de horas…) to place alongside the
+   * blocks: attached to one block (`attach`) and/or as a block of their own
+   * (`separate`); the best feasible option wins. Not subject to `allowStart`.
+   */
+  extra?: ExtraPlacement;
+  /** Like `candidateCache`, for the extra-day candidates (same extra config). */
+  extraCache?: ExtraCache;
+}
+
+export interface ExtraPlacement extends ExtraDays {
+  attach: boolean;
+  separate: boolean;
+  /** Use an attached placement whenever one fits (see `chooseExtraPlan`). */
+  preferAttach?: boolean;
+}
+
+export interface ExtraCache {
+  /** Block length → its windows with the extra days attached, by rest. */
+  attached: Map<number, VacationWindow[]>;
+  separate?: VacationWindow[];
 }
 
 export interface SplitPlan {
@@ -26,6 +49,8 @@ export interface SplitPlan {
   blocks: VacationWindow[];
   totalRestDays: number;
   totalWorkingDaysSpent: number;
+  /** Where the extra days went, when `SolveOptions.extra` was given. */
+  extraTarget?: ExtraTarget;
 }
 
 /** Every candidate window for one block length, ranked by total rest (best first). */
@@ -81,6 +106,10 @@ export function solveSplit(
   });
   const cap = candidateCap(parts.length);
 
+  if (opts.extra && opts.extra.days > 0) {
+    return solveWithExtra(cal, scheme, perBlock, from, to, opts.extra, opts.extraCache);
+  }
+
   let assignment = bestAssignment(perBlock.map((c) => c.slice(0, cap)));
   if (!assignment) {
     // The top-`cap` candidates per block all mutually collide — rare, but
@@ -102,6 +131,67 @@ export function solveSplit(
     blocks,
     totalRestDays: assignment.total,
     totalWorkingDaysSpent: blocks.reduce((s, b) => s + b.workingDaysSpent, 0),
+  };
+}
+
+const byRest = (a: VacationWindow, b: VacationWindow) =>
+  b.totalRestDays - a.totalRestDays || compareDate(a.startDate, b.startDate);
+
+/** `solveSplit` with extra days: rank every placement, keep the best. */
+function solveWithExtra(
+  cal: Calendar,
+  scheme: SplitScheme,
+  perBlock: VacationWindow[][],
+  from: ISODate,
+  to: ISODate,
+  extra: ExtraPlacement,
+  cache: ExtraCache = { attached: new Map() },
+): SplitPlan {
+  const parts = scheme.parts;
+  const attached = extra.attach
+    ? parts.map((len, i) => {
+        let list = cache.attached.get(len);
+        if (!list) {
+          list = perBlock[i]!
+            .map((w) => attachExtraDays(cal, w, extra))
+            .filter((w): w is VacationWindow => w !== null)
+            .sort(byRest);
+          cache.attached.set(len, list);
+        }
+        return list;
+      })
+    : null;
+  let separate: VacationWindow[] | null = null;
+  if (extra.separate) {
+    cache.separate ??= extraDaysBlocks(cal, extra, from, to).sort(byRest);
+    separate = cache.separate;
+  }
+
+  const best = chooseExtraPlan(
+    rankExtraPlans(perBlock, attached, separate, candidateCap(parts.length + (separate ? 1 : 0))),
+    extra.preferAttach ?? false,
+  );
+  if (!best) {
+    throw new Error(
+      `no placement for parts [${parts.join(",")}] + ${extra.days} extra day(s) in [${from}, ${to}]`,
+    );
+  }
+  const { target, assignment } = best;
+  const lists =
+    target === "separate"
+      ? [...perBlock, separate!]
+      : perBlock.map((l, j) => (j === target ? attached![j]! : l));
+  const blocks = assignment.picks
+    .map((idx, i) => lists[i]![idx]!)
+    .sort((a, b) => compareDate(a.startDate, b.startDate));
+  return {
+    scheme,
+    blocks,
+    totalRestDays: assignment.total,
+    totalWorkingDaysSpent:
+      blocks.reduce((s, b) => s + b.workingDaysSpent, 0) +
+      (target === "separate" ? 0 : extra.days),
+    extraTarget: target,
   };
 }
 

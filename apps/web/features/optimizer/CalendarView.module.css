@@ -109,6 +109,12 @@
   font-weight: 700;
 }
 
+.numBanco {
+  color: var(--warm);
+  font-weight: 700;
+}
+
+
 /* Compact 2-column grid so each year group stays narrow and the groups sit
    side by side; extra months wrap downward within the group. */
 .monthTabs {
@@ -280,6 +286,10 @@
 }
 .extraHoliday {
   background: #ef4444;
+  color: #fff;
+}
+.bancoDay {
+  background: var(--warm);
   color: #fff;
 }
 

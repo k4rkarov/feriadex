@@ -68,6 +68,8 @@
 - [ ] `wip`  E5. Design system: Tailwind preset + CSS Modules + tokens/dark mode **done**; shadcn/ui components **todo**.
 - [x] `done` E6. Static export (`output: 'export'`) building to `out/` (107 KB first load, prerendered). No `/api` (deferred). CDN deploy config **todo**.
 
+- [x] `done` E8. **Banco de horas placement**: "Junto às férias" (attach, fallback separate) / "Separado" + rule any date / specific month with "Ativar no período" radio; shared via `bm`/`bq`/`bp`.
+
 - [ ] `todo` E7. **Make `core` `bestAssignment` polynomial** (`bridge/overlap.ts`): equal-size periods defeat the branch-and-bound pruning (5 blocks ≈ 1s, 6 ≈ 11s, 7+ freezes). Symmetry-break equal-length periods or DP over the timeline; then raise `MAX_BLOCKS` in `apps/web/lib/limits.ts`.
 
 ## Epic F — Differentiator features (P2)

@@ -1,7 +1,12 @@
-import type { WorkingWeek } from "@feriadex/core";
+import type { DateRule, ExtraMode, ExtraTarget, WorkingWeek } from "@feriadex/core";
 import { BR_STATES } from "@feriadex/holidays";
 import { isISODate } from "./brDate";
-import { MAX_AVAILABLE_DAYS, MAX_BANCO_DAYS, MAX_BLOCKS, MAX_EXCLUDED } from "./limits";
+import {
+  MAX_AVAILABLE_DAYS,
+  MAX_BANCO_DAYS,
+  MAX_BLOCKS,
+  MAX_EXCLUDED,
+} from "./limits";
 
 /** A shareable study, encoded as readable query params. */
 export interface Study {
@@ -11,11 +16,26 @@ export interface Study {
   availableDays: number;
   div: number[]; // selected block sizes, e.g. [14, 11, 5]
   banco: number;
+  bancoMode: ExtraMode;
+  bancoRule: DateRule;
+  /** Where the banco days were placed (period index or separate); null = best. */
+  bancoTarget: ExtraTarget | null;
   from: string;
   to: string;
   week: WorkingWeek;
   excluded: string[]; // holiday dates the user unchecked
   picks: string[]; // start date of the window chosen in each period
+}
+
+/** `m_2` = any day of February; any date → "" (omitted). */
+function ruleToStr(r: DateRule): string {
+  return r.kind === "month" ? `m_${r.month}` : "";
+}
+
+function strToRule(raw: string): DateRule | undefined {
+  const m = /^m_(\d{1,2})$/.exec(raw);
+  const month = m ? intIn(m[1]!, 1, 12) : undefined;
+  return month ? { kind: "month", month } : undefined;
 }
 
 const weekToStr = (w: WorkingWeek): string =>
@@ -34,7 +54,14 @@ export function encodeStudy(s: Study): string {
   p.set("clt", s.clt ? "1" : "0");
   p.set("dias", String(s.availableDays));
   if (s.div.length) p.set("div", s.div.join("-"));
-  if (s.banco) p.set("banco", String(s.banco));
+  if (s.banco) {
+    p.set("banco", String(s.banco));
+    if (s.bancoMode === "separate") p.set("bm", "s");
+    const rule = s.bancoRule ? ruleToStr(s.bancoRule) : "";
+    if (rule) p.set("bq", rule);
+    if (s.bancoTarget != null)
+      p.set("bp", s.bancoTarget === "separate" ? "0" : String(s.bancoTarget + 1));
+  }
   p.set("de", s.from);
   p.set("ate", s.to);
   p.set("sem", weekToStr(s.week));
@@ -72,6 +99,16 @@ export function parseStudy(qs: string): Partial<Study> {
     if (div.length <= MAX_BLOCKS && div.every((n) => n !== undefined)) out.div = div as number[];
   }
   if (p.has("banco")) out.banco = intIn(p.get("banco"), 0, MAX_BANCO_DAYS);
+  if (p.get("bm") === "s") out.bancoMode = "separate";
+  else if (p.has("bm")) out.bancoMode = "attach";
+  if (p.has("bq")) {
+    const rule = strToRule(p.get("bq")!);
+    if (rule) out.bancoRule = rule;
+  }
+  if (p.has("bp")) {
+    const bp = intIn(p.get("bp"), 0, MAX_BLOCKS);
+    if (bp !== undefined) out.bancoTarget = bp === 0 ? "separate" : bp - 1;
+  }
   const de = p.get("de");
   if (de && isISODate(de)) out.from = de;
   const ate = p.get("ate");
@@ -81,7 +118,7 @@ export function parseStudy(qs: string): Partial<Study> {
     out.excluded = p.get("exc")!.split(",").filter(isISODate).slice(0, MAX_EXCLUDED);
   if (p.has("ini")) {
     const picks = p.get("ini")!.split(",");
-    // +1: the banco de horas block is an extra period.
+    // +1: banco days placed as a block of their own are an extra period.
     if (picks.length <= MAX_BLOCKS + 1 && picks.every(isISODate)) out.picks = picks;
   }
   return out;

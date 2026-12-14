@@ -26,7 +26,12 @@ optimization runs in the browser.
     ranked by best rest.
   - **CLT off (free):** a block builder — stepper for the number of blocks,
     one number field per block, live total, and "Equilibrar".
-  - **Banco de horas:** extra days placed as an additional optimized block.
+  - **Banco de horas:** extra days off (only working days count).
+    "Junto às férias" (default) attaches them right before/after a vacation
+    period (falls back to their own block if none fits); "Separado" keeps
+    them apart. "Quando pode usar": any date or a specific month (e.g.
+    birthday month) — then "Ativar no período" picks the period (1–3).
+    Banco days count as gained rest in the "+N dias de folga" headline.
 - Results as **period tabs**: each period offers the **best window per month**
   (grouped by year) as sub-tabs; picking one shows a **colored month calendar**
   (Férias / Fim de semana / extra) with Início · Retorno · Extras · Total,

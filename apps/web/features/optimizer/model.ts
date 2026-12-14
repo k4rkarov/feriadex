@@ -1,9 +1,20 @@
 import {
+  attachExtraDays,
+  compareDate,
   createCalendar,
+  extraDaysBlocks,
   optimizeSingleBlock,
   partitionsInto,
+  rankExtraPlans,
+  ruleAllows,
   solveSplit,
   type Calendar,
+  type DateRule,
+  type ExtraCache,
+  type ExtraMode,
+  type ExtraPlacement,
+  type ExtraPlan,
+  type ExtraTarget,
   type Holiday,
   type VacationWindow,
   type WorkingWeek,
@@ -53,8 +64,33 @@ export interface SplitConfig {
   periods: number;
   /** Explicit block sizes (PJ custom only). Null → app generates schemes. */
   customParts: number[] | null;
-  /** Banco de horas: extra days off, placed as a separate optimized block. */
+  /** Banco de horas: extra (non-vacation) days off. */
   banco: number;
+  /** How the banco days may be placed (attached to a period / separate). */
+  bancoMode: BancoMode;
+  /** Which dates the banco days may fall on (always within the search window). */
+  bancoRule: DateRule;
+}
+
+/** See core `ExtraMode`. */
+export type BancoMode = ExtraMode;
+
+/** The core placement config for the banco days, or undefined when none. */
+export function bancoPlacement(
+  config: Pick<SplitConfig, "banco" | "bancoMode" | "bancoRule">,
+  from: string,
+  to: string,
+): ExtraPlacement | undefined {
+  if (config.banco <= 0) return undefined;
+  return {
+    days: config.banco,
+    allowed: (d) =>
+      compareDate(d, from) >= 0 && compareDate(d, to) <= 0 && ruleAllows(config.bancoRule, d),
+    attach: config.bancoMode === "attach",
+    // Attach mode falls back to a separate block when no period fits.
+    separate: true,
+    preferAttach: config.bancoMode === "attach",
+  };
 }
 
 export interface Scheme {
@@ -70,7 +106,7 @@ export interface Scheme {
  * the floor (one block ≥ minMain, others ≥ minOther), ranked by best
  * achievable rest. RH example schemes are flagged. Ranked by the true
  * non-overlapping placement (`solveSplit`, BACKLOG C5) — including the banco
- * de horas block, since it competes for the same calendar as everything else
+ * de horas days, since they compete for the same calendar as everything else
  * — not an independent per-block estimate, so the ordering matches what the
  * calendar view can actually achieve.
  */
@@ -78,7 +114,7 @@ export function buildSchemes(
   cal: Calendar,
   availableDays: number,
   periods: number,
-  banco: number,
+  extra: ExtraPlacement | undefined,
   minMain: number,
   minOther: number,
   from: string,
@@ -95,19 +131,18 @@ export function buildSchemes(
   // nearly every 30-day/3-period CLT split), so this avoids recomputing
   // optimizeSingleBlock for the same length once per partition.
   const candidateCache = new Map<number, VacationWindow[]>();
+  const extraCache: ExtraCache = { attached: new Map() };
 
   return partitions
     .map((parts) => {
-      const allParts = banco > 0 ? [...parts, banco] : parts;
       let maxRest = 0;
       try {
-        maxRest = solveSplit(
-          cal,
-          { totalDays: allParts.reduce((a, b) => a + b, 0), parts: allParts },
-          from,
-          to,
-          { allowStart, candidateCache },
-        ).totalRestDays;
+        maxRest = solveSplit(cal, { totalDays: availableDays, parts }, from, to, {
+          allowStart,
+          candidateCache,
+          extra,
+          extraCache,
+        }).totalRestDays;
       } catch {
         // No non-overlapping placement fits this partition in the window —
         // rank it last rather than hide it (mirrors bestSplit's skip logic).
@@ -173,12 +208,30 @@ export function buildCalendar(
 }
 
 export interface PeriodOptions {
-  /** Block length in days. */
+  /** `vacation` = a vacation block; `extra` = a block of banco days only. */
+  kind: "vacation" | "extra";
+  /** Days booked: vacation length, or the banco days for an `extra` block. */
   length: number;
+  /** Banco days attached to this vacation period's options (0 when none). */
+  attachedDays: number;
   /** Best window per start-month, ranked by total rest (most first). */
   options: VacationWindow[];
   /** Every candidate start date in range for this length (feeds the heatmap). */
   allWindows: VacationWindow[];
+}
+
+const byRest = (a: VacationWindow, b: VacationWindow) =>
+  b.totalRestDays - a.totalRestDays || (a.startDate < b.startDate ? -1 : 1);
+
+/** The best window per start-month, ranked by total rest. */
+function bestPerMonth(all: readonly VacationWindow[]): VacationWindow[] {
+  const byMonth = new Map<string, VacationWindow>();
+  for (const w of all) {
+    const key = w.startDate.slice(0, 7);
+    const cur = byMonth.get(key);
+    if (!cur || w.totalRestDays > cur.totalRestDays) byMonth.set(key, w);
+  }
+  return [...byMonth.values()].sort(byRest);
 }
 
 /**
@@ -203,19 +256,62 @@ export function computePeriods(
       limit: Infinity,
       allowStart,
     });
-    const byMonth = new Map<string, VacationWindow>();
-    for (const w of all) {
-      const key = w.startDate.slice(0, 7);
-      const cur = byMonth.get(key);
-      if (!cur || w.totalRestDays > cur.totalRestDays) byMonth.set(key, w);
-    }
-    const options = [...byMonth.values()].sort(
-      (a, b) =>
-        b.totalRestDays - a.totalRestDays ||
-        (a.startDate < b.startDate ? -1 : 1),
-    );
-    return { length, options, allWindows: all };
+    return { kind: "vacation", length, attachedDays: 0, options: bestPerMonth(all), allWindows: all };
   });
+}
+
+export interface BancoOptions {
+  /** Each vacation period with the banco days attached (null: not allowed). */
+  attached: PeriodOptions[] | null;
+  /** The banco days as a block of their own (null: not allowed / no fit). */
+  separate: PeriodOptions | null;
+  /** Every feasible placement, most total rest first. */
+  plans: ExtraPlan[];
+}
+
+/**
+ * Where the banco days can go for the given vacation periods: attached to
+ * each period (best attached window per month) and/or as a separate block,
+ * with every feasible placement ranked as a full conflict-free plan.
+ */
+export function computeBancoOptions(
+  cal: Calendar,
+  base: PeriodOptions[],
+  extra: ExtraPlacement,
+  from: string,
+  to: string,
+): BancoOptions {
+  const attached = extra.attach
+    ? base.map((p): PeriodOptions => {
+        const all = p.allWindows
+          .map((w) => attachExtraDays(cal, w, extra))
+          .filter((w): w is VacationWindow => w !== null);
+        return { ...p, attachedDays: extra.days, options: bestPerMonth(all), allWindows: all };
+      })
+    : null;
+  let separate: PeriodOptions | null = null;
+  if (extra.separate) {
+    const all = extraDaysBlocks(cal, extra, from, to);
+    if (all.length) {
+      separate = { kind: "extra", length: extra.days, attachedDays: 0, options: bestPerMonth(all), allWindows: all };
+    }
+  }
+  const plans = rankExtraPlans(
+    base.map((p) => p.options),
+    attached?.map((p) => p.options) ?? null,
+    separate?.options ?? null,
+  );
+  return { attached, separate, plans };
+}
+
+/** The period list the calendar shows for a given banco placement. */
+export function periodsForTarget(
+  base: PeriodOptions[],
+  banco: BancoOptions,
+  target: ExtraTarget,
+): PeriodOptions[] {
+  if (target === "separate") return banco.separate ? [...base, banco.separate] : base;
+  return base.map((p, i) => (i === target && banco.attached ? banco.attached[i]! : p));
 }
 
 /** Parse "14, 11, 5" into `[14, 11, 5]` (ignores blanks/non-numbers). */

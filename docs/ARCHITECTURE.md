@@ -77,9 +77,12 @@ feriadex/
 ├── packages/
 │   ├── core/                    # PURE engine (no I/O, no deps)
 │   │   ├── src/
-│   │   │   ├── calendar/        # date utils, calendar, easter (Computus), start-rule
-│   │   │   ├── bridge/          # evaluate, optimize (rank by efficiency), describe
-│   │   │   ├── split/           # scheme + validate, partitions, solve/bestSplit
+│   │   │   ├── calendar/        # date utils, calendar, easter (Computus), start-rule,
+│   │   │   │                    #   date-rule (where extra days may fall)
+│   │   │   ├── bridge/          # evaluate, optimize (rank by efficiency), describe,
+│   │   │   │                    #   banco (attach extra days / own block)
+│   │   │   ├── split/           # scheme + validate, partitions, solve/bestSplit,
+│   │   │   │                    #   extra-plan (rank extra-day placements)
 │   │   │   └── types.ts         # Holiday, VacationWindow
 │   │   └── test/                # deterministic scenario tests
 │   ├── holidays/                # providers + baked data
@@ -126,6 +129,16 @@ Given an entitlement (e.g. 30 days) and a **LaborPolicy**, enumerate *valid*
 partitions (multiset, order-independent), then for each partition place every
 block in its best bridge window **within the deadline**, maximizing total rest
 of the whole set. See BACKLOG epic "Configurable splitting".
+
+**Extra days (banco de horas).** Non-vacation days off, spent only on working
+days and limited by a `DateRule`. They either attach to one vacation block
+(right before/after its rest span; the block itself is unchanged, so legal
+start rules still apply to it) or form a block of their own. Every feasible
+placement is solved as a full conflict-free assignment (`rankExtraPlans`).
+Raw total rest nearly always favours a separate block (a lone Friday "earns"
+its weekend), so mode `attach` prefers attaching when it fits and falls back
+to a separate block (`chooseExtraPlan`); with a month rule the user picks
+the period.
 
 Input contract:
 ```ts

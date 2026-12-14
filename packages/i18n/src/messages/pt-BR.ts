@@ -15,7 +15,9 @@ export const ptBR = {
   "celebrate.emoji": "🎉",
   "celebrate.none": "Nenhuma emenda nessas datas — tente outro mês.",
   "celebrate.sub.a": "Tirando",
-  "celebrate.sub.b": "dias de férias, você descansa",
+  "celebrate.sub.b": "dias de férias",
+  "celebrate.sub.banco": "de banco",
+  "celebrate.sub.rest": ", você descansa",
   "celebrate.sub.c": "dias.",
 
   "header.lawInfo":
@@ -80,7 +82,21 @@ export const ptBR = {
     "Em quantos períodos partir as férias. CLT permite até 3.",
   "split.banco": "Banco de horas",
   "split.banco.info":
-    "Dias extras (banco de horas) além do limite anual — vira um bloco de folga à parte.",
+    "Dias extras (banco de horas, folga de aniversário…) além das férias. Só contam dias úteis; dá para juntar a um período de férias ou usar à parte.",
+  "banco.mode": "Encaixe do banco",
+  "banco.mode.info":
+    "Junto às férias: cola o banco antes ou depois de um período de férias (se não couber em nenhum, vira uma folga à parte). Separado: sempre uma folga à parte.",
+  "banco.mode.attach": "Junto às férias",
+  "banco.mode.separate": "Separado",
+  "banco.rule": "Quando pode usar",
+  "banco.rule.info":
+    "Restrinja o banco a um mês — ex.: folga de aniversário só no mês do aniversário. Vale sempre dentro do período de busca.",
+  "banco.rule.any": "Qualquer data",
+  "banco.rule.month": "Mês específico",
+  "banco.month": "Mês",
+  "banco.activateIn": "Ativar no período",
+  "banco.noFit":
+    "Não deu para encaixar o banco de horas nas datas permitidas. Revise a regra, o encaixe ou o período de busca.",
   "split.noScheme": "Nenhuma divisão válida para esses dias/períodos.",
   "split.max": "máx",
   "split.rh": "RH",
@@ -112,6 +128,9 @@ export const ptBR = {
   "cal.legend.vacation": "Férias",
   "cal.legend.extra": "Fim de semana",
   "cal.legend.extraHoliday": "extra",
+  "cal.legend.banco": "Banco de horas",
+  "cal.banco": "Banco",
+  "cal.bancoDates": "Banco",
   "cal.optConflict": "Este mês se sobrepõe a outro período já escolhido",
   "share.copy": "Compartilhar link do estudo",
   "share.copied": "Link copiado!",
@@ -128,6 +147,7 @@ export const ptBR = {
   "export.googleCalendar": "Adicionar ao Google Calendar",
   "export.ics": "Baixar .ics",
   "export.eventTitle": "Férias — Período",
+  "export.bancoTitle": "Folga — Banco de horas",
 
   "month.0": "Janeiro",
   "month.1": "Fevereiro",

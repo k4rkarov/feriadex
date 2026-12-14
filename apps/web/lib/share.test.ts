@@ -8,6 +8,9 @@ const study: Study = {
   availableDays: 30,
   div: [14, 11, 5],
   banco: 2,
+  bancoMode: "separate",
+  bancoRule: { kind: "month", month: 2 },
+  bancoTarget: 1,
   from: "2026-12-10",
   to: "2027-12-09",
   week: [false, true, true, true, true, true, false],
@@ -18,6 +21,25 @@ const study: Study = {
 describe("parseStudy", () => {
   it("round-trips a valid study", () => {
     expect(parseStudy(encodeStudy(study))).toEqual(study);
+  });
+
+  it("round-trips an attached banco with any date", () => {
+    const s = { ...study, bancoMode: "attach" as const, bancoRule: { kind: "any" as const }, bancoTarget: "separate" as const };
+    expect(parseStudy(encodeStudy(s))).toEqual({ ...s, bancoMode: undefined, bancoRule: undefined });
+  });
+
+  it("omits banco defaults (attach, any date, suggested target)", () => {
+    const qs = encodeStudy({ ...study, bancoMode: "attach", bancoRule: { kind: "any" }, bancoTarget: null });
+    expect(qs).not.toMatch(/bm=|bq=|bp=/);
+  });
+
+  it("drops malformed banco params", () => {
+    const p = parseStudy("bq=m_13&bp=9");
+    expect(p.bancoRule).toBeUndefined();
+    expect(p.bancoTarget).toBeUndefined();
+    expect(parseStudy("bq=r_2027-02-01_2027-02-28").bancoRule).toBeUndefined();
+    expect(parseStudy("bq=d_2027-02-10").bancoRule).toBeUndefined();
+    expect(parseStudy("bm=j").bancoMode).toBe("attach"); // links from before "s" only
   });
 
   it("drops malformed dates instead of passing them on", () => {

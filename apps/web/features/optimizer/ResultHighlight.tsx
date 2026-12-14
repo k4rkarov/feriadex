@@ -8,10 +8,13 @@ import s from "./ResultHighlight.module.css";
 export function ResultHighlight({
   extras,
   vacationDays,
+  bancoDays,
   restDays,
 }: {
   extras: number;
   vacationDays: number;
+  /** Banco de horas days spent in the plan (0 when none). */
+  bancoDays: number;
   restDays: number;
 }) {
   return (
@@ -29,8 +32,14 @@ export function ResultHighlight({
         </p>
       )}
       <p className={s.sub}>
-        {t("celebrate.sub.a")} <strong>{vacationDays}</strong> {t("celebrate.sub.b")}{" "}
-        <strong>{restDays}</strong> {t("celebrate.sub.c")}
+        {t("celebrate.sub.a")} <strong>{vacationDays}</strong> {t("celebrate.sub.b")}
+        {bancoDays > 0 && (
+          <>
+            {" + "}
+            <strong>{bancoDays}</strong> {t("celebrate.sub.banco")}
+          </>
+        )}
+        {t("celebrate.sub.rest")} <strong>{restDays}</strong> {t("celebrate.sub.c")}
       </p>
     </div>
   );

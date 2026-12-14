@@ -7,7 +7,7 @@
 /** Max vacation days per study (two accrued CLT periods = 60). */
 export const MAX_AVAILABLE_DAYS = 60;
 
-/** Max "banco de horas" days added as an extra block. */
+/** Max "banco de horas" days (attached to a period or as their own block). */
 export const MAX_BANCO_DAYS = 60;
 
 /**

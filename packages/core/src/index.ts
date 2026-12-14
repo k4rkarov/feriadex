@@ -16,6 +16,7 @@ export { createCalendar, DEFAULT_WORKING_WEEK } from "./calendar/calendar";
 
 export { easterSunday } from "./calendar/easter";
 export { isAllowedStart } from "./calendar/start-rule";
+export { ANY_DATE, ruleAllows, type DateRule } from "./calendar/date-rule";
 
 export type { Holiday, VacationWindow } from "./types";
 
@@ -38,6 +39,19 @@ export {
 } from "./bridge/overlap";
 
 export {
+  attachExtraDays,
+  extraDaysBlocks,
+  type ExtraDays,
+} from "./bridge/banco";
+export {
+  chooseExtraPlan,
+  rankExtraPlans,
+  type ExtraMode,
+  type ExtraPlan,
+  type ExtraTarget,
+} from "./split/extra-plan";
+
+export {
   validateScheme,
   type SplitScheme,
   type SplitConstraints,
@@ -48,5 +62,7 @@ export {
   bestSplit,
   type SplitPlan,
   type SolveOptions,
+  type ExtraPlacement,
+  type ExtraCache,
 } from "./split/solve";
 export { partitionsInto } from "./split/partitions";

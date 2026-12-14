@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { partitionsInto } from "@feriadex/core";
+import { ANY_DATE, partitionsInto } from "@feriadex/core";
 import type { LaborPolicy } from "@feriadex/policies";
 import { t } from "@feriadex/i18n";
 import { InfoTip } from "../../components/InfoTip";
 import { MAX_AVAILABLE_DAYS, MAX_BANCO_DAYS, MAX_BLOCKS } from "../../lib/limits";
 import { SchemeTabs } from "./SchemeTabs";
+import { BancoEditor, type BancoSettings } from "./BancoEditor";
 import { type Scheme, type SplitConfig } from "./model";
 import s from "./SplitEditor.module.css";
 
@@ -20,8 +21,11 @@ export interface SplitInitial {
   availableDays?: number;
   periods?: number;
   banco?: number;
+  bancoSettings?: Partial<BancoSettings>;
   blocks?: number[];
 }
+
+const DEFAULT_BANCO: BancoSettings = { mode: "attach", rule: ANY_DATE };
 
 export function SplitEditor({
   policy,
@@ -30,6 +34,10 @@ export function SplitEditor({
   selectedScheme,
   onSelectScheme,
   initial,
+  from,
+  bancoTarget,
+  bancoFeasible,
+  onBancoTarget,
 }: {
   policy: LaborPolicy;
   onChange: (config: SplitConfig | null) => void;
@@ -37,11 +45,19 @@ export function SplitEditor({
   selectedScheme: number;
   onSelectScheme: (i: number) => void;
   initial?: SplitInitial;
+  /** Search window start (seeds the banco month rule). */
+  from: string;
+  /** Period the banco days are attached to (0-based), when attached. */
+  bancoTarget: number | null;
+  /** Periods the banco days can attach to. */
+  bancoFeasible: ReadonlySet<number>;
+  onBancoTarget: (period: number) => void;
 }) {
   // Defaults must match SSR; a shared study seeds these post-mount (below).
   const [availSelect, setAvailSelect] = useState("30");
   const [availText, setAvailText] = useState("30");
   const [bancoText, setBancoText] = useState("0");
+  const [bancoSettings, setBancoSettings] = useState<BancoSettings>(DEFAULT_BANCO);
   const [periods, setPeriods] = useState(3);
   const [blocks, setBlocks] = useState<string[]>(["10", "10", "10"]);
 
@@ -55,6 +71,10 @@ export function SplitEditor({
     setAvailSelect(d === 20 ? "20" : d === 30 ? "30" : "other");
     setAvailText(String(d));
     setBancoText(String(initial.banco ?? 0));
+    setBancoSettings({
+      mode: initial.bancoSettings?.mode ?? DEFAULT_BANCO.mode,
+      rule: initial.bancoSettings?.rule ?? DEFAULT_BANCO.rule,
+    });
     if (initial.periods) setPeriods(initial.periods);
     if (initial.blocks) setBlocks(initial.blocks.map(String));
   }, [initial]);
@@ -102,16 +122,22 @@ export function SplitEditor({
     blockNums.every((b) => Number.isFinite(b) && b >= 1) &&
     blockSum === availableDays;
 
+  const bancoConfig = {
+    banco,
+    bancoMode: bancoSettings.mode,
+    bancoRule: bancoSettings.rule,
+  };
+
   useEffect(() => {
     if (!availValid) return onChange(null);
     if (allowCustom) {
       if (!blocksValid) return onChange(null);
-      onChange({ availableDays, periods: blockNums.length, banco, customParts: blockNums });
+      onChange({ availableDays, periods: blockNums.length, ...bancoConfig, customParts: blockNums });
     } else {
-      onChange({ availableDays, periods: activePeriods, banco, customParts: null });
+      onChange({ availableDays, periods: activePeriods, ...bancoConfig, customParts: null });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [availText, availSelect, bancoText, blocks, activePeriods, allowCustom]);
+  }, [availText, availSelect, bancoText, bancoSettings, blocks, activePeriods, allowCustom]);
 
   const setBlockCount = (n: number) => {
     if (n < 1) return;
@@ -222,6 +248,18 @@ export function SplitEditor({
           </div>
         )}
       </div>
+
+      {banco > 0 && (
+        <BancoEditor
+          value={bancoSettings}
+          onChange={setBancoSettings}
+          from={from}
+          periods={allowCustom ? blocks.length : activePeriods}
+          target={bancoTarget}
+          feasible={bancoFeasible}
+          onTarget={onBancoTarget}
+        />
+      )}
 
       {allowCustom && (
         <div className={s.blocks}>

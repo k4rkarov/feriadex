@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { addDays, bestSplit, diffDays, type WorkingWeek } from "@feriadex/core";
+import {
+  addDays,
+  ANY_DATE,
+  bestSplit,
+  chooseExtraPlan,
+  diffDays,
+  type ExtraTarget,
+  type WorkingWeek,
+} from "@feriadex/core";
 import {
   brCities,
   holidayLists,
@@ -11,9 +19,12 @@ import {
 import { CLT, PJ } from "@feriadex/policies";
 import { t } from "@feriadex/i18n";
 import {
+  bancoPlacement,
   buildCalendar,
   buildSchemes,
+  computeBancoOptions,
   computePeriods,
+  periodsForTarget,
   DEFAULT_WEEK,
   loadHolidays,
   plusYearsISO,
@@ -54,6 +65,10 @@ export function Optimizer() {
   const [splitInitial, setSplitInitial] = useState<SplitInitial | null>(null);
   const [wantDiv, setWantDiv] = useState<number[] | null>(null);
   const [wantPicks, setWantPicks] = useState<string[] | null>(null);
+  // Banco placement the user picked in the result (null = the suggested one),
+  // and one carried by a restored study, applied once its plan exists.
+  const [bancoChoice, setBancoChoice] = useState<ExtraTarget | null>(null);
+  const [wantBancoTarget, setWantBancoTarget] = useState<ExtraTarget | null>(null);
   const [recents, setRecents] = useState<RecentStudy[]>([]);
 
   // Apply a study (from the shared-link URL or a saved recent) to every
@@ -72,10 +87,13 @@ export function Optimizer() {
     appliedDiv.current = false;
     setWantDiv(p.div ?? null);
     setWantPicks(p.picks?.length ? p.picks : null);
+    setWantBancoTarget(p.bancoTarget ?? null);
+    setBancoChoice(p.bancoTarget ?? null);
     setSplitInitial({
       availableDays: p.availableDays,
       periods: p.div?.length,
       banco: p.banco,
+      bancoSettings: { mode: p.bancoMode, rule: p.bancoRule },
       blocks: p.clt === false ? p.div : undefined,
     });
   };
@@ -138,6 +156,7 @@ export function Optimizer() {
     const calendar = buildCalendar(week, sets, excluded);
     const allowStart = policy.vacationStartAllowed;
     const isPJ = policy.minMainBlockDays <= 1;
+    const extra = bancoPlacement(config, from, to);
 
     let schemes: Scheme[];
     if (config.customParts) {
@@ -150,7 +169,7 @@ export function Optimizer() {
         from,
         to,
         policy,
-        { allowStart },
+        { allowStart, extra },
       );
       schemes = b ? [{ parts: b.scheme.parts, isRH: false, maxRest: 0 }] : [];
     } else {
@@ -161,7 +180,7 @@ export function Optimizer() {
         calendar,
         config.availableDays,
         config.periods,
-        config.banco,
+        extra,
         policy.minMainBlockDays,
         policy.minOtherBlockDays,
         from,
@@ -170,7 +189,7 @@ export function Optimizer() {
         rh,
       );
     }
-    return schemes.length ? { schemes, cal: calendar, allowStart } : null;
+    return schemes.length ? { schemes, cal: calendar, allowStart, extra } : null;
   }, [config, sets, week, policy, from, to, excluded]);
 
   const [schemeIdx, setSchemeIdx] = useState(0);
@@ -190,17 +209,51 @@ export function Optimizer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [schemeData]);
 
-  // Per-period month options for the selected scheme (+ banco block).
-  const periods = useMemo(() => {
+  // Per-period month options for the selected scheme, plus where the banco
+  // days can go (attached to a period / separate), each ranked as a full plan.
+  const plan = useMemo(() => {
     if (!schemeData || !config) return null;
     const sc = schemeData.schemes[Math.min(schemeIdx, schemeData.schemes.length - 1)];
     if (!sc) return null;
-    const parts = config.banco > 0 ? [...sc.parts, config.banco] : sc.parts;
-    const ps = computePeriods(schemeData.cal, parts, from, to, schemeData.allowStart);
-    return ps.some((p) => p.options.length === 0) ? null : ps;
+    const base = computePeriods(schemeData.cal, sc.parts, from, to, schemeData.allowStart);
+    if (base.some((p) => p.options.length === 0)) return null;
+    const banco = schemeData.extra
+      ? computeBancoOptions(schemeData.cal, base, schemeData.extra, from, to)
+      : null;
+    return { base, banco };
   }, [schemeData, schemeIdx, config, from, to]);
 
-  const noFit = Boolean(config && sets && !periods);
+  // The suggested placement, unless the user picked a period for a
+  // month-limited banco ("Ativar no período") and it still fits.
+  const suggested = plan?.banco
+    ? chooseExtraPlan(plan.banco.plans, config?.bancoMode === "attach")
+    : undefined;
+  const userPicks = config?.bancoMode === "attach" && config.bancoRule.kind === "month";
+  const bancoTarget =
+    userPicks &&
+    bancoChoice != null &&
+    plan?.banco?.plans.some((p) => p.target === bancoChoice)
+      ? bancoChoice
+      : (suggested?.target ?? null);
+  const bancoFeasible = useMemo(
+    () =>
+      new Set(
+        (plan?.banco?.plans ?? [])
+          .map((p) => p.target)
+          .filter((t): t is number => t !== "separate"),
+      ),
+    [plan],
+  );
+
+  const periods = useMemo(() => {
+    if (!plan) return null;
+    if (!plan.banco) return plan.base;
+    if (bancoTarget == null) return null;
+    return periodsForTarget(plan.base, plan.banco, bancoTarget);
+  }, [plan, bancoTarget]);
+
+  const bancoNoFit = Boolean(plan?.banco && plan.banco.plans.length === 0);
+  const noFit = Boolean(config && sets && !plan);
 
   // date → holiday name, for the clickable calendar days.
   const holidayNames = useMemo(() => {
@@ -230,6 +283,9 @@ export function Optimizer() {
       availableDays: config?.availableDays ?? 30,
       div: config?.customParts ?? cur?.parts ?? [],
       banco: config?.banco ?? 0,
+      bancoMode: config?.bancoMode ?? "attach",
+      bancoRule: config?.bancoRule ?? ANY_DATE,
+      bancoTarget: plan?.banco ? bancoTarget : null,
       from,
       to,
       week,
@@ -358,9 +414,17 @@ export function Optimizer() {
           }
           onSelectScheme={setSchemeIdx}
           initial={splitInitial ?? undefined}
+          from={from}
+          bancoTarget={typeof bancoTarget === "number" ? bancoTarget : null}
+          bancoFeasible={bancoFeasible}
+          onBancoTarget={(i) => {
+            setWantBancoTarget(null);
+            setBancoChoice(i);
+          }}
         />
         {rangeError && <p className={s.error}>{rangeError}</p>}
         {noFit && <p className={s.error}>{t("result.noFit")}</p>}
+        {bancoNoFit && <p className={s.error}>{t("banco.noFit")}</p>}
         {periods && schemeData && (
           <CalendarView
             periods={periods}
@@ -370,8 +434,14 @@ export function Optimizer() {
             to={to}
             onShare={copyLink}
             copied={copied}
-            initialPicks={wantPicks}
-            onPicksApplied={() => setWantPicks(null)}
+            // Restored picks index the restored banco placement: wait for it.
+            initialPicks={
+              wantBancoTarget == null || wantBancoTarget === bancoTarget ? wantPicks : null
+            }
+            onPicksApplied={() => {
+              setWantPicks(null);
+              setWantBancoTarget(null);
+            }}
           />
         )}
       </div>

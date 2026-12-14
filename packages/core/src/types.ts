@@ -34,4 +34,10 @@ export interface VacationWindow {
   trailingFree: number;
   totalRestDays: number;
   efficiency: number;
+  /**
+   * Extra non-vacation days off spent in this stretch (banco de horas…), when
+   * any: either attached around the block (they sit inside `leadingFree` /
+   * `trailingFree`) or, for a block made only of them, its working days.
+   */
+  extraDates?: ISODate[];
 }
