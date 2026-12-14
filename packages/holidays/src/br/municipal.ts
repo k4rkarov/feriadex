@@ -5,7 +5,7 @@ const pad = (n: number): string => String(n).padStart(2, "0");
 
 /**
  * Municipal holidays for a city (by IBGE code) in a year range. Holidays are
- * stored year-free (`{month, day, name}`, they recur every year) and
+ * stored year-free (`{month, day, name, description?}`, they recur every year; `description` = legal basis) and
  * expanded to ISO dates on demand for the requested range. Lazy per-UF.
  */
 export async function brMunicipalHolidays(
@@ -25,6 +25,7 @@ export async function brMunicipalHolidays(
       out.push({
         date: `${y}-${pad(h.month)}-${pad(h.day)}`,
         name: h.name,
+        ...(h.description ? { description: h.description } : {}),
         level: "municipal",
         observance: "official",
       });

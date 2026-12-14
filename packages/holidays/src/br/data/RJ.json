@@ -255,17 +255,14 @@
             {
                 "month": 1,
                 "day": 15,
-                "name": "Santo Amaro"
-            },
-            {
-                "month": 3,
-                "day": 28,
-                "name": "Fundação de Campos"
+                "name": "Santo Amaro",
+                "description": "Consta na relação de feriados do TJRJ; lei municipal não localizada"
             },
             {
                 "month": 8,
                 "day": 6,
-                "name": "Santíssimo Salvador"
+                "name": "Santíssimo Salvador (Padroeiro)",
+                "description": "Consta na relação de feriados do TJRJ; lei municipal não localizada"
             }
         ]
     },
@@ -1094,7 +1091,8 @@
             {
                 "month": 1,
                 "day": 20,
-                "name": "Dia de São Sebastião, Padroeiro da cidade (Lei nº 1.271/1988)"
+                "name": "Dia de São Sebastião (Padroeiro)",
+                "description": "Lei nº 5.146/2010"
             }
         ]
     },

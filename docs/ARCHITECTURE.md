@@ -88,7 +88,7 @@ feriadex/
 │   ├── holidays/                # providers + baked data
 │   │   ├── src/br/              # national (computed), estadual (rule table),
 │   │   │                        #   municipal (fetch-based loader), cities, counts, states
-│   │   │   └── data/            # {UF}.json: {ibge: {name, holidays:[{month,day,name}]}}
+│   │   │   └── data/            # {UF}.json: {ibge: {name, holidays:[{month,day,name,description?}]}}
 │   │   │                        #   one file per UF, all cities + deduped recurring holidays
 │   │   │                        #   (data lives under src/<cc>/ per country, not a shared src/data/)
 │   │   └── scripts/             # import-cities-municipal.ts (regenerate from IBGE + open dataset)

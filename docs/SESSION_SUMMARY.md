@@ -758,3 +758,22 @@ banco days may be used; (2) merge free banco days into a vacation period.
   (disabled where it can't fit; default = suggested period). Headline fixed:
   "+N dias de folga" = rest − vacation days (banco days count as gained; it
   showed +10 instead of +11). `bm` is now just `s`; `bq` only `m_<n>`.
+
+## Session — 2026-12-14 (cont.) — holiday law → description
+
+- Rule: the law/decree that sets a holiday is always `description`, never
+  part of `name`. Fixed national "Confraternização Universal" and "Dia da
+  Consciência Negra"; municipal data now supports `description`
+  (`HolidayRow`, `brMunicipalHolidays` passes it through) and 17 source names
+  with a law tail were split (`scripts/split-law.ts`, also used by the
+  importer so a re-run keeps it). Guard test: no holiday name cites a law.
+- Researched laws: Recife — Lei nº 9.777/1967 (São João, N. Sra. do Carmo,
+  N. Sra. da Conceição; Prefeitura do Recife). São Paulo — Lei nº
+  14.485/2007 consolidates (25/01, Finados, 20/11 — the latter from Lei nº
+  13.707/2004). Rio — Lei nº 5.146/2010 consolidates (20/01 São Sebastião;
+  the old "Lei nº 1.271/1988" could not be confirmed as the holiday law).
+  Campos dos Goytacazes — no municipal law found; 15/01 and 06/08 kept
+  (TJRJ holiday table), 28/03 removed (only a commemoration in the Lei
+  Orgânica).
+- Importer: curated cities now REPLACE the source rows (before, a source
+  name won over the curated one) and carry descriptions.

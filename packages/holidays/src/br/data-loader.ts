@@ -2,6 +2,8 @@ export interface HolidayRow {
   month: number;
   day: number;
   name: string;
+  /** Legal basis (law/decree), when known — never part of `name`. */
+  description?: string;
 }
 
 export interface CityRecord {

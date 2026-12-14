@@ -13,7 +13,7 @@
   `scripts/import-estadual.ts` into `src/data/estadual.json` (no runtime
   dependency, no key, no cost). Municipal: one JSON per UF
   (`src/br/data/{UF}.json`, all cities + name, holidays stored
-  year-free as `{month, day, name}` and deduped), regenerated via
+  year-free as `{month, day, name, description?}` and deduped), regenerated via
   `scripts/import-cities-municipal.ts`. Delivered to the browser as a
   content-hashed static asset (fetched per UF, cached forever via a manifest)
   rather than bundled into a JS chunk — decouples data size from the JS

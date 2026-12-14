@@ -7,7 +7,10 @@ describe("brNationalHolidays", () => {
   const byDate = new Map(y2026.map((h) => [h.date, h]));
 
   it("includes fixed official holidays, with their establishing law cited", () => {
-    expect(byDate.get("2026-01-01")?.name).toBe("Confraternização Universal (Lei nº 662/1949)");
+    expect(byDate.get("2026-01-01")?.name).toBe("Confraternização Universal");
+    expect(byDate.get("2026-01-01")?.description).toBe("Lei nº 662/1949");
+    expect(byDate.get("2026-11-20")?.name).toBe("Dia da Consciência Negra");
+    expect(byDate.get("2026-11-20")?.description).toBe("Lei nº 14.759/2023");
     expect(byDate.get("2026-04-21")?.name).toBe("Tiradentes");
     expect(byDate.get("2026-04-21")?.description).toBe("Lei nº 10.607/2002");
     expect(byDate.get("2026-12-25")?.name).toBe("Natal");

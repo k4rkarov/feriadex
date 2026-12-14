@@ -38,7 +38,7 @@
 - [x] `done` D5. Movable feasts via Computus (see B3).
 - [ ] `todo` D8. Enrich capital municipal names where the open dataset is generic
       (~79% of entries). Now a direct edit to `src/br/data/{UF}.json`
-      (one flat file per UF, `{month, day, name}`, no year noise) — no code change.
+      (one flat file per UF, `{month, day, name, description?}`, no year noise) — no code change.
 - [x] `done` D9. Merge `cities/{UF}.json` into `municipal/{UF}.json` (one file,
       one loader); dedupe holiday rows across years (`{date}` → `{month, day}`,
       -63% rows); drop movable-feast entries incorrectly stored as fixed dates;

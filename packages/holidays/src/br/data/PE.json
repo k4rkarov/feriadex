@@ -1875,17 +1875,20 @@
             {
                 "month": 6,
                 "day": 24,
-                "name": "São João (Lei nº 9.777/1967)"
+                "name": "São João",
+                "description": "Lei nº 9.777/1967"
             },
             {
                 "month": 7,
                 "day": 16,
-                "name": "Nossa Senhora do Carmo"
+                "name": "Nossa Senhora do Carmo (Padroeira)",
+                "description": "Lei nº 9.777/1967"
             },
             {
                 "month": 12,
                 "day": 8,
-                "name": "N. Sra. da Conceição"
+                "name": "N. Sra. da Conceição",
+                "description": "Lei nº 9.777/1967"
             }
         ]
     },

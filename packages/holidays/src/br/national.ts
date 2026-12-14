@@ -41,7 +41,7 @@ export function brNationalHolidays(year: number): Holiday[] {
   const easter = easterSunday(year);
 
   const official: Holiday[] = [
-    { date: fixed(year, 1, 1), name: "Confraternização Universal (Lei nº 662/1949)" },
+    { date: fixed(year, 1, 1), name: "Confraternização Universal", description: "Lei nº 662/1949" },
     {
       date: addDays(easter, -2),
       name: "Sexta-feira Santa",
@@ -60,7 +60,8 @@ export function brNationalHolidays(year: number): Holiday[] {
   if (year >= 2024) {
     official.push({
       date: fixed(year, 11, 20),
-      name: "Dia da Consciência Negra (Lei nº 14.759/2023)",
+      name: "Dia da Consciência Negra",
+      description: "Lei nº 14.759/2023",
       level: "national",
       observance: "official",
     });

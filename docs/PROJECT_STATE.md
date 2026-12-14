@@ -17,7 +17,9 @@ Working app (`apps/web`):
   doodles; header "Como funciona" popover + law link + theme toggle.
 - **Holiday counter**, 4 levels — national / regional / municipal /
   **facultativo** — clickable to list dates; per-day checkboxes (+ "Todos" per
-  category) to exclude days you'll work; facultativos carry a short description.
+  category) to exclude days you'll work. The legal basis (law/decree) is
+  always the holiday's `description`, never its name (guard test in
+  `br-local.test.ts`); facultativos carry a short note instead.
 - **Split**: CLT → all law-valid partitions ranked as tabs (`SchemeTabs`);
   free → block-stepper builder; **banco de horas** (`BancoEditor`): mode
   "Junto às férias" (attach when it fits, else separate) / "Separado"; rule

@@ -3,7 +3,11 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { Holiday } from "@feriadex/core";
 import { brCities } from "../src/br/cities";
+import { readdirSync } from "node:fs";
 import { brMunicipalHolidays } from "../src/br/municipal";
+import { brNationalHolidays } from "../src/br/national";
+import { brStateHolidays } from "../src/br/estadual";
+import { BR_STATES } from "../src/br/states";
 import { countHolidays } from "../src/br/counts";
 
 // The loaders fetch a static JSON asset (no manifest/basePath in tests, and
@@ -71,5 +75,33 @@ describe("countHolidays", () => {
     expect(c.regional).toBe(1);
     // The shared 2026-01-01 is claimed by national -> municipal keeps only its unique date.
     expect(c.municipal).toBe(1);
+  });
+});
+
+describe("legal basis lives in description", () => {
+  const LAW_IN_NAME = /\b(Leis?|Decreto)\s+(n[ºo°.]|\d)/;
+
+  it("no national, state or municipal holiday name cites a law", () => {
+    const names: string[] = [
+      ...brNationalHolidays(2026).map((h) => h.name),
+      ...BR_STATES.flatMap((st) => brStateHolidays(st.uf, 2026).map((h) => h.name)),
+    ];
+    for (const f of readdirSync(DATA_DIR).filter((x) => x.endsWith(".json"))) {
+      const data = JSON.parse(readFileSync(join(DATA_DIR, f), "utf8"));
+      for (const city of Object.values<{ holidays: { name: string }[] }>(data)) {
+        names.push(...city.holidays.map((h) => h.name));
+      }
+    }
+    expect(names.filter((n) => LAW_IN_NAME.test(n))).toEqual([]);
+  });
+
+  it("carries the municipal law as description", async () => {
+    const recife = await brMunicipalHolidays("PE", 2611606, 2027, 2027);
+    expect(recife.find((h) => h.date === "2027-07-16")).toMatchObject({
+      name: "Nossa Senhora do Carmo (Padroeira)",
+      description: "Lei nº 9.777/1967",
+    });
+    const sp = await brMunicipalHolidays("SP", 3550308, 2027, 2027);
+    expect(sp.find((h) => h.date === "2027-01-25")?.description).toBe("Lei nº 14.485/2007");
   });
 });

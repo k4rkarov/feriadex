@@ -10,14 +10,17 @@
  *   Names are often generic ("Feriado Municipal") — enrich over time by
  *   hand-editing the generated JSON directly (see docs/BACKLOG.md D8).
  *
- * Holidays are stored as `{ month, day, name }` (no year — municipal
+ * Holidays are stored as `{ month, day, name, description? }` (no year — municipal
  * holidays recur every year) and deduped across the fetched years: if a
  * given city+month/day carries two different names across years, the
  * generic "Feriado Municipal" loses to whichever real name is present.
  *
- * A small set of hand-curated recurring dates (well-known cases the open
- * dataset misses or lists only generically) is folded in at generation time
- * so it survives a full re-run — see CURATED below.
+ * The legal basis goes in `description`, never in the name: source names
+ * like "São João (Lei nº 9.777/1967)" are split by `splitLaw`.
+ *
+ * A small set of hand-curated cities (verified against official sources) is
+ * applied at generation time so it survives a full re-run — see CURATED
+ * below. A curated city's list REPLACES the source rows for that city.
  *
  * Output (per-UF, one combined file, replaces the old separate cities/*.json):
  *   src/br/data/{UF}.json → { [ibge]: { name, holidays: [{month,day,name}] } }
@@ -28,6 +31,7 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { splitLaw } from "./split-law.ts";
 
 const IBGE = "https://servicodados.ibge.gov.br/api/v1/localidades/estados";
 const JOAO =
@@ -45,32 +49,50 @@ const OUT = join(import.meta.dirname, "..", "src", "br", "data");
 
 interface IbgeMun { id: number; nome: string }
 interface JoaoRow { data: string; nome: string; uf: string; codigo_ibge: number | null }
-interface HolidayRow { month: number; day: number; name: string }
+interface HolidayRow { month: number; day: number; name: string; description?: string }
 interface CityRecord { name: string; holidays: HolidayRow[] }
 
 /**
- * Well-known recurring municipal dates the open dataset misses or only
- * lists generically. Kept here (not as a runtime file) so a full
- * regeneration doesn't lose them — folded into the normal grouping step
- * below as if they were ordinary source rows.
+ * Hand-verified municipal holidays, with their legal basis. Each list is the
+ * city's complete set of fixed-date municipal holidays (national/estadual
+ * excluded) and replaces whatever the open dataset has for that city.
  */
-const CURATED: Record<number, { month: number; day: number; name: string }[]> = {
-  2611606: [{ month: 6, day: 24, name: "São João (Lei nº 9.777/1967)" }], // Recife
+const TJRJ = "Consta na relação de feriados do TJRJ; lei municipal não localizada";
+const CURATED: Record<number, HolidayRow[]> = {
+  // Recife — Lei nº 9.777/1967 (Prefeitura do Recife, "Feriados Municipais").
+  2611606: [
+    { month: 6, day: 24, name: "São João", description: "Lei nº 9.777/1967" },
+    { month: 7, day: 16, name: "Nossa Senhora do Carmo (Padroeira)", description: "Lei nº 9.777/1967" },
+    { month: 12, day: 8, name: "N. Sra. da Conceição", description: "Lei nº 9.777/1967" },
+  ],
+  // Rio de Janeiro — Lei nº 5.146/2010 consolidates the city calendar.
   3304557: [
-    { month: 1, day: 20, name: "São Sebastião — Padroeiro (Lei nº 1.271/1988)" },
-  ], // Rio de Janeiro
-  3550308: [{ month: 1, day: 25, name: "Aniversário de São Paulo" }], // São Paulo
+    { month: 1, day: 20, name: "Dia de São Sebastião (Padroeiro)", description: "Lei nº 5.146/2010" },
+  ],
+  // São Paulo — Lei nº 14.485/2007 consolidates the city holidays.
+  3550308: [
+    { month: 1, day: 25, name: "Aniversário de São Paulo", description: "Lei nº 14.485/2007" },
+    { month: 11, day: 2, name: "Finados", description: "Lei nº 14.485/2007" },
+    {
+      month: 11,
+      day: 20,
+      name: "Dia da Consciência Negra",
+      description: "Lei nº 13.707/2004, consolidada na Lei nº 14.485/2007",
+    },
+  ],
+  // Campos dos Goytacazes — no municipal law found; dates from the TJRJ
+  // holiday table. Mar 28 (elevation to city) is only a commemoration in the
+  // Lei Orgânica, not a holiday.
+  3301009: [
+    { month: 1, day: 15, name: "Santo Amaro", description: TJRJ },
+    { month: 8, day: 6, name: "Santíssimo Salvador (Padroeiro)", description: TJRJ },
+  ],
 
-  // RJ municipalities (strictly municipal dates — national/estadual excluded).
+  // Other RJ municipalities (strictly municipal dates; legal basis not yet sourced).
   3304151: [
     { month: 1, day: 4, name: "Emancipação de Quissamã" },
     { month: 2, day: 17, name: "N. Sra. do Desterro (Padroeira)" },
   ], // Quissamã
-  3301009: [
-    { month: 1, day: 15, name: "Santo Amaro" },
-    { month: 3, day: 28, name: "Fundação de Campos" },
-    { month: 8, day: 6, name: "Santíssimo Salvador (Padroeiro)" },
-  ], // Campos dos Goytacazes
   3303401: [
     { month: 5, day: 18, name: "Fundação de Nova Friburgo" },
     { month: 6, day: 24, name: "São João (Padroeiro)" },
@@ -102,6 +124,15 @@ function addRow(bucket: Map<string, string>, month: number, day: number, name: s
   const key = `${month}-${day}`;
   const existing = bucket.get(key);
   if (existing === undefined || existing === GENERIC) bucket.set(key, name);
+}
+
+/** Source rows → holiday rows, with any law in the name moved to `description`. */
+function toRows(bucket: Map<string, string>): HolidayRow[] {
+  return [...bucket].map(([key, raw]) => {
+    const [month, day] = key.split("-").map(Number) as [number, number];
+    const { name, description } = splitLaw(raw);
+    return description ? { month, day, name, description } : { month, day, name };
+  });
 }
 
 // Movable feasts (date shifts every year via Easter) that some cities list as
@@ -138,19 +169,6 @@ for (const year of YEARS) {
 }
 console.log(`Skipped ${skippedMovable} movable-feast rows (recur nationally, computed precisely elsewhere).`);
 
-// Fold in curated overrides for cities that already have joaopbini rows.
-// Cities with NO rows at all get their curated entries attached below,
-// per-city, once we know which UF each ibge belongs to.
-for (const [ibgeStr, entries] of Object.entries(CURATED)) {
-  const ibge = Number(ibgeStr);
-  for (const perUf of Object.values(rowsByUf)) {
-    if (perUf[ibge]) {
-      for (const c of entries) addRow(perUf[ibge], c.month, c.day, c.name);
-      break;
-    }
-  }
-}
-
 await mkdir(OUT, { recursive: true });
 
 let totalCities = 0;
@@ -162,17 +180,10 @@ for (const uf of UFS) {
   const out: Record<string, CityRecord> = {};
   for (const m of muns) {
     const bucket = perUf[m.id];
-    // Curated entries for a city with no joaopbini rows at all: attach now.
-    const curated = CURATED[m.id];
-    const holidays: HolidayRow[] = [];
-    const merged = bucket ?? new Map<string, string>();
-    if (!bucket && curated) {
-      for (const c of curated) addRow(merged, c.month, c.day, c.name);
-    }
-    for (const [key, name] of merged) {
-      const [month, day] = key.split("-").map(Number) as [number, number];
-      holidays.push({ month, day, name });
-    }
+    // A curated city replaces the source rows entirely.
+    const holidays: HolidayRow[] = CURATED[m.id]
+      ? CURATED[m.id]!.map((h) => ({ ...h }))
+      : toRows(bucket ?? new Map());
     holidays.sort((a, b) => a.month - b.month || a.day - b.day);
     out[String(m.id)] = { name: m.nome, holidays };
     totalCities++;
