@@ -793,3 +793,12 @@ banco days may be used; (2) merge free banco days into a vacation period.
 - Verified on an isolated build via CDP (Recife): badges, report URL, add
   a yearly Friday holiday → +10 → +11, survives reload, delete → back to
   +10. 108 tests, typecheck + lint clean.
+- D14: no "feriados-dev-oss" project exists; joaopbini's provenance is
+  "diversas fontes da web" (+ paid Feriados API); feriadosdobrasil.github.io
+  (~103 hand-researched cities) noted as D19 seed.
+- D15: state audit of all 27 UFs (3 research agents, cross-checked against
+  state decrees / TRE-TRF-TJ calendars / legislative portals). Results and
+  sources in KNOWLEDGE_GAPS G-H5. `estadual.ts` gains Easter-relative rules
+  (ES +8, RJ/GO Carnaval −47), `onSunday` (SC) and `servantsOnly` (GO →
+  emitted optional, routed to Facultativos in `loadHolidays`); PR 19/12
+  added as optional (public offices only). 112 tests.

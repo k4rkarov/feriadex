@@ -39,6 +39,26 @@
     is Oct 19; Mar 13 was only added to the state flag) — removed.
   - **RO** listed "Dia do Evangélico" (Jun 18) — declared unconstitutional by
     the STF (ADI 3940, 30/03/2020) — removed.
+  - **Second audit (2026-12-14, all 27 UFs)** — added: AC 20/01 Dia do
+    Católico (Lei 3.137/2016, state decree 11.809/2025); AL 30/11 Dia do
+    Evangélico (Lei 7.530/2013, Decreto 100.540/2024); ES N. Sra. da Penha,
+    Easter + 8 (Lei 11.010/2019, Decreto 133-S/2025); RJ Carnaval Tuesday
+    (Lei 5.243/2008); GO Carnaval, 24/10, 28/10 (Lei 20.756/2020 art. 269 —
+    civil-servant statute, so all GO entries are servants-only → optional).
+    Fixed citations: CE (Const. art. 18 p.ú., EC 73/2011), PE (Lei 16.059
+    revoked by Lei 16.241/2017, art. 49), RS (Const. art. 6º; "Lei
+    2.072/1953" unfounded), SC (Lei 18.531/2022, observed on the Sunday after
+    11/08 per Decreto 16/2023), AC 23/01 (the "revogada" note was unfounded).
+    Unconfirmed laws now say so: AL 16/09 (Lei 9.358/2024, press only), DF
+    21/04 (GDF decree only), MS 11/10 (no state law found; decree only).
+    Confirmed empty: MT. PR: Lei 18.384/2014 says 19/12 is not a civil
+    holiday (TRT-9, 2015) but public offices close → listed as optional.
+    Do NOT add: TO 18/03 (removed by Lei 2.013/2009), PI 13/03, CE 19/03
+    (ponto facultativo), MG 16/07 (commemorative), SE 24/10.
+    **Open**: AC Lei 2.126/2009 moves some state holidays to Friday (not
+    modelled); exact SC rule when 11/08 is itself a Sunday (assumed same day);
+    AL 24/06 & 29/06 binding only public servants per a TRT-19 ruling (2020,
+    finality unknown); DF 30/11 disputed for labor purposes.
 - **G-H6 — Municipal names/coverage.** Municipal still comes from the open dataset
   (owner's list had no municipal data). ~79% of entries are still the generic
   "Feriado Municipal"; coverage is partial (3,846/5,571 municipalities).

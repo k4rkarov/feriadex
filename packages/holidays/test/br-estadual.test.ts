@@ -3,9 +3,16 @@ import { brStateHolidays } from "../src/br/estadual";
 import { brProviderFor } from "../src/br/provider";
 
 describe("brStateHolidays (computed, any year)", () => {
-  it("computes RJ São Jorge for any year (incl. 2027), with its law cited", () => {
+  it("computes RJ São Jorge and Carnaval for any year, with their laws cited", () => {
     const rj = brStateHolidays("RJ", 2027);
     expect(rj).toEqual([
+      {
+        date: "2027-02-09", // Easter 2027-03-28 − 47
+        name: "Carnaval",
+        description: "Lei nº 5.243/2008",
+        level: "regional",
+        observance: "official",
+      },
       {
         date: "2027-04-23",
         name: "Dia de São Jorge",
@@ -16,8 +23,9 @@ describe("brStateHolidays (computed, any year)", () => {
     ]);
   });
 
-  it("computes PE Data Magna as a fixed March 6 (Lei nº 16.059/2017 replaced the old first-Sunday rule)", () => {
+  it("computes PE Data Magna as a fixed March 6 (now Lei nº 16.241/2017, art. 49)", () => {
     expect(brStateHolidays("PE", 2026)[0]?.date).toBe("2026-03-06");
+    expect(brStateHolidays("PE", 2026)[0]?.description).toBe("Lei nº 16.241/2017, art. 49");
     expect(brStateHolidays("PE", 2027)[0]?.date).toBe("2027-03-06");
   });
 
@@ -30,10 +38,30 @@ describe("brStateHolidays (computed, any year)", () => {
     expect(brStateHolidays("RO", 2026).some((h) => h.date.endsWith("-06-18"))).toBe(false);
   });
 
-  it("returns [] for states with no fixed state holiday (ES, MT, PR)", () => {
-    expect(brStateHolidays("ES", 2026)).toEqual([]);
+  it("computes ES N. Sra. da Penha on Easter + 8 (Monday)", () => {
+    expect(brStateHolidays("ES", 2025).map((h) => h.date)).toEqual(["2025-04-28"]);
+    expect(brStateHolidays("ES", 2026).map((h) => h.date)).toEqual(["2026-04-13"]);
+  });
+
+  it("moves SC's Aug 11 to the following Sunday (same day when it is a Sunday)", () => {
+    expect(brStateHolidays("SC", 2026)[0]?.date).toBe("2026-08-16"); // Tue → Sun
+    expect(brStateHolidays("SC", 2030)[0]?.date).toBe("2030-08-11"); // already Sunday
+  });
+
+  it("emits GO's servant-only holidays as optional", () => {
+    const go = brStateHolidays("GO", 2027);
+    expect(go.map((h) => h.date)).toEqual(["2027-02-09", "2027-07-26", "2027-10-24", "2027-10-28"]);
+    expect(go.every((h) => h.observance === "optional")).toBe(true);
+  });
+
+  it("adds the 2026-12-14 audit findings (AC Dia do Católico, AL Dia do Evangélico)", () => {
+    expect(brStateHolidays("AC", 2027).some((h) => h.date === "2027-01-20")).toBe(true);
+    expect(brStateHolidays("AL", 2027).some((h) => h.date === "2027-11-30")).toBe(true);
+  });
+
+  it("returns [] for MT; PR's 19/12 is optional (not a civil holiday)", () => {
     expect(brStateHolidays("MT", 2026)).toEqual([]);
-    expect(brStateHolidays("PR", 2026)).toEqual([]);
+    expect(brStateHolidays("PR", 2026)).toMatchObject([{ date: "2026-12-19", observance: "optional" }]);
   });
 
   it("returns [] for an unknown UF", () => {

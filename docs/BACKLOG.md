@@ -46,8 +46,8 @@
 - [x] `done` D11. "Reportar" link under the municipal list → prefilled GitHub issue.
 - [x] `done` D12. Confidence badge on municipal holidays: lei citada / base colaborativa / não confirmado (`holidayConfidence`).
 - [x] `done` D13. "Meus feriados" tab: user-created holidays (date + name, optional yearly), saved in the browser (localStorage), count as rest, deletable, shared via `meus` param and kept in recents.
-- [ ] `todo` D14. Evaluate `feriados-dev-oss` as a second source (data origin, license, coverage vs joaopbini).
-- [ ] `todo` D15. Audit all 27 state holiday sets: missing / wrong dates / revoked laws / law filled; table with sources + tests.
+- [x] `done` D14. Evaluate other sources (2026-12-14): "feriados-dev-oss" does not exist (no such project). joaopbini (MIT) documents only "diversas fontes da web" and points to the paid Feriados API as its most complete source — provenance unclear, no law field. joaosalless/holidays-br: deprecated, municipal only for SP. **feriadosdobrasil.github.io**: ~103 municipalities researched by hand from municipal laws (open source; license to confirm) — best seed for D19's pilot. Keep joaopbini as the base, enrich with sourced curation.
+- [x] `done` D15. Audit all 27 state holiday sets (2026-12-14): 5 added, 8 citations fixed, Easter-relative + "following Sunday" + servants-only rules; sources/open points in KNOWLEDGE_GAPS G-H5.
 - [ ] `todo` D16. Movable municipal holidays by law (Corpus Christi, Sexta-feira Santa as `easter ± N`), official in that city (e.g. SP Lei 14.485/2007).
 - [ ] `todo` D17. Importer fetches upcoming years; scheduled GitHub Action re-runs it and opens a diff PR (never overwriting curated cities).
 - [ ] `todo` D18. Build-time cross-check of municipal dates against BCB bank holidays (OData); mismatches → review list.

@@ -173,7 +173,11 @@ export async function loadHolidays(
     for (const h of brNationalHolidays(y)) {
       (h.observance === "optional" ? facultative : national).push(h);
     }
-    regional.push(...brStateHolidays(uf, y));
+    // Servants-only state holidays aren't general days off: list them with
+    // the facultativos so the user decides.
+    for (const h of brStateHolidays(uf, y)) {
+      (h.observance === "optional" ? facultative : regional).push(h);
+    }
   }
   const municipal =
     cityIbge != null

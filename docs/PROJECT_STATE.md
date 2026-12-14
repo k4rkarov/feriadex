@@ -24,7 +24,9 @@ Working app (`apps/web`):
   link (prefilled GitHub issue). 5th tab **"Meus feriados"**
   (`CustomHolidays`, `lib/customHolidays.ts`): user-created holidays, optional
   yearly, saved in localStorage, deletable, count as rest; shared via `meus`.
-  Data-quality roadmap: BACKLOG D14–D19.
+  Data-quality roadmap: BACKLOG D14–D19. State table (re-audited
+  2026-12-14) supports fixed, Easter-relative and "following Sunday" rules;
+  servants-only state holidays (GO) are listed with the facultativos.
 - **Split**: CLT → all law-valid partitions ranked as tabs (`SchemeTabs`);
   free → block-stepper builder; **banco de horas** (`BancoEditor`): mode
   "Junto às férias" (attach when it fits, else separate) / "Separado"; rule
