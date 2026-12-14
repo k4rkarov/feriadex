@@ -55,6 +55,10 @@
     holiday (TRT-9, 2015) but public offices close → listed as optional.
     Do NOT add: TO 18/03 (removed by Lei 2.013/2009), PI 13/03, CE 19/03
     (ponto facultativo), MG 16/07 (commemorative), SE 24/10.
+    Found later (2026-12-14, via the RJ municipal research): **RJ Corpus
+    Christi** is a state holiday (Lei 11.002/2025, upheld by the STF, ADI
+    7898) and so is **MA Corpus Christi** (Lei 11.539/2021, TJMA confirmed
+    2024) — both added.
     **Open**: AC Lei 2.126/2009 moves some state holidays to Friday (not
     modelled); exact SC rule when 11/08 is itself a Sunday (assumed same day);
     AL 24/06 & 29/06 binding only public servants per a TRT-19 ruling (2020,

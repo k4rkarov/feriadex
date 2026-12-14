@@ -113,6 +113,9 @@ describe("holidayConfidence", () => {
     expect(holidayConfidence({ date: d, name: "São João", description: "Lei nº 9.777/1967" })).toBe("verified");
     expect(holidayConfidence({ date: d, name: "Santo Amaro", description: "Consta na relação do TJRJ" })).toBe("community");
     expect(holidayConfidence({ date: d, name: "Padroeiro" })).toBe("community");
+    expect(holidayConfidence({ date: d, name: "X", description: "Deliberação nº 437/1969" })).toBe("verified");
+    expect(holidayConfidence({ date: d, name: "X", description: "Resolução nº 820/1967" })).toBe("verified");
+    expect(holidayConfidence({ date: d, name: "X", description: "Consta na relação de feriados do TJRJ; lei não identificada" })).toBe("community");
     expect(holidayConfidence({ date: d, name: "Feriado Municipal" })).toBe("unknown");
   });
 });

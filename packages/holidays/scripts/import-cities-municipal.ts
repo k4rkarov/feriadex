@@ -33,7 +33,7 @@
  * country's adapter owns its data — a future src/us/data/ etc. sits
  * alongside without collisions or a shared dumping ground.
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { splitLaw } from "./split-law.ts";
 
@@ -69,7 +69,6 @@ interface CityRecord { name: string; holidays: HolidayRow[] }
  * city's complete set of fixed-date municipal holidays (national/estadual
  * excluded) and replaces whatever the open dataset has for that city.
  */
-const TJRJ = "Consta na relação de feriados do TJRJ; lei municipal não localizada";
 const CURATED: Record<number, HolidayRow[]> = {
   // Recife — Lei nº 9.777/1967 (Prefeitura do Recife, "Feriados Municipais").
   2611606: [
@@ -95,42 +94,40 @@ const CURATED: Record<number, HolidayRow[]> = {
     { easter: -2, name: "Sexta-feira Santa", description: "Lei nº 14.485/2007" },
     { easter: 60, name: "Corpus Christi", description: "Lei nº 14.485/2007" },
   ],
-  // Campos dos Goytacazes — no municipal law found; dates from the TJRJ
-  // holiday table. Mar 28 (elevation to city) is only a commemoration in the
-  // Lei Orgânica, not a holiday.
-  3301009: [
-    { month: 1, day: 15, name: "Santo Amaro", description: TJRJ },
-    { month: 8, day: 6, name: "Santíssimo Salvador (Padroeiro)", description: TJRJ },
-  ],
-
-  // Other RJ municipalities (hand-entered, strictly municipal dates; legal
-  // basis not yet sourced).
-  3304151: [
-    { month: 1, day: 4, name: "Emancipação de Quissamã" },
-    { month: 2, day: 17, name: "N. Sra. do Desterro (Padroeira)" },
-    { month: 6, day: 12, name: "Dia do Plebiscito de 1988 (separação de Macaé)" },
-  ], // Quissamã
-  3303401: [
-    { month: 4, day: 23, name: "Feriado Municipal" },
-    { month: 5, day: 16, name: "Feriado Municipal" },
-    { month: 5, day: 18, name: "Fundação de Nova Friburgo" },
-    { month: 6, day: 24, name: "São João (Padroeiro)" },
-  ], // Nova Friburgo
-  3300704: [
-    { month: 8, day: 15, name: "Nossa Senhora da Assunção (Padroeira)" },
-    { month: 11, day: 13, name: "Fundação de Cabo Frio (Aniversário)" },
-  ], // Cabo Frio
-  3303906: [
-    { month: 3, day: 16, name: "Fundação de Petrópolis" },
-    { month: 6, day: 29, name: "Chegada dos Colonos Alemães" },
-    { month: 10, day: 19, name: "São Pedro de Alcântara (Padroeiro)" },
-  ], // Petrópolis
-  3305802: [
-    { month: 6, day: 13, name: "Dia de Santo Antônio" },
-    { month: 7, day: 6, name: "Aniversário de Teresópolis" },
-    { month: 10, day: 15, name: "Santa Teresa" },
-  ], // Teresópolis
+  // Other RJ cities: scripts/curated/RJ.json (researched 2026-12-14).
 };
+
+/**
+ * Researched cities, one file per UF: scripts/curated/{UF}.json →
+ * { [ibge]: { city, verified, holidays: [{ month, day | easter, name,
+ * description?, source?, confidence? }] } }. `source`/`confidence` stay in
+ * the curation file (audit trail); only name/date/description ship. These
+ * win over the inline CURATED list.
+ */
+interface CuratedFileRow {
+  month?: number;
+  day?: number;
+  easter?: number;
+  name: string;
+  description?: string;
+  source?: string;
+  confidence?: "high" | "medium" | "low";
+}
+const CURATED_DIR = join(import.meta.dirname, "curated");
+const CURATED_FILES: Record<number, HolidayRow[]> = {};
+for (const file of (await readdir(CURATED_DIR).catch(() => [])).filter((f) => f.endsWith(".json"))) {
+  const data = JSON.parse(await readFile(join(CURATED_DIR, file), "utf8")) as Record<
+    string,
+    { holidays: CuratedFileRow[] }
+  >;
+  for (const [ibge, city] of Object.entries(data)) {
+    CURATED_FILES[Number(ibge)] = city.holidays.map((h): HolidayRow => {
+      const extra = h.description ? { description: h.description } : {};
+      if (typeof h.easter === "number") return { easter: h.easter, name: h.name, ...extra };
+      return { month: h.month!, day: h.day!, name: h.name, ...extra };
+    });
+  }
+}
 
 async function getJSON<T>(url: string): Promise<T> {
   const res = await fetch(url, { headers: { "User-Agent": "Feriadex-build" } });
@@ -246,8 +243,9 @@ for (const uf of UFS) {
   for (const m of muns) {
     const bucket = perUf[m.id];
     // A curated city replaces the source rows entirely.
-    const holidays: HolidayRow[] = CURATED[m.id]
-      ? CURATED[m.id]!.map((h) => ({ ...h }))
+    const curated = CURATED_FILES[m.id] ?? CURATED[m.id];
+    const holidays: HolidayRow[] = curated
+      ? curated.map((h) => ({ ...h }))
       : toRows(bucket ?? new Map());
     holidays.sort((a, b) => rowOrder(a) - rowOrder(b));
     out[String(m.id)] = { name: m.nome, holidays };

@@ -9,7 +9,8 @@ import type { Holiday } from "@feriadex/core";
 export type HolidayConfidence = "verified" | "community" | "unknown";
 
 const GENERIC_NAME = "Feriado Municipal";
-const LAW = /^(Leis?|Decreto|Art\.|Lei Orgânica)\b/;
+// Deliberação / Resolução = how older municipal councils enacted laws.
+const LAW = /^(Leis?|Decreto|Deliberaç(ão|ões)|Resoluç(ão|ões)|Art\.|Lei Orgânica)(\s|$)/;
 
 export function holidayConfidence(h: Holiday): HolidayConfidence {
   if (h.description && LAW.test(h.description)) return "verified";

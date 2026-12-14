@@ -20,6 +20,13 @@ describe("brStateHolidays (computed, any year)", () => {
         level: "regional",
         observance: "official",
       },
+      {
+        date: "2027-05-27", // Corpus Christi = Easter + 60
+        name: "Corpus Christi",
+        description: "Lei nº 11.002/2025 (validada pelo STF na ADI 7898)",
+        level: "regional",
+        observance: "official",
+      },
     ]);
   });
 

@@ -820,3 +820,43 @@ banco days may be used; (2) merge free banco days into a vacation period.
   UFs (the pretty-printing came from a past manual edit).
 - Note: behind this machine's TLS-inspecting proxy the importer needs
   `node --use-system-ca`.
+- D18 dropped: no BCB open dataset of Brazilian municipal holidays exists
+  (Olinda SML covers AR/UY/PY only); FEBRABAN has no open download. The
+  suggestion came from a pasted AI answer — verify sources before planning.
+
+## Session — 2026-12-14 (cont.) — D19 RJ municipal research
+
+- Owner chose to start D19 with RJ, PE, SP (in that order). RJ: 90 cities
+  (Rio and Campos already curated) researched by 5 agents, mainly from the
+  TJRJ per-region holiday tables (calend_N_nurc.pdf, N=2..11; the old
+  calend_6 link redirects) plus municipal law PDFs. Results as TSV, merged
+  by a script into `packages/holidays/scripts/curated/RJ.json` (new: the
+  importer reads `scripts/curated/{UF}.json`, which keeps `source` and
+  `confidence` per holiday as an audit trail; only name/date/description
+  ship). Rules: KEEP/ADD with high/medium confidence enter; low-confidence
+  ADDs are skipped; REMOVE only with positive evidence (5 removals based
+  only on absence from the TJRJ table were kept); unconfirmed entries stay.
+- Result RJ: generic "Feriado Municipal" 157 → 26, with law 1 → 108, 22
+  removals (20 duplicates of the state São Jorge 23/04, Itaguaí 02/04 —
+  Seropédica's —, Nova Friburgo 18/05 → 16/05), 31 additions.
+- Side finds added to the state table: RJ Corpus Christi (Lei 11.002/2025,
+  STF ADI 7898) and MA Corpus Christi (Lei 11.539/2021).
+- `holidayConfidence` treats "Deliberação" as a law.
+- Owner asked for extra care on Quissamã, Campos, Nova Friburgo, Macaé
+  (official sources read directly):
+  - Quissamã: Decreto 2/1990 instituted 04/01 and 17/02; the scanned
+    Decreto 25/1991 rewrote its art. 3º to "12 de Junho Plebiscito da
+    Emancipação" → 04/01 is no longer a holiday. Corpus Christi by Decreto
+    19/1991.
+  - Nova Friburgo (pmnf.rj.gov.br): 16/05 (Resolução 820/1967), Carnaval
+    (Res. 174/1951), Corpus Christi (Res. 145/1951); São João Batista (Lei
+    2.765/1995) is observed on the Sunday before 24/06 → never a weekday,
+    left out (the old 24/06 entry was wrong).
+  - Macaé: 24/06 and 29/07 (Deliberação 513/1975; TJRJ + secondary).
+  - Campos: 15/01, 06/08, Sexta-feira da Paixão, Corpus Christi — Lei
+    5.430/1993 art. 1º as rewritten by Lei 8.228/2011 (text seen only via a
+    search snippet; leis.org blocks fetches). Lei 8.441/2013 cited by
+    calendar sites, unverified.
+  - `scripts/curated/RJ.json` is now the source of truth for RJ (the TSV
+    merge step is done; the 6 RJ cities in the inline CURATED moved there).
+    `holidayConfidence` also accepts "Resolução".

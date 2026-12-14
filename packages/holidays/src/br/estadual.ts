@@ -149,7 +149,14 @@ const TABLE: Record<string, Def[]> = {
       description: "Lei nº 20.756/2020, art. 269, II, \"c\". Só para servidores estaduais; o governo pode transferir a data",
     },
   ],
-  MA: [{ month: 7, day: 28, name: "Adesão do Maranhão à Independência", description: "Lei nº 2.457/1964" }],
+  MA: [
+    { month: 7, day: 28, name: "Adesão do Maranhão à Independência", description: "Lei nº 2.457/1964" },
+    {
+      easter: 60,
+      name: "Corpus Christi",
+      description: "Lei nº 11.539/2021 (constitucionalidade confirmada pelo TJMA em 2024)",
+    },
+  ],
   MT: [],
   MS: [
     {
@@ -181,6 +188,11 @@ const TABLE: Record<string, Def[]> = {
   RJ: [
     { easter: -47, name: "Carnaval", description: "Lei nº 5.243/2008" },
     { month: 4, day: 23, name: "Dia de São Jorge", description: "Lei nº 5.198/2008" },
+    {
+      easter: 60,
+      name: "Corpus Christi",
+      description: "Lei nº 11.002/2025 (validada pelo STF na ADI 7898)",
+    },
   ],
   RN: [{ month: 10, day: 3, name: "Mártires de Cunhaú e Uruaçu", description: "Lei nº 8.913/2006" }],
   RS: [{ month: 9, day: 20, name: "Revolução Farroupilha (Dia do Gaúcho)", description: "Constituição Estadual, art. 6º" }],

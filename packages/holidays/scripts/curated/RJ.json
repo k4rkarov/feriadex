@@ -1,0 +1,2081 @@
+{
+ "3300100": {
+  "city": "Angra dos Reis",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 6,
+    "name": "Aniversário da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "easter": 1,
+    "name": "Dia de São Benedito",
+    "description": "Lei Municipal nº 1.807/2007",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300159": {
+  "city": "Aperibé",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 20,
+    "name": "São Sebastião",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc.pdf",
+    "confidence": "low"
+   },
+   {
+    "month": 4,
+    "day": 10,
+    "name": "Aniversário (Emancipação) de Aperibé",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc.pdf ; https://www.proximoferiado.net/feriados/rj/aperibe",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300209": {
+  "city": "Araruama",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 20,
+    "name": "São Sebastião, Padroeiro da Cidade",
+    "description": "Lei nº 2.255/2018",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 2,
+    "day": 6,
+    "name": "Emancipação da Cidade",
+    "description": "Lei nº 2.255/2018",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300233": {
+  "city": "Armação dos Búzios",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 7,
+    "day": 26,
+    "name": "Nossa Senhora de Sant'Ana",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "day": 12,
+    "name": "Emancipação (Aniversário da Cidade)",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300258": {
+  "city": "Arraial do Cabo",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 13,
+    "name": "Emancipação da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 18,
+    "name": "Nossa Senhora dos Remédios",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 23,
+    "name": "Dia de Ação de Graças",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300308": {
+  "city": "Barra do Piraí",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 10,
+    "name": "Aniversário de Barra do Piraí",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 7,
+    "day": 26,
+    "name": "Nossa Senhora de Santana, Padroeira da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300407": {
+  "city": "Barra Mansa",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 20,
+    "name": "São Sebastião, Padroeiro da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 3,
+    "name": "Aniversário de Barra Mansa",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi"
+   }
+  ]
+ },
+ "3300456": {
+  "city": "Belford Roxo",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 4,
+    "day": 3,
+    "name": "Emancipação de Belford Roxo",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 20,
+    "name": "Feriado Municipal"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300506": {
+  "city": "Bom Jardim",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 5,
+    "name": "Emancipação do Município",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300605": {
+  "city": "Bom Jesus do Itabapoana",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Senhor Bom Jesus",
+    "description": "Lei nº 498/1998",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 4,
+    "name": "Emancipação",
+    "description": "Lei nº 498/1998",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Feriado Municipal"
+   }
+  ]
+ },
+ "3300704": {
+  "city": "Cabo Frio",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Nossa Senhora da Assunção (Padroeira)",
+    "description": "Lei nº 1.405/1997",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "day": 13,
+    "name": "Fundação de Cabo Frio (Emancipação)",
+    "description": "Lei nº 1.405/1997",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300803": {
+  "city": "Cachoeiras de Macacu",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 15,
+    "name": "Aniversário da Cidade",
+    "description": "Deliberação nº 437/1969",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Deliberação nº 437/1969",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300902": {
+  "city": "Cambuci",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 24,
+    "name": "São João",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "day": 5,
+    "name": "Dia do Município",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3300936": {
+  "city": "Carapebus",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 13,
+    "name": "Emancipação do Município",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Nossa Senhora da Glória",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3301009": {
+  "city": "Campos dos Goytacazes",
+  "verified": "2026-12-14",
+  "note": "Texto da Lei 8.228/2011 visto só no resumo do buscador (leis.org bloqueia acesso automático). Sites citam também a Lei 8.441/2013, não conferida. 28/03 é só comemoração (Lei Orgânica).",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 15,
+    "name": "Santo Amaro",
+    "description": "Lei nº 5.430/1993, art. 1º (redação da Lei nº 8.228/2011)",
+    "source": "https://leis.org/municipais/rj/campos-dos-goytacazes/lei/lei-ordinaria/2011/8228/lei-ordinaria-n-8228-2011-da-nova-redacao-ao-art-1-da-lei-n-5430-de-11-de-maio-de ; https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 6,
+    "name": "Santíssimo Salvador (Padroeiro)",
+    "description": "Lei nº 5.430/1993, art. 1º (redação da Lei nº 8.228/2011)",
+    "source": "https://leis.org/municipais/rj/campos-dos-goytacazes/lei/lei-ordinaria/2011/8228/lei-ordinaria-n-8228-2011-da-nova-redacao-ao-art-1-da-lei-n-5430-de-11-de-maio-de ; https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "easter": -2,
+    "name": "Sexta-feira da Paixão",
+    "description": "Lei nº 5.430/1993, art. 1º (redação da Lei nº 8.228/2011)",
+    "source": "https://leis.org/municipais/rj/campos-dos-goytacazes/lei/lei-ordinaria/2011/8228/lei-ordinaria-n-8228-2011-da-nova-redacao-ao-art-1-da-lei-n-5430-de-11-de-maio-de ; https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi",
+    "description": "Lei nº 5.430/1993, art. 1º (redação da Lei nº 8.228/2011)",
+    "source": "https://leis.org/municipais/rj/campos-dos-goytacazes/lei/lei-ordinaria/2011/8228/lei-ordinaria-n-8228-2011-da-nova-redacao-ao-art-1-da-lei-n-5430-de-11-de-maio-de ; https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3301108": {
+  "city": "Cantagalo",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 22,
+    "name": "Santa Rita",
+    "description": "Lei Ordinária nº 11/1967",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 29,
+    "name": "São Pedro",
+    "description": "Lei Ordinária nº 11/1967",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3301207": {
+  "city": "Carmo",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 7,
+    "day": 16,
+    "name": "Nossa Senhora do Carmo",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 13,
+    "name": "Emancipação do Município",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3301306": {
+  "city": "Casimiro de Abreu",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 24,
+    "name": "São João (Padroeiro de Barra de São João)",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Nossa Senhora da Saúde",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "day": 15,
+    "name": "Emancipação",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3301405": {
+  "city": "Conceição de Macabu",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 15,
+    "name": "Emancipação do Município",
+    "description": "Lei nº 23/1953",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Lei nº 23/1953",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3301504": {
+  "city": "Cordeiro",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Nossa Senhora da Piedade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 31,
+    "name": "Emancipação do Município",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3301603": {
+  "city": "Duas Barras",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 8,
+    "name": "Aniversário da Cidade",
+    "description": "Lei nº 946/2008",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "day": 8,
+    "name": "Nossa Senhora da Guia",
+    "description": "Lei nº 946/2008",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Lei nº 946/2008",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3301702": {
+  "city": "Duque de Caxias",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Santo Antônio, Padroeiro",
+    "description": "Deliberação nº 1.543/1970",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 25,
+    "name": "Dia de Duque de Caxias"
+   },
+   {
+    "easter": -2,
+    "name": "Sexta-Feira da Paixão"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi"
+   }
+  ]
+ },
+ "3301801": {
+  "city": "Engenheiro Paulo de Frontin",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Nossa Senhora da Soledade",
+    "description": "Deliberações nº 22/1964, nº 29/1964 e nº 61/1967",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 4,
+    "name": "Emancipação do Município",
+    "description": "Deliberações nº 22/1964, nº 29/1964 e nº 61/1967",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3301850": {
+  "city": "Guapimirim",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Nossa Senhora da Ajuda, Padroeira",
+    "description": "Leis nº 633/2009 e nº 634/2009",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "day": 25,
+    "name": "Emancipação do Município",
+    "description": "Leis nº 633/2009 e nº 634/2009",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "day": 26,
+    "name": "Feriado Municipal"
+   }
+  ]
+ },
+ "3301876": {
+  "city": "Iguaba Grande",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 8,
+    "name": "Emancipação do Município",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3301900": {
+  "city": "Itaboraí",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 22,
+    "name": "Aniversário da Cidade",
+    "description": "Deliberações Municipais nº 86 e 87/1952",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 24,
+    "name": "São João Batista, Padroeiro",
+    "description": "Deliberações Municipais nº 86 e 87/1952",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302007": {
+  "city": "Itaguaí",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 7,
+    "day": 5,
+    "name": "Aniversário da Cidade (Emancipação)",
+    "description": "Lei nº 1.174/1986",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 3,
+    "name": "São Francisco Xavier, Padroeiro",
+    "description": "Lei nº 1.174/1986",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302056": {
+  "city": "Italva",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 12,
+    "name": "Emancipação Político-Administrativa",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Imaculada Conceição",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302106": {
+  "city": "Itaocara",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 2,
+    "day": 4,
+    "name": "São José de Leonissa",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 28,
+    "name": "Emancipação Político-Administrativa",
+    "description": "Lei Orgânica, ADCT art. 22",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302205": {
+  "city": "Itaperuna",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 19,
+    "name": "São José",
+    "description": "Lei nº 17/1981",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   },
+   {
+    "month": 5,
+    "day": 10,
+    "name": "Emancipação",
+    "description": "Lei nº 17/1981",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302254": {
+  "city": "Itatiaia",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 19,
+    "name": "São José, Padroeiro",
+    "description": "Lei nº 410/2005",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 1,
+    "name": "Emancipação do Município",
+    "description": "Lei nº 410/2005",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "easter": -2,
+    "name": "Sexta-Feira Santa"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi"
+   }
+  ]
+ },
+ "3302270": {
+  "city": "Japeri",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 30,
+    "name": "Aniversário da Cidade",
+    "description": "Lei nº 48/1993",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição, Padroeira",
+    "description": "Lei nº 48/1993",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302304": {
+  "city": "Laje do Muriaé",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 7,
+    "name": "Emancipação Político-Administrativa",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "day": 14,
+    "name": "Feriado Municipal"
+   },
+   {
+    "month": 9,
+    "day": 15,
+    "name": "Nossa Senhora da Piedade, Padroeira",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302403": {
+  "city": "Macaé",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 24,
+    "name": "São João Batista (Padroeiro)",
+    "description": "Deliberação nº 513/1975",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf ; https://feriados.net.br/2026/rj/macae/",
+    "confidence": "medium"
+   },
+   {
+    "month": 7,
+    "day": 29,
+    "name": "Aniversário de Macaé",
+    "description": "Deliberação nº 513/1975",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf ; https://feriados.net.br/2026/rj/macae/",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302502": {
+  "city": "Magé",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 9,
+    "name": "Aniversário da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "day": 15,
+    "name": "Nossa Senhora da Piedade, Padroeira",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 28,
+    "name": "Homenagem a Mané Garrincha"
+   }
+  ]
+ },
+ "3302601": {
+  "city": "Mangaratiba",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 9,
+    "day": 8,
+    "name": "Dia de Nossa Senhora da Guia (Padroeira do Município)",
+    "description": "Lei nº 1.087/2017",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "day": 11,
+    "name": "Aniversário da Cidade",
+    "description": "Lei nº 1.087/2017",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302700": {
+  "city": "Maricá",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 26,
+    "name": "Aniversário da Emancipação do Município",
+    "description": "Lei Orgânica, art. 441",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Dia de Nossa Senhora do Amparo (Padroeira)",
+    "description": "Lei Orgânica, art. 441",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302809": {
+  "city": "Mendes",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 7,
+    "day": 11,
+    "name": "Emancipação do Município (Santa Sidrônia)",
+    "description": "Deliberação nº 51/1967; Lei nº 1.848/2016 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "day": 14,
+    "name": "Dia da Padroeira do Município, Santa Cruz",
+    "description": "Deliberação nº 51/1967; Lei nº 1.848/2016 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302858": {
+  "city": "Mesquita",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 9,
+    "day": 25,
+    "name": "Aniversário de Mesquita",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "day": 27,
+    "name": "Nossa Senhora das Graças",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3302908": {
+  "city": "Miguel Pereira",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Dia de Santo Antônio",
+    "description": "Lei nº 1.944/2004; Lei nº 3.169/2017; Lei nº 3.508/2019; Decreto nº 6.214/2021 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Dia de Nossa Senhora da Glória",
+    "description": "Lei nº 1.944/2004; Lei nº 3.169/2017; Lei nº 3.508/2019; Decreto nº 6.214/2021 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 25,
+    "name": "Emancipação do Município",
+    "description": "Lei nº 1.944/2004; Lei nº 3.169/2017; Lei nº 3.508/2019; Decreto nº 6.214/2021 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3303203": {
+  "city": "Nilópolis",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 8,
+    "day": 21,
+    "name": "Emancipação do Município",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição, Padroeira da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3303302": {
+  "city": "Niterói",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 24,
+    "name": "Dia de São João (Padroeiro do Município)",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "day": 22,
+    "name": "Aniversário de Niterói",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "easter": -2,
+    "name": "Sexta-feira da Paixão"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi",
+    "description": "Lei nº 4.125/2026",
+    "source": "https://folhadoleste.com.br/?p=173653",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3303401": {
+  "city": "Nova Friburgo",
+  "verified": "2026-12-14",
+  "note": "São João Batista (Lei 2.765/1995) é comemorado no domingo anterior a 24/06 — nunca em dia útil, por isso não entra.",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 16,
+    "name": "Aniversário de Nova Friburgo",
+    "description": "Resolução nº 820/1967",
+    "source": "https://www.pmnf.rj.gov.br/pagina/view/1/a-cidade ; https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "high"
+   },
+   {
+    "easter": -47,
+    "name": "Carnaval",
+    "description": "Resolução nº 174/1951",
+    "source": "https://www.pmnf.rj.gov.br/pagina/view/1/a-cidade",
+    "confidence": "high"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi",
+    "description": "Resolução nº 145/1951",
+    "source": "https://www.pmnf.rj.gov.br/pagina/view/1/a-cidade",
+    "confidence": "high"
+   }
+  ]
+ },
+ "3303500": {
+  "city": "Nova Iguaçu",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 15,
+    "name": "Emancipação do Município",
+    "description": "Lei nº 3.500/2004",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Santo Antônio, Padroeiro da Cidade",
+    "description": "Lei nº 3.500/2004",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "easter": -2,
+    "name": "Sexta-feira da Paixão"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi"
+   }
+  ]
+ },
+ "3303609": {
+  "city": "Paracambi",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 29,
+    "name": "Dia de São Pedro e São Paulo",
+    "description": "Lei nº 92/1986; Lei nº 1.471/2020 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 8,
+    "name": "Aniversário da Cidade de Paracambi",
+    "description": "Lei nº 92/1986; Lei nº 1.471/2020 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3303708": {
+  "city": "Paraíba do Sul",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 15,
+    "name": "Fundação da Cidade de Paraíba do Sul",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 29,
+    "name": "Padroeiros São Pedro e São Paulo",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3303807": {
+  "city": "Paraty",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 2,
+    "day": 28,
+    "name": "Dia da Emancipação Política e Administrativa do Município",
+    "description": "Lei nº 371/1967; Lei nº 548/1977 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "day": 8,
+    "name": "Dia de Nossa Senhora dos Remédios",
+    "description": "Lei nº 371/1967; Lei nº 548/1977 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3303856": {
+  "city": "Paty do Alferes",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Dia de Nossa Senhora da Conceição",
+    "description": "Lei nº 2.568/2019",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 15,
+    "name": "Emancipação do Município",
+    "description": "Lei nº 2.568/2019",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3303906": {
+  "city": "Petrópolis",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 16,
+    "name": "Fundação da Cidade",
+    "description": "Lei nº 9.155/2025",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 29,
+    "name": "Chegada dos Colonos Alemães a Petrópolis",
+    "description": "Lei nº 9.155/2025",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 19,
+    "name": "São Pedro de Alcântara (Padroeiro)",
+    "description": "Lei nº 9.155/2025",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3303955": {
+  "city": "Pinheiral",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Aniversário do Município",
+    "description": "Lei nº 018/1997",
+    "source": "https://pinheiral.rj.gov.br/arquivos/54ba2a39f5661d6c0541a26e990d9146.pdf",
+    "confidence": "high"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição (Padroeira)",
+    "description": "Lei nº 022/1997",
+    "source": "https://pinheiral.rj.gov.br/arquivos/54ba2a39f5661d6c0541a26e990d9146.pdf",
+    "confidence": "high"
+   }
+  ]
+ },
+ "3304003": {
+  "city": "Piraí",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 7,
+    "day": 26,
+    "name": "Nossa Senhora Sant'Ana (Padroeira)",
+    "description": "Decreto nº 2.965/2009",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 17,
+    "name": "Aniversário de Piraí",
+    "description": "Decreto nº 2.965/2009",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3304102": {
+  "city": "Porciúncula",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 20,
+    "name": "São Sebastião",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Dia de Santo Antônio",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 11,
+    "name": "Santa Clara",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 21,
+    "name": "Emancipação do Município",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3304110": {
+  "city": "Porto Real",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 9,
+    "day": 15,
+    "name": "Nossa Senhora das Dores (Padroeira)",
+    "description": "Lei nº 765/2021",
+    "source": "https://spl.cmportoreal.rj.gov.br/Arquivo/Documents/legislacao/image/L7652021.pdf",
+    "confidence": "high"
+   },
+   {
+    "month": 11,
+    "day": 5,
+    "name": "Emancipação Político-Administrativa",
+    "description": "Lei nº 765/2021",
+    "source": "https://spl.cmportoreal.rj.gov.br/Arquivo/Documents/legislacao/image/L7652021.pdf",
+    "confidence": "high"
+   },
+   {
+    "easter": -2,
+    "name": "Sexta-feira Santa",
+    "description": "Lei nº 765/2021",
+    "source": "https://spl.cmportoreal.rj.gov.br/Arquivo/Documents/legislacao/image/L7652021.pdf",
+    "confidence": "high"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi",
+    "description": "Lei nº 765/2021",
+    "source": "https://spl.cmportoreal.rj.gov.br/Arquivo/Documents/legislacao/image/L7652021.pdf",
+    "confidence": "high"
+   }
+  ]
+ },
+ "3304128": {
+  "city": "Quatis",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 10,
+    "day": 7,
+    "name": "Nossa Senhora do Rosário",
+    "description": "Lei nº 037/1993",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "day": 25,
+    "name": "Aniversário do Município",
+    "description": "Lei nº 037/1993",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3304144": {
+  "city": "Queimados",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 11,
+    "day": 25,
+    "name": "Emancipação Político-Administrativa",
+    "description": "Lei nº 1.968/2026",
+    "source": "https://transparencia.queimados.rj.gov.br/ver20230623/tmp/anexo_diario/7EE830E5-A03C-4055-9D04-878C3D2375B6DOQ-046.2026.pdf",
+    "confidence": "high"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Lei nº 082/1993",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3304151": {
+  "city": "Quissamã",
+  "verified": "2026-12-14",
+  "note": "04/01 deixou de ser feriado: o Decreto 25/1991 deu nova redação ao art. 3º do Decreto 2/1990, trocando-o por 12/06.",
+  "holidays": [
+   {
+    "month": 2,
+    "day": 17,
+    "name": "Nossa Senhora do Desterro (Padroeira)",
+    "description": "Decreto nº 2/1990",
+    "source": "https://portal.quissama.rj.gov.br/decretos.php?pagina=170 ; https://portal.quissama.rj.gov.br/arquivos/10749/DECRETO_25_1991_0000001.pdf",
+    "confidence": "high"
+   },
+   {
+    "month": 6,
+    "day": 12,
+    "name": "Plebiscito da Emancipação",
+    "description": "Decreto nº 2/1990, art. 3º (redação do Decreto nº 25/1991)",
+    "source": "https://portal.quissama.rj.gov.br/decretos.php?pagina=170 ; https://portal.quissama.rj.gov.br/arquivos/10749/DECRETO_25_1991_0000001.pdf",
+    "confidence": "high"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi",
+    "description": "Decreto nº 19/1991",
+    "source": "https://portal.quissama.rj.gov.br/decretos.php?pagina=168",
+    "confidence": "high"
+   }
+  ]
+ },
+ "3304201": {
+  "city": "Resende",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 9,
+    "day": 29,
+    "name": "Aniversário do Município",
+    "description": "Lei nº 3.367/2018",
+    "source": "https://resende.rj.gov.br/conteudo/boletim_oficial/2018/Bo-024-2018.pdf",
+    "confidence": "high"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição (Padroeira)",
+    "description": "Lei nº 3.367/2018",
+    "source": "https://resende.rj.gov.br/conteudo/boletim_oficial/2018/Bo-024-2018.pdf",
+    "confidence": "high"
+   },
+   {
+    "easter": -2,
+    "name": "Sexta-feira da Paixão",
+    "description": "Lei nº 3.367/2018",
+    "source": "https://resende.rj.gov.br/conteudo/boletim_oficial/2018/Bo-024-2018.pdf",
+    "confidence": "high"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi",
+    "description": "Lei nº 3.367/2018",
+    "source": "https://resende.rj.gov.br/conteudo/boletim_oficial/2018/Bo-024-2018.pdf",
+    "confidence": "high"
+   }
+  ]
+ },
+ "3304300": {
+  "city": "Rio Bonito",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 7,
+    "name": "Emancipação Político-Administrativa",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição (Padroeira)",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3304409": {
+  "city": "Rio Claro",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 19,
+    "name": "Emancipação Político-Administrativa",
+    "description": "Deliberação nº 5/1970",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "day": 15,
+    "name": "Nossa Senhora da Piedade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3304508": {
+  "city": "Rio das Flores",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 17,
+    "name": "Aniversário de Rio das Flores",
+    "description": "Lei nº 475/1980",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 15,
+    "name": "Santa Teresa d'Ávila (Padroeira)",
+    "description": "Lei nº 1.962/2018",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3304524": {
+  "city": "Rio das Ostras",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 4,
+    "day": 10,
+    "name": "Emancipação Político-Administrativa",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3304607": {
+  "city": "Santa Maria Madalena",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 8,
+    "name": "Emancipação Político-Administrativa",
+    "source": "https://www.pmsmm.rj.gov.br/informacoes_gerais",
+    "confidence": "high"
+   },
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Santo Antônio (Padroeiro de Santo Antônio do Imbé)",
+    "source": "https://www.pmsmm.rj.gov.br/informacoes_gerais",
+    "confidence": "high"
+   },
+   {
+    "month": 6,
+    "day": 29,
+    "name": "São Pedro (Padroeiro de São Pedro de Triunfo)",
+    "source": "https://www.pmsmm.rj.gov.br/informacoes_gerais",
+    "confidence": "high"
+   },
+   {
+    "month": 7,
+    "day": 22,
+    "name": "Santa Maria Madalena (Padroeira)",
+    "source": "https://www.pmsmm.rj.gov.br/informacoes_gerais",
+    "confidence": "high"
+   }
+  ]
+ },
+ "3304706": {
+  "city": "Santo Antônio de Pádua",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Dia de Santo Antônio (Padroeiro)",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "source": "https://www.tupi.fm/?p=2446997",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3304805": {
+  "city": "São Fidélis",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 4,
+    "day": 24,
+    "name": "Dia de São Fidélis, Padroeiro da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 6,
+    "name": "Dia do Evangelho",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Feriado Municipal"
+   }
+  ]
+ },
+ "3304904": {
+  "city": "São Gonçalo",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 10,
+    "name": "Dia de São Gonçalo do Amarante, Padroeiro do Município",
+    "description": "Lei nº 291/2010",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "day": 22,
+    "name": "Emancipação de São Gonçalo (Aniversário da Cidade)",
+    "description": "Decreto nº 135/1967 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "easter": -2,
+    "name": "Sexta-feira da Paixão",
+    "source": "https://folhadoleste.com.br/?p=68287",
+    "confidence": "low"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi",
+    "description": "Deliberação nº 158/1951",
+    "source": "https://folhadoleste.com.br/?p=68287",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305000": {
+  "city": "São João da Barra",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 17,
+    "name": "Fundação de São João da Barra (data magna)",
+    "description": "Lei nº 155/2010, art. 1º",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "high"
+   },
+   {
+    "month": 6,
+    "day": 24,
+    "name": "Dia de São João Batista, Padroeiro",
+    "description": "Lei nº 155/2010, art. 2º, I",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "high"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Lei nº 155/2010, art. 2º, II",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "high"
+   },
+   {
+    "easter": -2,
+    "name": "Sexta-feira da Paixão",
+    "description": "Lei nº 155/2010, art. 2º, III",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "high"
+   },
+   {
+    "easter": 8,
+    "name": "Nossa Senhora da Penha (padroeira de Atafona; 2ª segunda-feira após a Sexta-feira da Paixão)",
+    "description": "Lei nº 155/2010, art. 2º, IV (red. Lei nº 775/2021)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_6_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305109": {
+  "city": "São João de Meriti",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 24,
+    "name": "São João, Padroeiro da Cidade",
+    "description": "Lei nº 1.154/2001; Lei nº 1.322/2005; Lei nº 1.549/2007 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 21,
+    "name": "Emancipação do Município",
+    "description": "Lei nº 1.154/2001; Lei nº 1.322/2005; Lei nº 1.549/2007 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_4_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305158": {
+  "city": "São José do Vale do Rio Preto",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 19,
+    "name": "Dia de São José, Padroeiro",
+    "description": "Lei nº 23/1989",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_7_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Nossa Senhora da Glória, Padroeira",
+    "description": "Lei nº 23/1989",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_7_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 15,
+    "name": "Dia da Fundação do Município",
+    "description": "Lei nº 23/1989",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_7_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305208": {
+  "city": "São Pedro da Aldeia",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 16,
+    "name": "Emancipação (Aniversário da Cidade)",
+    "description": "Lei nº 270/1985; Lei nº 351/1988 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 29,
+    "name": "São Pedro, Padroeiro da Cidade",
+    "description": "Lei nº 270/1985; Lei nº 351/1988 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305307": {
+  "city": "São Sebastião do Alto",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 20,
+    "name": "Dia de São Sebastião",
+    "description": "Lei nº 819/2019; Lei nº 925/2025 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 3,
+    "day": 25,
+    "name": "Dia de Santa Irene",
+    "description": "Lei nº 819/2019; Lei nº 925/2025 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 4,
+    "day": 17,
+    "name": "Emancipação do Município",
+    "description": "Lei nº 819/2019; Lei nº 925/2025 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Nossa Senhora do Livramento",
+    "description": "Lei nº 819/2019; Lei nº 925/2025 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "day": 30,
+    "name": "Dia do Evangélico",
+    "description": "Lei nº 819/2019; Lei nº 925/2025 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 13,
+    "name": "Dia de Santa Luzia",
+    "description": "Lei nº 819/2019; Lei nº 925/2025 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305406": {
+  "city": "Sapucaia",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Dia de Santo Antônio",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_7_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 7,
+    "name": "Aniversário de Sapucaia",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_7_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305505": {
+  "city": "Saquarema",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 8,
+    "name": "Emancipação",
+    "description": "Lei nº 567/2001",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Santo Antônio (Padroeiro de Bacaxá)",
+    "description": "Lei nº 1.536/2016",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "day": 8,
+    "name": "Nossa Senhora de Nazaré (Padroeira)",
+    "description": "Lei nº 567/2001",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_11_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305554": {
+  "city": "Seropédica",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 3,
+    "day": 13,
+    "name": "Emancipação Político-Administrativa",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_8_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 4,
+    "day": 2,
+    "name": "Dia da Adoração de Cristo",
+    "description": "Lei nº 282/2005",
+    "source": "https://camaraseropedica.rj.gov.br/arquivos/296/LEI_0282.2005.PDF",
+    "confidence": "high"
+   },
+   {
+    "month": 10,
+    "day": 1,
+    "name": "Santa Terezinha do Menino Jesus (Padroeira)",
+    "description": "Lei nº 030/1997",
+    "source": "https://camaraseropedica.rj.gov.br/arquivos/81/LEI_0030.1997.PDF",
+    "confidence": "high"
+   }
+  ]
+ },
+ "3305604": {
+  "city": "Silva Jardim",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 5,
+    "day": 8,
+    "name": "Aniversário da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "day": 8,
+    "name": "Nossa Senhora da Lapa (Padroeira)",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_2_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305703": {
+  "city": "Sumidouro",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 10,
+    "name": "Emancipação do Município",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305802": {
+  "city": "Teresópolis",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 11,
+    "name": "Memória às vítimas da catástrofe climática de 11/01/2011",
+    "description": "Lei nº 4.008/2021",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_7_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Dia de Santo Antônio",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_7_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 7,
+    "day": 6,
+    "name": "Aniversário da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_7_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 10,
+    "day": 15,
+    "name": "Santa Teresa, Padroeira da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_7_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3305901": {
+  "city": "Trajano de Moraes",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 4,
+    "day": 25,
+    "name": "Emancipação do Município",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_9_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3306008": {
+  "city": "Três Rios",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 1,
+    "day": 20,
+    "name": "São Sebastião, Padroeiro do Município",
+    "description": "Lei nº 109/1951; Lei nº 2.671/2002 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 26,
+    "name": "Emancipação do Município",
+    "description": "Lei nº 109/1951; Lei nº 2.671/2002 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3306107": {
+  "city": "Valença",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 8,
+    "day": 15,
+    "name": "Nossa Senhora da Glória, Padroeira da Cidade",
+    "description": "Consta na relação de feriados do TJRJ; lei não identificada",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3306206": {
+  "city": "Vassouras",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 9,
+    "day": 29,
+    "name": "Emancipação do Município",
+    "description": "Deliberação nº 56/1949; Lei nº 944/1973 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 12,
+    "day": 8,
+    "name": "Nossa Senhora da Conceição",
+    "description": "Deliberação nº 56/1949; Lei nº 944/1973 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_3_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "3306305": {
+  "city": "Volta Redonda",
+  "verified": "2026-12-14",
+  "holidays": [
+   {
+    "month": 6,
+    "day": 13,
+    "name": "Santo Antônio, Padroeiro da Cidade",
+    "description": "Lei nº 5.484/2018 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   },
+   {
+    "month": 7,
+    "day": 17,
+    "name": "Aniversário de Volta Redonda",
+    "description": "Lei nº 5.484/2018 (relação do TJRJ)",
+    "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+    "confidence": "medium"
+   }
+  ]
+ }
+}
