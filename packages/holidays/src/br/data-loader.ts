@@ -1,10 +1,12 @@
-export interface HolidayRow {
-  month: number;
-  day: number;
+/**
+ * One municipal holiday, year-free: a fixed `{month, day}` or an
+ * Easter-relative `{easter}` (days from Easter Sunday, e.g. Corpus Christi = 60).
+ */
+export type HolidayRow = {
   name: string;
   /** Legal basis (law/decree), when known — never part of `name`. */
   description?: string;
-}
+} & ({ month: number; day: number } | { easter: number });
 
 export interface CityRecord {
   name: string;

@@ -29,11 +29,13 @@ function validate(uf, data) {
       throw new Error(`${uf}.json[${ibge}]: "holidays" must be an array`);
     }
     for (const h of city.holidays) {
-      if (
-        typeof h?.month !== "number" || h.month < 1 || h.month > 12 ||
-        typeof h?.day !== "number" || h.day < 1 || h.day > 31 ||
-        typeof h?.name !== "string"
-      ) {
+      // Fixed {month, day} or Easter-relative {easter} (days from Easter Sunday).
+      const fixed =
+        typeof h?.month === "number" && h.month >= 1 && h.month <= 12 &&
+        typeof h?.day === "number" && h.day >= 1 && h.day <= 31;
+      const movable = Number.isInteger(h?.easter) && Math.abs(h.easter) <= 100;
+      const describedOk = h?.description === undefined || typeof h.description === "string";
+      if (!(fixed || movable) || typeof h?.name !== "string" || !describedOk) {
         throw new Error(`${uf}.json[${ibge}]: invalid holiday row ${JSON.stringify(h)}`);
       }
     }

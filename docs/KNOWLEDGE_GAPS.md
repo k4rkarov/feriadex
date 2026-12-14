@@ -62,15 +62,12 @@
 - **G-H6 — Municipal names/coverage.** Municipal still comes from the open dataset
   (owner's list had no municipal data). ~79% of entries are still the generic
   "Feriado Municipal"; coverage is partial (3,846/5,571 municipalities).
-  Enrich over time by hand-editing `src/br/data/{UF}.json` directly —
-  it's the single source now (2026-07-13: merged city name + holidays into
-  one record per city, dropped the per-year date duplication, and dropped
-  movable-feast entries — e.g. Sexta-feira Santa, Corpus Christi, Carnaval —
-  that some cities listed as "municipal"; those recur on a different date
-  every year, so storing them as a fixed `{month, day}` would be wrong for
-  any year outside the fetched range, and they're already computed precisely
-  at the national/facultative level via Easter algebra). Enrich capitals
-  over time (BACKLOG D8).
+  Enrich via the importer's `CURATED` list (never by hand-editing the
+  generated JSON — a re-run would drop it; the 2026-12-14 re-run moved the
+  last hand edits, 4 RJ cities, into `CURATED`). Movable feasts a city lists
+  are kept as Easter offsets (`{easter}`), e.g. SP Corpus Christi by Lei
+  14.485/2007 (2026-12-14, D16; 446 rows, 3 source rows with a date that
+  doesn't match the feast dropped). Research plan: BACKLOG D19.
 - **G-H3 — Movable feasts — mostly resolved (2026-07-13).** Legal basis
   researched for all 9 fixed national holidays + Consciência Negra (each now
   cites its establishing law in `src/br/national.ts`, e.g. Lei nº 662/1949,

@@ -802,3 +802,21 @@ banco days may be used; (2) merge free banco days into a vacation period.
   (ES +8, RJ/GO Carnaval −47), `onSunday` (SC) and `servantsOnly` (GO →
   emitted optional, routed to Facultativos in `loadHolidays`); PR 19/12
   added as optional (public offices only). 112 tests.
+
+## Session — 2026-12-14 (cont.) — D16 movable municipal, D17 refresh job
+
+- Verified a full importer re-run is lossless first (OUT_DIR to scratch +
+  diff): only 4 RJ hand edits and 1 IBGE rename (Governador Edison Lobão →
+  Ribeirãozinho do Maranhão) differed; hand edits moved into `CURATED`.
+- D16: `HolidayRow` is `{month, day} | {easter}`; `brMunicipalHolidays`
+  expands Easter offsets per year; importer computes the offset from each
+  source date and keeps it only if it matches the feast (dropped 3 bad rows:
+  two Quartas de Cinzas at −31, a Corpus Christi at +75). SP (Lei
+  14.485/2007) and Recife (Lei 9.777/1967) curated with Sexta-feira Santa /
+  Corpus Christi. Corpus Christi now shows as municipal (official) in SP
+  instead of facultativo.
+- D17: rolling YEARS window; monthly `holidays-refresh.yml` (Node 24, runs
+  tests, opens a PR via gh). PE.json/RJ.json are now compact like the other
+  UFs (the pretty-printing came from a past manual edit).
+- Note: behind this machine's TLS-inspecting proxy the importer needs
+  `node --use-system-ca`.

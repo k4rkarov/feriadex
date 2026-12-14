@@ -4,6 +4,10 @@
  *
  *   node --experimental-strip-types packages/holidays/scripts/import-cities-municipal.ts
  *
+ * (Node ≥ 22.6. Behind a TLS-inspecting proxy add --use-system-ca. Set
+ * OUT_DIR to write elsewhere, e.g. to diff a re-run. Runs monthly in CI:
+ * .github/workflows/holidays-refresh.yml opens a PR when the data changes.)
+ *
  * - Cities: IBGE localidades API per UF → { ibge, name }. Authoritative, and
  *   the IBGE id is the key joaopbini uses for municipal holidays.
  * - Municipal: joaopbini per-year JSON, grouped by UF and keyed by ibge code.
@@ -36,7 +40,10 @@ import { splitLaw } from "./split-law.ts";
 const IBGE = "https://servicodados.ibge.gov.br/api/v1/localidades/estados";
 const JOAO =
   "https://raw.githubusercontent.com/joaopbini/feriados-brasil/master/dados/feriados/municipal/json";
-const YEARS = [2024, 2025, 2026];
+// A rolling window: two past years (the source fills them in best) through
+// next year. Years the source doesn't publish yet are skipped.
+const THIS_YEAR = new Date().getUTCFullYear();
+const YEARS = [THIS_YEAR - 2, THIS_YEAR - 1, THIS_YEAR, THIS_YEAR + 1];
 const UFS = [
   "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS",
   "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC",
@@ -45,11 +52,16 @@ const UFS = [
 
 const GENERIC = "Feriado Municipal";
 
-const OUT = join(import.meta.dirname, "..", "src", "br", "data");
+// OUT_DIR overrides the destination (e.g. to diff a re-run against the repo).
+const OUT = process.env.OUT_DIR ?? join(import.meta.dirname, "..", "src", "br", "data");
 
 interface IbgeMun { id: number; nome: string }
 interface JoaoRow { data: string; nome: string; uf: string; codigo_ibge: number | null }
-interface HolidayRow { month: number; day: number; name: string; description?: string }
+/** Fixed `{month, day}` or Easter-relative `{easter}` (days from Easter Sunday). */
+type HolidayRow = { name: string; description?: string } & (
+  | { month: number; day: number }
+  | { easter: number }
+);
 interface CityRecord { name: string; holidays: HolidayRow[] }
 
 /**
@@ -64,6 +76,7 @@ const CURATED: Record<number, HolidayRow[]> = {
     { month: 6, day: 24, name: "São João", description: "Lei nº 9.777/1967" },
     { month: 7, day: 16, name: "Nossa Senhora do Carmo (Padroeira)", description: "Lei nº 9.777/1967" },
     { month: 12, day: 8, name: "N. Sra. da Conceição", description: "Lei nº 9.777/1967" },
+    { easter: -2, name: "Sexta-feira Santa", description: "Lei nº 9.777/1967" },
   ],
   // Rio de Janeiro — Lei nº 5.146/2010 consolidates the city calendar.
   3304557: [
@@ -79,6 +92,8 @@ const CURATED: Record<number, HolidayRow[]> = {
       name: "Dia da Consciência Negra",
       description: "Lei nº 13.707/2004, consolidada na Lei nº 14.485/2007",
     },
+    { easter: -2, name: "Sexta-feira Santa", description: "Lei nº 14.485/2007" },
+    { easter: 60, name: "Corpus Christi", description: "Lei nº 14.485/2007" },
   ],
   // Campos dos Goytacazes — no municipal law found; dates from the TJRJ
   // holiday table. Mar 28 (elevation to city) is only a commemoration in the
@@ -88,18 +103,22 @@ const CURATED: Record<number, HolidayRow[]> = {
     { month: 8, day: 6, name: "Santíssimo Salvador (Padroeiro)", description: TJRJ },
   ],
 
-  // Other RJ municipalities (strictly municipal dates; legal basis not yet sourced).
+  // Other RJ municipalities (hand-entered, strictly municipal dates; legal
+  // basis not yet sourced).
   3304151: [
     { month: 1, day: 4, name: "Emancipação de Quissamã" },
     { month: 2, day: 17, name: "N. Sra. do Desterro (Padroeira)" },
+    { month: 6, day: 12, name: "Dia do Plebiscito de 1988 (separação de Macaé)" },
   ], // Quissamã
   3303401: [
+    { month: 4, day: 23, name: "Feriado Municipal" },
+    { month: 5, day: 16, name: "Feriado Municipal" },
     { month: 5, day: 18, name: "Fundação de Nova Friburgo" },
     { month: 6, day: 24, name: "São João (Padroeiro)" },
   ], // Nova Friburgo
   3300704: [
-    { month: 8, day: 15, name: "N. Sra. da Assunção (Padroeira)" },
-    { month: 11, day: 13, name: "Fundação de Cabo Frio" },
+    { month: 8, day: 15, name: "Nossa Senhora da Assunção (Padroeira)" },
+    { month: 11, day: 13, name: "Fundação de Cabo Frio (Aniversário)" },
   ], // Cabo Frio
   3303906: [
     { month: 3, day: 16, name: "Fundação de Petrópolis" },
@@ -107,7 +126,7 @@ const CURATED: Record<number, HolidayRow[]> = {
     { month: 10, day: 19, name: "São Pedro de Alcântara (Padroeiro)" },
   ], // Petrópolis
   3305802: [
-    { month: 6, day: 13, name: "Santo Antônio" },
+    { month: 6, day: 13, name: "Dia de Santo Antônio" },
     { month: 7, day: 6, name: "Aniversário de Teresópolis" },
     { month: 10, day: 15, name: "Santa Teresa" },
   ], // Teresópolis
@@ -128,23 +147,63 @@ function addRow(bucket: Map<string, string>, month: number, day: number, name: s
 
 /** Source rows → holiday rows, with any law in the name moved to `description`. */
 function toRows(bucket: Map<string, string>): HolidayRow[] {
-  return [...bucket].map(([key, raw]) => {
-    const [month, day] = key.split("-").map(Number) as [number, number];
+  return [...bucket].map(([key, raw]): HolidayRow => {
     const { name, description } = splitLaw(raw);
-    return description ? { month, day, name, description } : { month, day, name };
+    const extra = description ? { description } : {};
+    if (key.startsWith("e")) return { easter: Number(key.slice(1)), name, ...extra };
+    const [month, day] = key.split("-").map(Number) as [number, number];
+    return { month, day, name, ...extra };
   });
 }
 
-// Movable feasts (date shifts every year via Easter) that some cities list as
-// "municipal" holidays. Stored as {month,day} they'd recur on the WRONG date
-// in any year outside the 3 fetched here, and are already computed precisely
-// at the national/facultative level (packages/core easter.ts) — so they're
-// dropped rather than mis-encoded as a fixed recurring date.
+/** Fixed dates by month/day, then movable ones by Easter offset. */
+const rowOrder = (r: HolidayRow): number => ("easter" in r ? 10_000 + r.easter : r.month * 100 + r.day);
+
+// Movable feasts (date shifts every year via Easter) that some cities list
+// as municipal holidays (e.g. Corpus Christi by municipal law). Stored as an
+// Easter offset computed from the source date, so they land on the right
+// day in every year — never as a fixed {month, day}.
 const MOVABLE_FEAST = /sexta.?feira (santa|da paix[ãa]o)|paix[ãa]o de cristo|corpus christi|corpo de deus|carnaval|quarta.?feira de cinzas|p[áa]scoa/i;
 
-// Raw joaopbini rows, grouped by UF then IBGE code then "month-day" -> name.
+/**
+ * Valid Easter offsets per feast — a source row whose date doesn't match its
+ * name (data-entry error in one year) is dropped instead of encoded wrong.
+ */
+const FEAST_OFFSETS: [RegExp, number[]][] = [
+  [/quarta.?feira de cinzas/i, [-46]],
+  [/carnaval/i, [-48, -47]],
+  [/sexta.?feira (santa|da paix[ãa]o)|paix[ãa]o de cristo/i, [-2]],
+  [/corpus christi|corpo de deus/i, [60]],
+  [/p[áa]scoa/i, [0, 1]],
+];
+
+const validOffset = (name: string, offset: number): boolean =>
+  FEAST_OFFSETS.find(([re]) => re.test(name))?.[1].includes(offset) ?? false;
+
+/** Easter Sunday (Gregorian, anonymous algorithm) as a UTC ms timestamp. */
+function easterUTC(year: number): number {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return Date.UTC(year, month - 1, day);
+}
+
+// Raw joaopbini rows, grouped by UF then IBGE code then key -> name. Key is
+// "month-day" for fixed dates, "e<offset>" for Easter-relative ones.
 const rowsByUf: Record<string, Record<number, Map<string, string>>> = {};
-let skippedMovable = 0;
+let movable = 0;
+let badMovable = 0;
 for (const year of YEARS) {
   let rows: JoaoRow[] = [];
   try {
@@ -155,19 +214,25 @@ for (const year of YEARS) {
   }
   for (const r of rows) {
     if (!r.codigo_ibge || !r.uf || !r.data) continue;
-    if (MOVABLE_FEAST.test(r.nome)) {
-      skippedMovable++;
-      continue;
-    }
     const [d, m] = r.data.split("/"); // DD/MM/YYYY
     const month = Number(m);
     const day = Number(d);
     const perUf = (rowsByUf[r.uf] ??= {});
     const bucket = (perUf[r.codigo_ibge] ??= new Map());
+    if (MOVABLE_FEAST.test(r.nome)) {
+      const offset = Math.round((Date.UTC(year, month - 1, day) - easterUTC(year)) / 86_400_000);
+      if (!validOffset(r.nome, offset)) {
+        badMovable++;
+        continue;
+      }
+      if (!bucket.has(`e${offset}`)) movable++;
+      bucket.set(`e${offset}`, r.nome);
+      continue;
+    }
     addRow(bucket, month, day, r.nome);
   }
 }
-console.log(`Skipped ${skippedMovable} movable-feast rows (recur nationally, computed precisely elsewhere).`);
+console.log(`Kept ${movable} movable-feast rows as Easter offsets; dropped ${badMovable} with a date that doesn't match the feast.`);
 
 await mkdir(OUT, { recursive: true });
 
@@ -184,7 +249,7 @@ for (const uf of UFS) {
     const holidays: HolidayRow[] = CURATED[m.id]
       ? CURATED[m.id]!.map((h) => ({ ...h }))
       : toRows(bucket ?? new Map());
-    holidays.sort((a, b) => a.month - b.month || a.day - b.day);
+    holidays.sort((a, b) => rowOrder(a) - rowOrder(b));
     out[String(m.id)] = { name: m.nome, holidays };
     totalCities++;
     if (holidays.length) totalWithHolidays++;

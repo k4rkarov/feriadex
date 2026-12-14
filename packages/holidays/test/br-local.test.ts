@@ -9,7 +9,7 @@ import { brNationalHolidays } from "../src/br/national";
 import { brStateHolidays } from "../src/br/estadual";
 import { BR_STATES } from "../src/br/states";
 import { holidayConfidence } from "../src/br/confidence";
-import { countHolidays } from "../src/br/counts";
+import { countHolidays, holidayLists } from "../src/br/counts";
 
 // The loaders fetch a static JSON asset (no manifest/basePath in tests, and
 // no network in unit tests) — stub global fetch to read the same on-disk
@@ -114,5 +114,24 @@ describe("holidayConfidence", () => {
     expect(holidayConfidence({ date: d, name: "Santo Amaro", description: "Consta na relação do TJRJ" })).toBe("community");
     expect(holidayConfidence({ date: d, name: "Padroeiro" })).toBe("community");
     expect(holidayConfidence({ date: d, name: "Feriado Municipal" })).toBe("unknown");
+  });
+});
+
+describe("Easter-relative municipal holidays", () => {
+  it("lands SP's Corpus Christi and Sexta-feira Santa on the right day each year", async () => {
+    const sp = await brMunicipalHolidays("SP", 3550308, 2027, 2028);
+    const corpus = sp.filter((h) => h.name === "Corpus Christi").map((h) => h.date);
+    expect(corpus).toEqual(["2027-05-27", "2028-06-15"]); // Easter 2027-03-28, 2028-04-16
+    const friday = sp.filter((h) => h.name === "Sexta-feira Santa").map((h) => h.date);
+    expect(friday).toEqual(["2027-03-26", "2028-04-14"]);
+    expect(sp.find((h) => h.name === "Corpus Christi")?.description).toBe("Lei nº 14.485/2007");
+  });
+
+  it("keeps Corpus Christi as municipal over the national facultativo", async () => {
+    const sp = await brMunicipalHolidays("SP", 3550308, 2027, 2027);
+    const facultative: Holiday[] = [{ date: "2027-05-27", name: "Corpus Christi", level: "national" }];
+    const l = holidayLists([], [], sp, facultative);
+    expect(l.municipal.some((h) => h.date === "2027-05-27")).toBe(true);
+    expect(l.facultative).toEqual([]);
   });
 });

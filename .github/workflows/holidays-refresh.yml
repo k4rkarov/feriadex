@@ -1,0 +1,72 @@
+name: Refresh municipal holidays
+
+# Monthly re-run of the municipal importer (IBGE cities + open municipal
+# dataset). Opens a PR when the generated data changes, for a human to review.
+# Hand-verified cities live in the importer's CURATED list, so a re-run never
+# overwrites them.
+#
+# Requires: Settings → Actions → General → "Allow GitHub Actions to create and
+# approve pull requests". PRs opened with GITHUB_TOKEN don't trigger the CI
+# workflow by themselves — the job runs the tests before opening the PR.
+
+on:
+  schedule:
+    - cron: "0 6 1 * *" # 1st of each month, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: holidays-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Enable pnpm
+        run: corepack enable
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Run importer
+        run: node --experimental-strip-types packages/holidays/scripts/import-cities-municipal.ts
+
+      - name: Detect changes
+        id: diff
+        run: |
+          if git diff --quiet -- packages/holidays/src/br/data; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- packages/holidays/src/br/data
+          fi
+
+      - name: Test
+        if: steps.diff.outputs.changed == 'true'
+        run: pnpm test
+
+      - name: Open PR
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="chore/holidays-refresh-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add packages/holidays/src/br/data
+          git commit -m "chore(holidays): refresh municipal data"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "chore(holidays): refresh municipal data" \
+            --body "Monthly re-run of the municipal importer. Review the diff (new/removed holidays, renamed cities) before merging. Curated cities are unchanged by design."
