@@ -4,8 +4,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const nextConfig = {
   // Front-end only MVP: fully static site, no server (ADR #9).
   output: "export",
-  // Set to "/feriadex" for the GitHub Pages project page; empty locally / on a
-  // custom domain. Comes from the deploy workflow env.
+  // Empty for the custom domain (feriadex.com) and locally. Set
+  // NEXT_PUBLIC_BASE_PATH only to host under a sub-path (e.g. "/feriadex").
   basePath: basePath || undefined,
   assetPrefix: basePath || undefined,
   reactStrictMode: true,

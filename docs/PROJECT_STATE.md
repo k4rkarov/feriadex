@@ -121,8 +121,6 @@ bundled in one file) — see BACKLOG.md and SESSION_SUMMARY for detail.
 2. **F3/F4** — compare scenarios side by side; profile presets (CLT/servidor/PJ).
 3. **Enrich municipal names** — replace generic "Feriado Municipal" entries
    directly in `src/br/data/{UF}.json` (D8, deferred by owner for now).
-4. **Custom domain** — `CNAME` + DNS; drop `NEXT_PUBLIC_BASE_PATH` from the
-   workflow. (I2, deferred by owner for now)
 5. i18n/2nd country (Epic G), monetization (Epic J), persistence/scale
    (Epic H) — all deferred, see BACKLOG.md.
 

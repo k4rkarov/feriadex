@@ -884,3 +884,10 @@ banco days may be used; (2) merge free banco days into a vacation period.
   names, João Alfredo 10/10.
 - Result PE: generic 276 → 16; cities with no holiday 45 → 26; with law
   4 → 26; 406 entries backed by the TJPE list.
+
+## Session — 2026-12-15 — custom domain
+
+- Owner bought feriadex.com; the site loaded unstyled because the deploy
+  still built with NEXT_PUBLIC_BASE_PATH=/feriadex (assets requested at
+  /feriadex/_next/...). Removed it from deploy.yml, SITE_URL default →
+  https://feriadex.com (canonical/OG/sitemap/robots), added public/CNAME.

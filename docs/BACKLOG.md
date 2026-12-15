@@ -109,9 +109,9 @@
 - [ ] `todo` G3. Second labor-policy pack proving the policy abstraction.
 - [ ] `todo` G4. Supported-countries registry wiring provider + policy + locale.
 
-## Epic I — Deploy (P1) — live at k4rkarov.github.io/feriadex
-- [x] `done` I1. GitHub Actions build → Pages (`.nojekyll`, `NEXT_PUBLIC_BASE_PATH=/feriadex`).
-- [ ] `todo` I2. Custom domain: `CNAME` + DNS (apex A/AAAA + `www` CNAME), HTTPS.
+## Epic I — Deploy (P1) — live at https://feriadex.com
+- [x] `done` I1. GitHub Actions build → Pages (`.nojekyll`).
+- [x] `done` I2. Custom domain feriadex.com (2026-12-15): `apps/web/public/CNAME`, no base path in the deploy, `SITE_URL` default `https://feriadex.com`. The old k4rkarov.github.io/feriadex URLs redirect to the domain (GitHub Pages).
 - [x] `done` I3. `basePath`/`assetPrefix` from env for the project page; asset() helper for CSS/img/metadata.
 - [x] `done` I4. Meta/OG + Twitter tags, favicon, sitemap.xml, robots.txt.
 

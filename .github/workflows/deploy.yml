@@ -31,10 +31,10 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      # Served at the root of the custom domain (feriadex.com), so no base
+      # path. Set NEXT_PUBLIC_BASE_PATH only to host under a sub-path again.
       - name: Build static site
         run: pnpm --filter web build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /feriadex
 
       - name: Disable Jekyll (keep _next/)
         run: touch apps/web/out/.nojekyll

@@ -1,6 +1,7 @@
 /**
- * Base path prefix for static assets (empty locally / on a custom domain,
- * "/feriadex" on the GitHub Pages project page). Next.js applies basePath to
+ * Base path prefix for static assets: empty locally and on the custom domain
+ * (feriadex.com), a sub-path like "/feriadex" if ever hosted under one.
+ * Next.js applies basePath to
  * routes and next/link, but NOT to raw string asset paths (CSS url(), <img>,
  * metadata icons), so those must go through this helper.
  */
