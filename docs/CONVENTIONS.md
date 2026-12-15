@@ -37,7 +37,7 @@
 - Directories: `kebab-case`. React components: `PascalCase.tsx`. Hooks:
   `useThing.ts`. Non-component TS: `kebab-case.ts`. Tests: `*.test.ts` colocated
   or under a package's `test/`.
-- Everything in **English** (identifiers, files, comments). User-facing copy is
+- Everything in **English** (identifiers, files, comments, docs) — except the root `README.md`, which is **pt-BR** (owner decision 2026-12-15). User-facing copy is
   **pt-BR** and lives in i18n catalogs — never hardcoded in components.
 
 ## 4. Barrels & imports

@@ -891,3 +891,6 @@ banco days may be used; (2) merge free banco days into a vacation period.
   still built with NEXT_PUBLIC_BASE_PATH=/feriadex (assets requested at
   /feriadex/_next/...). Removed it from deploy.yml, SITE_URL default →
   https://feriadex.com (canonical/OG/sitemap/robots), added public/CNAME.
+- README rewritten in pt-BR and brought up to date (live URL, 114 tests,
+  state/municipal data, monthly refresh). CLAUDE.md and CONVENTIONS record
+  the exception: root README in pt-BR, every other doc in English.

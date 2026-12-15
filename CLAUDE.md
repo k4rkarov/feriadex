@@ -57,7 +57,9 @@ docs/                   conventions, architecture, api/openapi, backlog, gaps, s
 Full rules + "where does this file go" map: `docs/CONVENTIONS.md`.
 
 ## Conventions
-- **Language:** all code, comments, docs, and identifiers in **English**.
+- **Language:** all code, comments, docs, and identifiers in **English** —
+  except the root `README.md`, which is **pt-BR** (owner decision,
+  2026-12-15: it's the public page of a Brazilian product).
   User-facing copy is **pt-BR** (the MVP is Portuguese-first, Brazil only) and
   goes through the i18n layer from day one. English is a future locale, not yet
   authored. Never hardcode UI strings — always route through i18n.
