@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, dayOfWeek, diffDays, eachDay, splitRange } from "../src/calendar/date";
+import { addDays, dayOfWeek, diffDays, eachDay, nthWeekdayOfMonth, splitRange } from "../src/calendar/date";
 
 describe("date utils", () => {
   it("knows day of week (0=Sun..6=Sat)", () => {
@@ -39,5 +39,13 @@ describe("date utils", () => {
       ["2027-07-03", "2027-12-31"],
     ]);
     expect(splitRange("2027-01-01", "2027-01-01", 2)).toEqual([]);
+  });
+
+  it("finds the nth / last weekday of a month", () => {
+    expect(nthWeekdayOfMonth(2027, 1, 1, 2)).toBe("2027-01-11"); // 2nd Monday
+    expect(nthWeekdayOfMonth(2027, 11, 0, 3)).toBe("2027-11-21"); // 3rd Sunday
+    expect(nthWeekdayOfMonth(2027, 9, 5, -1)).toBe("2027-09-24"); // last Friday
+    expect(nthWeekdayOfMonth(2027, 12, 0, -1)).toBe("2027-12-26"); // last Sunday, Dec
+    expect(nthWeekdayOfMonth(2027, 2, 1, 5)).toBeNull(); // no 5th Monday
   });
 });

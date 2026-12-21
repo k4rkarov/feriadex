@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { t } from "@feriadex/i18n";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { ConsentBanner } from "../components/ConsentBanner";
 import { Background } from "../components/Background";
 import { asset } from "../lib/asset";
 import { SITE_URL } from "../lib/site";
@@ -70,6 +71,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </div>
+        <ConsentBanner />
       </body>
     </html>
   );

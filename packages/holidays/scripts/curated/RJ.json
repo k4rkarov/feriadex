@@ -1261,7 +1261,7 @@
  },
  "3304102": {
   "city": "Porciúncula",
-  "verified": "2026-12-14",
+  "verified": "2026-12-21",
   "holidays": [
    {
     "month": 1,
@@ -1294,6 +1294,15 @@
     "description": "Consta na relação de feriados do TJRJ; lei não identificada",
     "source": "https://www.tjrj.jus.br/documents/5736540/6175653/calend_10_nurc%20.pdf/accbddeb-84a4-67c3-5d9b-e480745c175d",
     "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "nth": -1,
+    "weekday": 5,
+    "name": "Dia do Evangélico",
+    "description": "Lei nº 2.818/2026",
+    "source": "https://portaltj.tjrj.jus.br/documents/d/portal-conhecimento/lei2-818_2026feriado_municipaldiadoevangelico",
+    "confidence": "high"
    }
   ]
  },

@@ -34,9 +34,19 @@ export const ptBR = {
   "footer.privacy": "Política de privacidade",
   "footer.rights": "Todos os direitos reservados.",
   "footer.by": "Desenvolvido por",
-  "privacy.title": "Política de Privacidade",
-  "privacy.body":
-    "O Feriadex roda inteiramente no seu navegador. Nenhum dado de férias é enviado a servidores. Esta página será detalhada antes de qualquer coleta de dados ou anúncios.",
+  "footer.terms": "Termos de uso",
+  "footer.legal": "Informações legais",
+  "consent.title": "Sua privacidade.",
+  "consent.body":
+    "Usamos ferramentas opcionais de estatística e/ou anúncios só se você permitir. O planejador funciona igual de qualquer jeito.",
+  "consent.more": "Saiba mais",
+  "consent.accept": "Aceitar",
+  "consent.reject": "Recusar",
+  "consent.customize": "Personalizar",
+  "consent.save": "Salvar escolhas",
+  "consent.prefs": "Preferências de privacidade",
+  "consent.cat.analytics": "Estatísticas de uso (Google Analytics)",
+  "consent.cat.ads": "Anúncios (Google AdSense)",
 
   "form.state": "Estado",
   "form.stateNone": "— (só nacional)",

@@ -11,7 +11,9 @@ per country/source**. The core never knows where holidays come from.
   servants-only entries emitted as optional (GO, PR).
 - `src/br/cities.ts`, `src/br/municipal.ts` — city list + municipal holidays,
   one combined record per city (`{name, holidays: [...]}`, each holiday
-  `{month, day}` or Easter-relative `{easter}` + `name` + `description?`) in
+  `{month, day}`, Easter-relative `{easter}` or a weekday rule
+  `{month, nth, weekday, offset?}` — nth weekday of the month, -1 = last,
+  plus `offset` days — + `name` + `description?`; `src/br/row-date.ts`) in
   `src/br/data/{UF}.json`. Holidays are stored year-free (they recur
   every year) and expanded to ISO dates on demand. Regenerate with
   `scripts/import-cities-municipal.ts` (fetches IBGE + an open MIT dataset,

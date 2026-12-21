@@ -156,3 +156,5 @@
   independent visual identity/copy (logic reuse is fine; design/marks are not).
 - **G-L2 — Ads/monetization** model (the reference app used AdSense/FB pixel) — decide
   if/when Feriadex monetizes; affects privacy policy + consent (GDPR/LGPD).
+  Consent infra and policy are ready (BACKLOG J1); when monetizing, the
+  policy's "Cookies, estatísticas e anúncios" section must name the tools.

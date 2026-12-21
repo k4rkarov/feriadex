@@ -7,6 +7,7 @@ export {
   dayOfWeek,
   diffDays,
   eachDay,
+  nthWeekdayOfMonth,
   splitRange,
   toISO,
   toUTC,

@@ -959,3 +959,39 @@ banco days may be used; (2) merge free banco days into a vacation period.
   `optimizeSingleBlock` guards the length; 28/10 description no longer
   names a year. 140 tests.
 
+## Session — 2026-12-21 — D20 weekday rules
+
+- Committed the regime work (5009455).
+- Municipal rows gain `{month, nth, weekday, offset?}` (nth weekday of a
+  month, -1 = last, + offset days). Core `nthWeekdayOfMonth`; holidays
+  `rowDate` (row-date.ts) used by `brMunicipalHolidays`; importer types,
+  curated-file mapping and ordering; copy-public-data validator.
+- From the TJPE list: Gameleira (2ª segunda de janeiro), Macaparana (3ª
+  segunda de novembro), Palmares (3ª segunda de julho, Dia dos
+  Comerciários), Primavera (2ª segunda de novembro), Joaquim Nabuco (última
+  sexta de setembro), Escada (segunda após o 3º domingo de novembro), São
+  Vicente Férrer (segunda após o último fim de semana de novembro),
+  Tuparetama (Sagrado Coração, Easter + 68), Vertentes (Quinta-feira Santa,
+  Corpus Christi). RJ: Porciúncula Dia do Evangélico (última sexta de
+  setembro, Lei 2.818/2026). Name fixes: Primavera "- Dia…", Vertentes
+  "(continuação na próxima página)". Data JSON patched for those cities
+  exactly as the importer would write them (curated rows replace source).
+
+## Session — 2026-12-21 — J1 privacy, terms, LGPD consent
+
+- Real privacy policy (no server/accounts; localStorage keys; share URL
+  contents; GitHub Pages / Google Agenda / GitHub issues as third parties;
+  no cookies/analytics/ads today; LGPD art. 18 rights; contact via GitHub
+  issues — the owner's email is deliberately not published) and terms of
+  use (informative tool, not legal advice, holiday data caveats, no
+  warranty, Brazilian law). Content in `packages/i18n/src/legal/pt-BR.ts`
+  (`legal("privacy" | "terms")`), rendered by `features/legal/LegalPage`.
+  Footer: Privacidade · Termos · (Preferências de privacidade). Sitemap
+  adds /termos.
+- Consent: categories come from build env (`NEXT_PUBLIC_GA_ID`,
+  `NEXT_PUBLIC_ADSENSE_CLIENT`); none set → no banner. Banner with equal
+  Recusar / Personalizar / Aceitar, stored as `feriadex:consent` {v,
+  analytics, ads}; `CONSENT_VERSION` bump re-asks; `ConsentGate` renders a
+  script only after "yes". Checked in headless Chrome with a test GA id.
+- 145 tests.
+

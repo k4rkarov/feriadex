@@ -57,10 +57,15 @@ const OUT = process.env.OUT_DIR ?? join(import.meta.dirname, "..", "src", "br", 
 
 interface IbgeMun { id: number; nome: string }
 interface JoaoRow { data: string; nome: string; uf: string; codigo_ibge: number | null }
-/** Fixed `{month, day}` or Easter-relative `{easter}` (days from Easter Sunday). */
+/**
+ * Fixed `{month, day}`, Easter-relative `{easter}` (days from Easter Sunday)
+ * or a weekday rule `{month, nth, weekday, offset?}` (see the app's
+ * `HolidayRow` in src/br/data-loader.ts).
+ */
 type HolidayRow = { name: string; description?: string } & (
   | { month: number; day: number }
   | { easter: number }
+  | { month: number; nth: number; weekday: number; offset?: number }
 );
 interface CityRecord { name: string; holidays: HolidayRow[] }
 
@@ -102,6 +107,10 @@ interface CuratedFileRow {
   month?: number;
   day?: number;
   easter?: number;
+  /** Weekday rule: nth (1-5, -1 = last) `weekday` (0 = Sunday) of `month`, + `offset` days. */
+  nth?: number;
+  weekday?: number;
+  offset?: number;
   name: string;
   description?: string;
   source?: string;
@@ -118,6 +127,10 @@ for (const file of (await readdir(CURATED_DIR).catch(() => [])).filter((f) => f.
     CURATED_FILES[Number(ibge)] = city.holidays.map((h): HolidayRow => {
       const extra = h.description ? { description: h.description } : {};
       if (typeof h.easter === "number") return { easter: h.easter, name: h.name, ...extra };
+      if (typeof h.nth === "number") {
+        const off = h.offset ? { offset: h.offset } : {};
+        return { month: h.month!, nth: h.nth, weekday: h.weekday!, ...off, name: h.name, ...extra };
+      }
       return { month: h.month!, day: h.day!, name: h.name, ...extra };
     });
   }
@@ -147,8 +160,9 @@ function toRows(bucket: Map<string, string>): HolidayRow[] {
   });
 }
 
-/** Fixed dates by month/day, then movable ones by Easter offset. */
-const rowOrder = (r: HolidayRow): number => ("easter" in r ? 10_000 + r.easter : r.month * 100 + r.day);
+/** Fixed dates and weekday rules by month (rules after the month's fixed days), then Easter offsets. */
+const rowOrder = (r: HolidayRow): number =>
+  "easter" in r ? 10_000 + r.easter : "nth" in r ? r.month * 100 + 40 + r.nth : r.month * 100 + r.day;
 
 // Movable feasts (date shifts every year via Easter) that some cities list
 // as municipal holidays (e.g. Corpus Christi by municipal law). Stored as an

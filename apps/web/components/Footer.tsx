@@ -1,13 +1,20 @@
 import { t } from "@feriadex/i18n";
 import { asset } from "../lib/asset";
+import { PrivacyPrefsLink } from "./PrivacyPrefsLink";
 import s from "./Footer.module.css";
 
 export function Footer() {
   return (
     <footer className={s.footer}>
-      <a className={s.link} href={asset("/politica-privacidade")}>
-        {t("footer.privacy")}
-      </a>
+      <nav className={s.links} aria-label={t("footer.legal")}>
+        <a className={s.link} href={asset("/politica-privacidade")}>
+          {t("footer.privacy")}
+        </a>
+        <a className={s.link} href={asset("/termos")}>
+          {t("footer.terms")}
+        </a>
+        <PrivacyPrefsLink className={s.linkBtn} />
+      </nav>
       <span className={s.copy}>
         © 2026 {t("app.title")} · {t("footer.rights")} · {t("footer.by")}{" "}
         <a

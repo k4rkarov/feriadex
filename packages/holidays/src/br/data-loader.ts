@@ -1,12 +1,19 @@
 /**
- * One municipal holiday, year-free: a fixed `{month, day}` or an
- * Easter-relative `{easter}` (days from Easter Sunday, e.g. Corpus Christi = 60).
+ * One municipal holiday, year-free: a fixed `{month, day}`, an
+ * Easter-relative `{easter}` (days from Easter Sunday, e.g. Corpus Christi =
+ * 60), or a weekday rule `{month, nth, weekday, offset?}` — the nth weekday
+ * of the month (0 = Sunday; nth -1 = last), plus `offset` days (e.g. "the
+ * Monday after the 3rd Sunday of November" = nth 3, weekday 0, offset 1).
  */
 export type HolidayRow = {
   name: string;
   /** Legal basis (law/decree), when known — never part of `name`. */
   description?: string;
-} & ({ month: number; day: number } | { easter: number });
+} & (
+  | { month: number; day: number }
+  | { easter: number }
+  | { month: number; nth: number; weekday: number; offset?: number }
+);
 
 export interface CityRecord {
   name: string;

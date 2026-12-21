@@ -138,3 +138,22 @@ describe("Easter-relative municipal holidays", () => {
     expect(l.facultative).toEqual([]);
   });
 });
+
+describe("weekday-rule municipal holidays (nth weekday, last weekday, + offset)", () => {
+  const dateOf = async (uf: string, ibge: number, name: string, year = 2027) =>
+    (await brMunicipalHolidays(uf, ibge, year, year)).find((h) => h.name === name)?.date;
+
+  it("computes them per year", async () => {
+    // 2ª segunda-feira de janeiro.
+    expect(await dateOf("PE", 2605905, "Dia da Padroeira Nossa Senhora da Penha")).toBe("2027-01-11");
+    expect(await dateOf("PE", 2605905, "Dia da Padroeira Nossa Senhora da Penha", 2028)).toBe("2028-01-10");
+    // Segunda-feira seguinte ao 3º domingo de novembro.
+    expect(await dateOf("PE", 2605202, "Dia da Padroeira Nossa Senhora de Escada")).toBe("2027-11-22");
+    // 1ª segunda após o último fim de semana de novembro (may fall in December).
+    expect(await dateOf("PE", 2613800, "Dia da ressaca da Festa da Banana")).toBe("2027-11-29");
+    expect(await dateOf("PE", 2613800, "Dia da ressaca da Festa da Banana", 2026)).toBe("2026-11-30");
+    // Última sexta-feira de setembro.
+    expect(await dateOf("RJ", 3304102, "Dia do Evangélico")).toBe("2027-09-24");
+    expect(await dateOf("RJ", 3304102, "Dia do Evangélico", 2026)).toBe("2026-09-25");
+  });
+});

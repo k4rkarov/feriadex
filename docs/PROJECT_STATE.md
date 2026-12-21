@@ -5,7 +5,7 @@
 
 ## Phase
 **v1 live on GitHub Pages; UI refresh + hardening merged (2026-12-10).** Engine +
-data + compliance + full front-end. 140 tests green; typecheck + lint clean;
+data + compliance + full front-end. 145 tests green; typecheck + lint clean;
 `next build` static export clean.
 
 Working app (`apps/web`):
@@ -42,6 +42,10 @@ Working app (`apps/web`):
   case. Core: `calendar/date-rule.ts` (also supports range/dates, unused by
   the UI), `bridge/banco.ts` (attach / own block, working days only),
   `split/extra-plan.ts` (rank placements; `solveSplit` `extra` option).
+- **Legal**: `/politica-privacidade`, `/termos` (pt-BR, `packages/i18n`
+  legal content); LGPD consent infra (`lib/consent.ts`, `ConsentBanner`,
+  `ConsentGate`, footer preferences) that switches on only when an
+  analytics/ads id is configured at build.
 - **Result**: period tabs → best-window-per-month sub-tabs (grouped by year) →
   colored month calendar (`CalendarView`), headed by `ResultHighlight`
   ("+N dias de folga de graça", vacation vs rest days). Share link, Google

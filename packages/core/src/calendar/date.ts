@@ -78,3 +78,26 @@ export function splitRange(from: ISODate, to: ISODate, n: number): [ISODate, ISO
   }
   return out;
 }
+
+/**
+ * The `nth` given weekday (0 = Sunday … 6 = Saturday) of a month, e.g. the
+ * 2nd Monday of January; `nth = -1` is the last one (last Friday of
+ * September). Null when the month has no such day (a 5th Monday).
+ */
+export function nthWeekdayOfMonth(
+  year: number,
+  month: number,
+  weekday: number,
+  nth: number,
+): ISODate | null {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  if (nth === -1) {
+    const nextFirst = month === 12 ? `${year + 1}-01-01` : `${year}-${pad(month + 1)}-01`;
+    const last = addDays(nextFirst, -1);
+    return addDays(last, -((dayOfWeek(last) - weekday + 7) % 7));
+  }
+  if (nth < 1 || nth > 5) return null;
+  const first = `${year}-${pad(month)}-01`;
+  const date = addDays(first, (weekday - dayOfWeek(first) + 7) % 7 + (nth - 1) * 7);
+  return Number(date.slice(5, 7)) === month ? date : null;
+}

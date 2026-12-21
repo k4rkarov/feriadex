@@ -1,11 +1,11 @@
-import { addDays, easterSunday, type Holiday } from "@feriadex/core";
+import type { Holiday } from "@feriadex/core";
 import { DEFAULT_BASE_URL, loadUfData } from "./data-loader";
-
-const pad = (n: number): string => String(n).padStart(2, "0");
+import { rowDate } from "./row-date";
 
 /**
  * Municipal holidays for a city (by IBGE code) in a year range. Holidays are
- * stored year-free — `{month, day}` or Easter-relative `{easter}`, plus
+ * stored year-free — `{month, day}`, Easter-relative `{easter}` or a weekday
+ * rule `{month, nth, weekday, offset?}` (see `HolidayRow`), plus
  * `name` and `description?` (legal basis) — and
  * expanded to ISO dates on demand for the requested range. Lazy per-UF.
  */
@@ -23,8 +23,10 @@ export async function brMunicipalHolidays(
   const out: Holiday[] = [];
   for (const h of city.holidays) {
     for (let y = fromYear; y <= toYear; y++) {
+      const date = rowDate(h, y);
+      if (!date) continue;
       out.push({
-        date: "easter" in h ? addDays(easterSunday(y), h.easter) : `${y}-${pad(h.month)}-${pad(h.day)}`,
+        date,
         name: h.name,
         ...(h.description ? { description: h.description } : {}),
         level: "municipal",

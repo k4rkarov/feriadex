@@ -2,6 +2,7 @@
 // catalog under src/messages and register it here — no component changes.
 
 import { ptBR } from "./messages/pt-BR";
+import { privacyPtBR, termsPtBR, type LegalDoc } from "./legal/pt-BR";
 
 export const defaultLocale = "pt-BR" as const;
 export type Locale = typeof defaultLocale;
@@ -16,3 +17,15 @@ const catalogs: Record<Locale, Record<MessageKey, string>> = {
 export function t(key: MessageKey, locale: Locale = defaultLocale): string {
   return catalogs[locale][key];
 }
+
+export type { LegalDoc, LegalSection } from "./legal/pt-BR";
+
+const legalDocs: Record<Locale, { privacy: LegalDoc; terms: LegalDoc }> = {
+  "pt-BR": { privacy: privacyPtBR, terms: termsPtBR },
+};
+
+/** Long-form legal page content (privacy policy, terms of use). */
+export function legal(doc: "privacy" | "terms", locale: Locale = defaultLocale): LegalDoc {
+  return legalDocs[locale][doc];
+}
+

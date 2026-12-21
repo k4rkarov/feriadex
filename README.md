@@ -19,7 +19,10 @@ calculados ou vêm embutidos no site, e todo o cálculo roda no navegador.
   dá para **desmarcar um dia** em que você vai trabalhar. Cada feriado mostra
   a lei que o cria; os municipais trazem um selo de confiança (lei citada /
   base colaborativa / não confirmado) e um link **"Reportar"** para avisar de
-  erro.
+  erro. Datas móveis (Carnaval, Sexta-feira Santa, Corpus Christi) e datas
+  por regra (ex.: "2ª segunda-feira de janeiro", "última sexta de
+  setembro", "segunda após o 3º domingo de novembro") são calculadas para
+  cada ano.
 - **Meus feriados:** adicione suas próprias folgas (data + nome, se quiser
   repetindo todo ano). Ficam salvas no navegador, podem ser excluídas, entram
   no cálculo e vão junto no link compartilhado.
@@ -42,6 +45,11 @@ calculados ou vêm embutidos no site, e todo o cálculo roda no navegador.
   cada mês** (agrupadas por ano); escolhendo uma, aparece o **calendário
   colorido** (Férias / Fim de semana / feriado / banco de horas) com Início ·
   Retorno · Extras · Total, e o destaque **"+N dias de folga de graça"**.
+- **Privacidade:** tudo roda no navegador, sem conta nem servidor. Páginas
+  de [política de privacidade](https://feriadex.com/politica-privacidade) e
+  [termos de uso](https://feriadex.com/termos). Se um dia houver estatísticas
+  ou anúncios, eles só carregam depois do consentimento (LGPD), com
+  "Preferências de privacidade" no rodapé.
 - **Compartilhe** o estudo por link (guarda tudo, inclusive o mês escolhido em
   cada período), **exporte** para o Google Calendar ou `.ics`, e reabra os
   **estudos recentes** (salvos no navegador, com "Cidade/UF").

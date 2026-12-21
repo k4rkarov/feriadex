@@ -34,8 +34,14 @@ function validate(uf, data) {
         typeof h?.month === "number" && h.month >= 1 && h.month <= 12 &&
         typeof h?.day === "number" && h.day >= 1 && h.day <= 31;
       const movable = Number.isInteger(h?.easter) && Math.abs(h.easter) <= 100;
+      // Weekday rule {month, nth (1-5 or -1 = last), weekday (0-6), offset?}.
+      const weekdayRule =
+        typeof h?.month === "number" && h.month >= 1 && h.month <= 12 &&
+        Number.isInteger(h?.nth) && (h.nth === -1 || (h.nth >= 1 && h.nth <= 5)) &&
+        Number.isInteger(h?.weekday) && h.weekday >= 0 && h.weekday <= 6 &&
+        (h.offset === undefined || (Number.isInteger(h.offset) && Math.abs(h.offset) <= 14));
       const describedOk = h?.description === undefined || typeof h.description === "string";
-      if (!(fixed || movable) || typeof h?.name !== "string" || !describedOk) {
+      if (!(fixed || movable || weekdayRule) || typeof h?.name !== "string" || !describedOk) {
         throw new Error(`${uf}.json[${ibge}]: invalid holiday row ${JSON.stringify(h)}`);
       }
     }

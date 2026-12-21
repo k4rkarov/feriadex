@@ -1418,7 +1418,7 @@
  },
  "2605202": {
   "city": "Escada",
-  "verified": "2026-12-14",
+  "verified": "2026-12-21",
   "holidays": [
    {
     "month": 5,
@@ -1440,6 +1440,16 @@
     "month": 12,
     "day": 8,
     "name": "Dia de Nossa Senhora da Conceição",
+    "description": "Consta na relação de feriados do TJPE; lei não identificada",
+    "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "nth": 3,
+    "weekday": 0,
+    "offset": 1,
+    "name": "Dia da Padroeira Nossa Senhora de Escada",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
@@ -1628,12 +1638,21 @@
  },
  "2605905": {
   "city": "Gameleira",
-  "verified": "2026-12-14",
+  "verified": "2026-12-21",
   "holidays": [
    {
     "month": 4,
     "day": 10,
     "name": "Dia da Emancipação Política",
+    "description": "Consta na relação de feriados do TJPE; lei não identificada",
+    "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+    "confidence": "medium"
+   },
+   {
+    "month": 1,
+    "nth": 2,
+    "weekday": 1,
+    "name": "Dia da Padroeira Nossa Senhora da Penha",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
@@ -2214,7 +2233,7 @@
  },
  "2608206": {
   "city": "Joaquim Nabuco",
-  "verified": "2026-12-14",
+  "verified": "2026-12-21",
   "holidays": [
    {
     "month": 3,
@@ -2228,6 +2247,15 @@
     "month": 6,
     "day": 4,
     "name": "Dia da Emancipação Política",
+    "description": "Consta na relação de feriados do TJPE; lei não identificada",
+    "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+    "confidence": "medium"
+   },
+   {
+    "month": 9,
+    "nth": -1,
+    "weekday": 5,
+    "name": "Dia da Cultura Nabuquense",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
@@ -2468,12 +2496,21 @@
  },
  "2609006": {
   "city": "Macaparana",
-  "verified": "2026-12-14",
+  "verified": "2026-12-21",
   "holidays": [
    {
     "month": 1,
     "day": 6,
     "name": "Dia de Santos Reis",
+    "description": "Consta na relação de feriados do TJPE; lei não identificada",
+    "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "nth": 3,
+    "weekday": 1,
+    "name": "Dia da Padroeira Nossa Senhora do Amparo",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
@@ -2710,7 +2747,7 @@
  },
  "2610004": {
   "city": "Palmares",
-  "verified": "2026-12-14",
+  "verified": "2026-12-21",
   "holidays": [
    {
     "month": 6,
@@ -2732,6 +2769,15 @@
     "month": 12,
     "day": 8,
     "name": "Dia de Nossa Senhora da Conceição",
+    "description": "Consta na relação de feriados do TJPE; lei não identificada",
+    "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+    "confidence": "medium"
+   },
+   {
+    "month": 7,
+    "nth": 3,
+    "weekday": 1,
+    "name": "Dia dos Comerciários",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
@@ -3121,12 +3167,12 @@
  },
  "2611408": {
   "city": "Primavera",
-  "verified": "2026-12-14",
+  "verified": "2026-12-21",
   "holidays": [
    {
     "month": 6,
     "day": 13,
-    "name": "- Dia do Padroeiro Santo Antônio",
+    "name": "Dia do Padroeiro Santo Antônio",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
@@ -3143,6 +3189,15 @@
     "month": 12,
     "day": 20,
     "name": "Dia da Emancipação Política",
+    "description": "Consta na relação de feriados do TJPE; lei não identificada",
+    "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "nth": 2,
+    "weekday": 1,
+    "name": "Festa do Padroeiro",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
@@ -3726,7 +3781,7 @@
  },
  "2613800": {
   "city": "São Vicente Férrer",
-  "verified": "2026-12-14",
+  "verified": "2026-12-21",
   "holidays": [
    {
     "month": 2,
@@ -3756,6 +3811,16 @@
     "month": 12,
     "day": 30,
     "name": "Dia da Emancipação Política",
+    "description": "Consta na relação de feriados do TJPE; lei não identificada",
+    "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+    "confidence": "medium"
+   },
+   {
+    "month": 11,
+    "nth": -1,
+    "weekday": 0,
+    "offset": 1,
+    "name": "Dia da ressaca da Festa da Banana",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
@@ -4246,12 +4311,19 @@
  },
  "2615904": {
   "city": "Tuparetama",
-  "verified": "2026-12-14",
+  "verified": "2026-12-21",
   "holidays": [
    {
     "month": 4,
     "day": 11,
     "name": "Dia da Emancipação Política",
+    "description": "Consta na relação de feriados do TJPE; lei não identificada",
+    "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+    "confidence": "medium"
+   },
+   {
+    "easter": 68,
+    "name": "Dia do Padroeiro Sagrado Coração de Jesus",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
@@ -4312,7 +4384,7 @@
  },
  "2616209": {
   "city": "Vertentes",
-  "verified": "2026-12-14",
+  "verified": "2026-12-21",
   "holidays": [
    {
     "month": 3,
@@ -4325,7 +4397,7 @@
    {
     "month": 8,
     "day": 15,
-    "name": "Ascensão de Nossa Senhora (continuação na próxima página)",
+    "name": "Ascensão de Nossa Senhora",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
@@ -4357,6 +4429,20 @@
    {
     "easter": -2,
     "name": "Sexta-feira da Paixão",
+    "description": "Consta na relação de feriados do TJPE; lei não identificada",
+    "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+    "confidence": "medium"
+   },
+   {
+    "easter": -3,
+    "name": "Quinta-feira Santa",
+    "description": "Consta na relação de feriados do TJPE; lei não identificada",
+    "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+    "confidence": "medium"
+   },
+   {
+    "easter": 60,
+    "name": "Corpus Christi",
     "description": "Consta na relação de feriados do TJPE; lei não identificada",
     "source": "https://portal.tjpe.jus.br/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
     "confidence": "medium"
