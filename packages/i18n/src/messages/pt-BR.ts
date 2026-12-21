@@ -1,7 +1,14 @@
 /** pt-BR message catalog. Primary/default locale (MVP). */
 export const ptBR = {
   "app.title": "Feriadex",
-  "app.pageTitle": "Feriadex – Multiplique suas férias",
+  "app.pageTitle": "Feriadex – Feriados e as melhores datas para tirar férias",
+  "meta.description":
+    "Descubra as melhores datas para tirar férias emendando feriados nacionais, estaduais e municipais. Simule CLT, PJ ou servidor público e descanse mais dias.",
+  "meta.privacyDescription":
+    "Como o Feriadex trata seus dados: tudo roda no navegador, sem conta nem servidor, e nada é enviado sem o seu consentimento.",
+  "meta.termsDescription":
+    "Termos de uso do Feriadex, planejador gratuito de férias e feriados: o que ele faz, limites e responsabilidades.",
+  "meta.ogAlt": "Feriadex: descubra as melhores datas para emendar feriados nas férias",
   "app.tagline":
     "Planeje suas férias de forma inteligente: o Feriadex cruza os feriados nacionais, estaduais e municipais com os fins de semana e as regras do seu regime de trabalho (CLT, PJ ou servidor público) para mostrar as melhores datas de emendar, descansar mais dias corridos e sacrificar menos dias úteis de trabalho.",
 
@@ -21,6 +28,25 @@ export const ptBR = {
   "celebrate.sub.rest": ", você descansa",
   "celebrate.sub.c": "dias.",
 
+  "info.title": "Como tirar férias e descansar mais",
+  "info.lead":
+    "Férias que começam logo depois de um feriado, ou terminam colado num fim de semana, rendem mais dias de descanso sem gastar mais dias de férias. O Feriadex testa todas as datas possíveis no período que você escolher e mostra, mês a mês, onde cada período de férias rende mais.",
+  "info.faqTitle": "Perguntas frequentes",
+  "faq.q1": "Como emendar feriados nas férias?",
+  "faq.a1":
+    "Escolha seu estado e sua cidade, quantos dias de férias você tem e em quantos períodos quer dividir. O Feriadex cruza feriados e fins de semana e mostra a melhor data de início em cada mês, com quantos dias de folga você ganha de graça.",
+  "faq.q2": "Quais feriados entram no cálculo?",
+  "faq.a2":
+    "Os feriados nacionais, os estaduais dos 27 estados e os municipais de todas as cidades do Brasil, além dos pontos facultativos (como Carnaval e Corpus Christi). Você pode desmarcar o dia em que vai trabalhar e adicionar suas próprias folgas.",
+  "faq.q3": "Posso dividir as férias em mais de um período?",
+  "faq.a3":
+    "Sim. Na CLT, em até 3 períodos, sendo um de pelo menos 14 dias e os outros de pelo menos 5, sem começar nos 2 dias antes de feriado ou folga. O Feriadex mostra todas as divisões válidas, ordenadas pelo maior descanso.",
+  "faq.q4": "Funciona para servidor público e PJ?",
+  "faq.a4":
+    "Sim. Para servidor estatutário, segue a Lei 8.112 (e as regras de docentes, magistratura e MP, raios X e servidores de MG) e inclui as folgas só de servidor. Servidor celetista segue a CLT. PJ monta os períodos livremente.",
+  "faq.q5": "O Feriadex é gratuito? Meus dados ficam salvos?",
+  "faq.a5":
+    "É gratuito e não precisa de cadastro. Tudo roda no seu navegador: nenhum dado das suas férias é enviado para servidores.",
   "how.stepsTitle": "Como usar",
   "how.step1": "Escolha o regime, o estado e a cidade: os feriados entram sozinhos.",
   "how.step2": "Nos contadores, desmarque o dia em que vai trabalhar ou adicione os seus em \"Meus feriados\".",

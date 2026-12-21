@@ -995,3 +995,27 @@ banco days may be used; (2) merge free banco days into a vacation period.
   script only after "yes". Checked in headless Chrome with a test GA id.
 - 145 tests.
 
+## Session — 2026-12-21 — SEO quick pass
+
+- Committed D20 + J1 (d5ea65d).
+- `lib/seo.ts` `pageMetadata({title, description, path})`: canonical and
+  per-page OG/Twitter (privacy/terms no longer echo the home). Title
+  "Feriadex – Feriados e as melhores datas para tirar férias" (the tab
+  title changes too), 155-char description, extra keywords.
+- Images: `og.png` 1200×630 (generated from the logo, Noto Sans),
+  `summary_large_image`; square `icon-192/512`, `apple-touch-icon`,
+  `favicon.ico` (the original `icon.png` is 609×510); header logo WebP via
+  `<picture>` with `logo-480.png` fallback and width/height; removed the
+  unused `background.png` (1.9 MB).
+- `app/manifest.ts`, theme-color (light/dark), sitemap lastmod +
+  changeFrequency.
+- `HomeInfo` under the planner: short explainer + 5-question FAQ
+  (`<details>`), mirrored as WebApplication + FAQPage JSON-LD
+  (`components/JsonLd.tsx`, `<` escaped). Home visible words 102 → 385.
+- Next: Epic K in BACKLOG (indexing, searched phrases, 2027 page, state/city pages).
+- Backlog refresh: new "Now" priority list at the top; Epic K (Growth &
+  SEO, K1–K6) after a search for "dias extras de férias" showed a
+  competitor first and Feriadex absent; new D21 (AP/TO), D22 (rules with no
+  fixed date), C10 (servidor abono / PEC), I7 (owner GitHub settings); D19
+  status (SP next). I5 SEO work still uncommitted at this point.
+

@@ -6,19 +6,21 @@ import { ConsentBanner } from "../components/ConsentBanner";
 import { Background } from "../components/Background";
 import { asset } from "../lib/asset";
 import { SITE_URL } from "../lib/site";
+import { pageMetadata } from "../lib/seo";
 import { outfit } from "../lib/fonts";
 import "../styles/globals.css";
 
-const OG_IMAGE = `${SITE_URL}/images/icon.png`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: t("app.pageTitle"),
-  description: t("app.tagline"),
+  ...pageMetadata({ title: t("app.pageTitle"), description: t("meta.description"), path: "/" }),
+  applicationName: t("app.title"),
   keywords: [
     "férias",
     "feriados",
     "emendar feriado",
+    "feriados 2027",
+    "melhor data para tirar férias",
+    "calendário de feriados",
     "CLT",
     "PJ",
     "servidor público",
@@ -28,29 +30,21 @@ export const metadata: Metadata = {
     "Brasil",
   ],
   icons: {
-    icon: asset("/images/icon.png"),
-    apple: asset("/images/icon.png"),
-  },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    url: SITE_URL,
-    siteName: t("app.title"),
-    title: t("app.pageTitle"),
-    description: t("app.tagline"),
-    images: [{ url: OG_IMAGE }],
-  },
-  twitter: {
-    card: "summary",
-    title: t("app.pageTitle"),
-    description: t("app.tagline"),
-    images: [OG_IMAGE],
+    icon: [
+      { url: asset("/images/icon-192.png"), sizes: "192x192", type: "image/png" },
+      { url: asset("/images/icon-512.png"), sizes: "512x512", type: "image/png" },
+    ],
+    apple: asset("/images/apple-touch-icon.png"),
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1115" },
+  ],
 };
 
 // Apply the saved/system theme before paint to avoid a flash.

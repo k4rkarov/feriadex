@@ -2,7 +2,33 @@
 
 > Prioritized epics and stories. Priority tags: **P0** (blocks MVP), **P1**
 > (MVP), **P2** (post-MVP differentiator), **P3** (later / international).
-> Status: `todo` / `wip` / `done`.
+> Status: `todo` / `wip` / `done` / `dropped`. **(owner)** = needs the repo
+> owner (accounts, DNS, outreach); everything else can be done in code.
+
+## Now — open work in priority order (updated 2026-12-21)
+
+Shipped this cycle (see the epics): regime selector PJ | CLT | Servidor
+with vínculo and per-category rules (F4, F5), servants-only holidays (D15
+follow-up), weekday-rule holidays (D20), privacy policy + terms + LGPD
+consent infra (J1), SEO quick pass (I5). Open, most valuable first:
+
+1. **K1 (owner)** Google Search Console + Bing Webmaster: verify the domain,
+   submit the sitemap, request indexing. Nothing ranks before this.
+2. **K2** Copy for the phrases people search ("dias extras de férias",
+   "melhor dia para tirar férias", "emendar feriados 2027").
+3. **K3** "Melhores datas para tirar férias em 2027" page (Brazil + per
+   state) — peak searches are Dec/Jan.
+4. **K5 (owner)** Distribution and links (LinkedIn, Reddit, TabNews, HR
+   groups, press).
+5. **D19** SP municipal research (TJSP per-comarca list first), then other
+   states.
+6. **K4** Programmatic pages per state, then per city.
+7. **E7** Polynomial `bestAssignment` (unblocks PJ with 6+ blocks).
+8. **D21** Verify AP / TO servants-only days; **C10** servidor abono and
+   PEC 38/2025 follow-up.
+9. **I7 (owner)** GitHub settings: Enforce HTTPS, `www` CNAME, Actions may
+   open PRs (monthly holiday refresh).
+10. F3, E5, then monetization (J2–J4) and Epics G / H when wanted.
 
 ## Epic A — Foundation (P0)
 - [x] `done` A1. Scaffold pnpm+Turborepo monorepo; `apps/web` + `packages/*`.
@@ -26,7 +52,8 @@
 - [x] `done` C6. Custom scheme editor with live CLT validation; user overrides preset (`apps/web/features/optimizer/SplitEditor.tsx`).
 - [x] `done` C7. CLT Art. 134 §3 start rule — no start within 2 days before holiday/DSR (`isAllowedStart` + `cltStartAllowed`, wired as `allowStart`). See docs/COMPLIANCE.md.
 - [x] `done` C8. Deadline (período concessivo): `to` labeled as the return-limit + hint; blocks bound within `[from, to]`; "não cabe no prazo" error when a block can't fit.
-- [x] `done` C9. Work-regime selector — `CLT` (law-bound) vs `PJ` (free) policies; drives validation + §3 gate. UI dropdown + hint.
+- [x] `done` C9. Work-regime selector — `CLT` (law-bound) vs `PJ` (free) policies; drives validation + §3 gate. UI dropdown + hint. (Superseded by F4/F5: PJ | CLT | Servidor.)
+- [ ] `todo` C10. Servidor legal follow-ups: confirm whether Lei 8.112 art. 78 §1 (sell 1/3) is revoked — the app models no abono (KNOWLEDGE_GAPS G-P4); if PEC 38/2025 passes, revisit the 45 / 60-day options (G-P5).
 
 ## Epic D — Holiday data (P1) — computed, no backend
 - [x] `done` D1. `HolidayProvider` interface in `packages/holidays`.
@@ -52,7 +79,11 @@
 - [x] `done` D17. Importer uses a rolling year window (Y−2…Y+1, missing years skipped); `.github/workflows/holidays-refresh.yml` runs monthly and opens a PR when data changes (needs "Allow GitHub Actions to create PRs"). Hand edits moved into `CURATED`.
 - [x] `dropped` D18. Cross-check against BCB bank holidays — not viable (checked 2026-12-14): BCB open data (Olinda) has no Brazilian municipal holiday resource (its SML service only lists Argentina/Uruguay/Paraguay holidays). FEBRABAN keeps a per-city bank-holiday lookup but offers no open download/API; scraping it is out (terms, rule 4 spirit). Cross-checking moves into D19's per-city research.
 - [ ] `wip`  D19. Research the ~6,700 generic "Feriado Municipal" entries (name + law + source URL + verified date), in batches by population (pilot: 27 capitals → >500k → >100k → rest); only sourced facts enter; each batch is a PR for spot-check. Owner reprioritized (2026-12-14): by state, RJ → PE → SP. **RJ done** (90 cities; 80 curated in `scripts/curated/RJ.json`: generic 157 → 26, with law 1 → 108; removals only with positive evidence). Unsupported rule found: "last Friday of September" (Porciúncula, Dia do Evangélico, Lei 2.818/2026) — left out. **PE done** (2026-12-14): base = TJPE official list per comarca (151 cities, updated 14/01/2026), generic 276 → 16, 45 → 26 cities without any holiday; laws found for 26 entries only (municipal law sites/AMUPE gazette block automated access; the session's web-search budget ran out). 34 cities outside the TJPE list stayed as they were.
+      Status 2026-12-21: RJ (88 cities curated) and PE (151, TJPE list) done;
+      **SP next** — start from a TJSP per-comarca holiday list, like TJPE's.
 - [x] `done` D20 (2026-12-21). Weekday rules `{month, nth, weekday, offset?}` (core `nthWeekdayOfMonth`, holidays `rowDate`, importer + validator): added Gameleira, Macaparana, Palmares, Primavera, Joaquim Nabuco, Escada, São Vicente Férrer (PE) and Porciúncula (RJ); Tuparetama Sagrado Coração (Easter + 68) and Vertentes Quinta-feira Santa / Corpus Christi via Easter offsets. Still not expressible: "1ª segunda após o Dia do Padroeiro" (Camocim de São Félix), festas with no fixed rule (Feira Nova, Passira, Sairé); Garanhuns "2ª quinta-feira de maio – Corpus Christie" contradicts itself (already has Corpus Christi). Original note: nth weekday of a month ("2ª segunda-feira de janeiro", "3ª segunda de novembro"), "last Friday of September", "Sunday before 24/06", "day after a saint's festa" (PE: Gameleira, Macaparana, Escada, Palmares, Joaquim Nabuco, Paudalho/Limoeiro 26/01…; RJ: Porciúncula; Nova Friburgo São João). Add a rule type to the municipal/state schema.
+- [ ] `todo` D21. Servants-only state days not verifiable online: AP (Lei 66/1993) and TO (Lei 1.818/2007) statute texts (KNOWLEDGE_GAPS G-H5).
+- [ ] `todo` D22. Remaining rules with no fixed date: "1ª segunda após o Dia do Padroeiro" (Camocim de São Félix — padroeiro date unknown), festas with no rule (Feira Nova, Passira, Sairé). Needs the municipal law or a decree per year.
 - [x] `done` D9. Merge `cities/{UF}.json` into `municipal/{UF}.json` (one file,
       one loader); dedupe holiday rows across years (`{date}` → `{month, day}`,
       -63% rows); drop movable-feast entries incorrectly stored as fixed dates;
@@ -115,6 +146,20 @@
 - [x] `done` I2. Custom domain feriadex.com (2026-12-15): `apps/web/public/CNAME`, no base path in the deploy, `SITE_URL` default `https://feriadex.com`. The old k4rkarov.github.io/feriadex URLs redirect to the domain (GitHub Pages).
 - [x] `done` I3. `basePath`/`assetPrefix` from env for the project page; asset() helper for CSS/img/metadata.
 - [x] `done` I4. Meta/OG + Twitter tags, favicon, sitemap.xml, robots.txt.
+- [x] `done` I5 (2026-12-21). SEO pass: per-page canonical + OG/Twitter (`lib/seo.ts` `pageMetadata`), keyword title/description (`meta.*`), 1200×630 `og.png` + `summary_large_image`, square icons (192/512/apple, favicon.ico), `manifest.webmanifest`, theme-color, sitemap `lastmod`, crawlable home copy + FAQ (`HomeInfo`) with WebApplication + FAQPage JSON-LD, header logo as WebP (`<picture>`, ~26 KB), unused 1.9 MB `background.png` removed.
+- [ ] `todo` I7 **(owner)**. GitHub repo settings: Pages custom domain with "Enforce HTTPS"; optional `www` CNAME → k4rkarov.github.io; "Allow GitHub Actions to create and approve pull requests" (needed by the monthly holiday refresh, D17).
+
+## Epic K — Growth & SEO (P1) — getting found
+Context (2026-12-21): searching "dias extras de férias" shows a competitor
+first and Feriadex not at all — the new domain is likely not indexed yet,
+the I5 changes are not deployed, and the site never uses the searched
+phrases.
+- [ ] `todo` K1 **(owner)**. Google Search Console (DNS verification of feriadex.com) + Bing Webmaster Tools; submit `https://feriadex.com/sitemap.xml`; "Inspecionar URL → Solicitar indexação" for the home. Check with `site:feriadex.com`.
+- [ ] `todo` K2. Target the searched phrases in title / description / home copy / FAQ: "dias extras de férias", "melhor dia para tirar férias", "emendar feriados 2027"; result headline "+N dias extras de folga". Candidate title: "Feriadex – O melhor dia para tirar férias e ganhar dias extras".
+- [ ] `todo` K3. Static page "Melhores datas para tirar férias em {ano}" (national + one section or page per state): the best bridges of the year computed at build from the holiday data, each with a link into the planner prefilled. Time-sensitive (Dec/Jan searches).
+- [ ] `todo` K4. Programmatic SEO (was I6): static pages per state ("Feriados {ano} em {UF}", 27) and later per city (5,570), listing holidays with their laws + best bridges, linking into the planner prefilled; add to the sitemap.
+- [ ] `todo` K5 **(owner)**. Distribution and backlinks: LinkedIn, Reddit (r/brasil, r/investimentos), TabNews, HR communities; pitch the journalists who write the yearly "como emendar feriados" pieces (G1, InfoMoney…); link from the GitHub README.
+- [ ] `todo` K6. Measure: Search Console queries/positions; GA4 once J2 ships (consent-gated).
 
 ## Epic J — Monetization (P3, deferred) — see docs/MONETIZATION.md
 - [x] `done` J1 (2026-12-21). `/politica-privacidade` and `/termos` (content in `packages/i18n/src/legal/pt-BR.ts`, rendered by `features/legal/LegalPage`); LGPD consent: `lib/consent.ts` (categories exist only when `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_ADSENSE_CLIENT` is set at build), `ConsentBanner` (accept = reject in prominence, "Personalizar"), footer "Preferências de privacidade", `ConsentGate` for scripts. No banner today (nothing optional loads).

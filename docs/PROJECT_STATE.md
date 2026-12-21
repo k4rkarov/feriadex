@@ -127,14 +127,10 @@ ramp) + F2 export (Google Calendar link + .ics, full rest span, all periods
 bundled in one file) — see BACKLOG.md and SESSION_SUMMARY for detail.
 
 ## Next steps (in order)
-0. **E7 — make `bestAssignment` polynomial** (5+ equal blocks blow up; capped
-   at `MAX_BLOCKS = 5` meanwhile). See BACKLOG E7.
-1. **Polish** — shadcn components, empty/error states. (E5)
-2. **F3** — compare scenarios side by side.
-3. **Enrich municipal names** — replace generic "Feriado Municipal" entries
-   directly in `src/br/data/{UF}.json` (D8, deferred by owner for now).
-5. i18n/2nd country (Epic G), monetization (Epic J), persistence/scale
-   (Epic H) — all deferred, see BACKLOG.md.
+See the "Now" list at the top of `docs/BACKLOG.md` (kept there, single
+source). Headline: get indexed (K1, owner) → searched phrases (K2) →
+"Melhores datas para tirar férias em 2027" page (K3) → distribution (K5,
+owner) → SP municipal research (D19) → state/city pages (K4) → E7.
 
 (Done: engine + data + compliance + full redesign UI + **deploy (GitHub Pages)**
 + **SEO/OG/sitemap/robots**. See SESSION_SUMMARY.)
