@@ -10,12 +10,15 @@ export function ResultHighlight({
   vacationDays,
   bancoDays,
   restDays,
+  workingDays = false,
 }: {
   extras: number;
   vacationDays: number;
   /** Banco de horas days spent in the plan (0 when none). */
   bancoDays: number;
   restDays: number;
+  /** Vacation counted in working days (dias úteis). */
+  workingDays?: boolean;
 }) {
   return (
     <div className={s.card} key={extras}>
@@ -32,7 +35,7 @@ export function ResultHighlight({
         </p>
       )}
       <p className={s.sub}>
-        {t("celebrate.sub.a")} <strong>{vacationDays}</strong> {t("celebrate.sub.b")}
+        {t("celebrate.sub.a")} <strong>{vacationDays}</strong> {t(workingDays ? "celebrate.sub.bWorking" : "celebrate.sub.b")}
         {bancoDays > 0 && (
           <>
             {" + "}

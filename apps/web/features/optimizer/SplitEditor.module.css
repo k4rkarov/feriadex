@@ -27,9 +27,12 @@
   font-size: 0.8rem;
 }
 
-.row .field span {
+.row .field > span {
   display: inline-flex;
   align-items: center;
+  /* Same label height with or without an info icon, so every control in
+     the row sits on one line. */
+  min-height: 1.4rem;
 }
 
 .row select {
@@ -57,15 +60,16 @@
   .num input {
     min-width: 0;
   }
-  .blockField {
-    flex: 1 1 4rem;
+  /* The "Dias disponíveis" menu has long labels (servidor): own line. */
+  .num:has(select) {
+    flex-basis: 100%;
   }
+  .divRow,
   .blocks {
     justify-content: center;
   }
-  .totalWrap {
-    width: 100%;
-    justify-content: center;
+  .modeSwitch {
+    flex-basis: 100%;
   }
   .radios,
   .stepper {
@@ -124,27 +128,47 @@
   line-height: 2rem;
 }
 
-.blockField {
-  flex: 0 0 4rem;
+/* Line 2: mode switch + hand-built blocks, left-aligned under line 1. */
+.divRow {
+  display: flex;
+  flex-wrap: wrap;
+  /* Top-aligned: "ver todas" may grow the tabs downward. */
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.8rem;
 }
 
-.blockField input {
-  text-align: center;
+.modeSwitch {
+  flex: 0 0 13rem;
 }
 
 .blocks {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.6rem;
-  margin-top: 0.75rem;
-}
-
-.totalWrap {
-  display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-left: 0.25rem;
+}
+
+/* "Bloco 1 [10]": label beside its input, one line. */
+.blockField {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.blockField input {
+  box-sizing: border-box;
+  width: 3.5rem;
+  height: 2.4rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.8rem;
+  text-align: center;
 }
 
 .totalOk {

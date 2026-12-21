@@ -4,7 +4,7 @@ import { encodeStudy, parseStudy, type Study } from "./share";
 const study: Study = {
   uf: "RJ",
   city: 3304557,
-  clt: true,
+  regime: "clt",
   availableDays: 30,
   div: [14, 11, 5],
   banco: 2,
@@ -53,6 +53,23 @@ describe("parseStudy", () => {
     expect(p.banco).toBeUndefined();
     expect(p.city).toBeNull();
     expect(p.div).toBeUndefined();
+  });
+
+  it("round-trips each regime and reads old clt links", () => {
+    for (const regime of ["pj", "clt", "fp"] as const) {
+      expect(parseStudy(encodeStudy({ ...study, regime })).regime).toBe(regime);
+    }
+    expect(parseStudy("clt=1").regime).toBe("clt");
+    expect(parseStudy("clt=0").regime).toBe("pj");
+    expect(parseStudy("reg=xx").regime).toBeUndefined();
+  });
+
+  it("round-trips celetista servant, menu id, own blocks and opt-ins", () => {
+    const back = parseStudy(
+      encodeStudy({ ...study, regime: "fpc", entitlement: "doc", ownBlocks: true, optIn: ["2027-10-28"] }),
+    );
+    expect(back).toMatchObject({ regime: "fpc", entitlement: "doc", ownBlocks: true, optIn: ["2027-10-28"] });
+    expect(parseStudy("cat=../x&inc=bad,2027-10-28")).toEqual({ optIn: ["2027-10-28"] });
   });
 
   it("only accepts known states", () => {

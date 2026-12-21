@@ -22,6 +22,14 @@ const pad = (n: number): string => String(n).padStart(2, "0");
  * (Lei 16.059 was revoked by Lei 16.241/2017), RS, SC and DF; SC moves to
  * the Sunday after Aug 11; GO marked servants-only.
  *
+ * Servants-only audit 2026-12-21 (all 27 UFs, statutes read): only GO
+ * (Lei 20.756/2020 art. 269), SE (Lei 2.148/1977 art. 249), RO (LC 68/1992
+ * art. 279), DF (LC 840/2011 art. 278, via the yearly decree) and PR
+ * (Lei 18.384/2014) set a servants-only day by permanent law. Every other
+ * statute only "commemorates" 28/10; the day off there is a yearly decree
+ * (covered by the national Dia do Servidor facultativo). AP and TO statute
+ * texts could not be read.
+ *
  * Corrections made during the 2026-07-13 legal-basis research pass (these
  * were data bugs, not just missing citations):
  * - PE: was modeled as "first Sunday of March" (Lei nº 13.386/2007). That law
@@ -119,6 +127,13 @@ const TABLE: Record<string, Def[]> = {
       description:
         "Lei Distrital nº 963/1995. Decisão do TRF1 o afasta para órgãos federais no DF, e o TST já divergiu sobre o efeito trabalhista",
     },
+    {
+      month: 10,
+      day: 28,
+      name: "Dia do Servidor Público",
+      servantsOnly: true,
+      description: "LC nº 840/2011, art. 278 (ponto facultativo pelo decreto anual do GDF). Válido só para servidores públicos do DF; o decreto costuma mudar a data",
+    },
   ],
   ES: [
     { easter: 8, name: "Nossa Senhora da Penha (Data Magna)", description: "Lei nº 11.010/2019" },
@@ -126,27 +141,27 @@ const TABLE: Record<string, Def[]> = {
   // Lei nº 20.756/2020 (statute of state civil servants), art. 269: closes
   // state offices only — not a general holiday.
   GO: [
-    { easter: -47, name: "Carnaval", servantsOnly: true, description: "Lei nº 20.756/2020, art. 269. Só para servidores estaduais" },
+    { easter: -47, name: "Carnaval", servantsOnly: true, description: "Lei nº 20.756/2020, art. 269. Válido só para servidores públicos estaduais de GO" },
     {
       month: 7,
       day: 26,
       name: "Fundação da Cidade de Goiás",
       servantsOnly: true,
-      description: "Lei nº 20.756/2020, art. 269, II, \"a\". Só para servidores estaduais; o governo pode transferir a data",
+      description: "Lei nº 20.756/2020, art. 269, II, \"a\". Válido só para servidores públicos estaduais de GO; o governo pode transferir a data",
     },
     {
       month: 10,
       day: 24,
       name: "Pedra Fundamental de Goiânia",
       servantsOnly: true,
-      description: "Lei nº 20.756/2020, art. 269, II, \"b\". Só para servidores estaduais; o governo pode transferir a data",
+      description: "Lei nº 20.756/2020, art. 269, II, \"b\". Válido só para servidores públicos estaduais de GO",
     },
     {
       month: 10,
       day: 28,
       name: "Dia do Servidor Público",
       servantsOnly: true,
-      description: "Lei nº 20.756/2020, art. 269, II, \"c\". Só para servidores estaduais; o governo pode transferir a data",
+      description: "Lei nº 20.756/2020, art. 269, II, \"c\". Válido só para servidores públicos estaduais de GO; o governo pode transferir a data",
     },
   ],
   MA: [
@@ -178,7 +193,7 @@ const TABLE: Record<string, Def[]> = {
       name: "Emancipação Política do Paraná",
       servantsOnly: true,
       description:
-        "Lei nº 18.384/2014: não é feriado civil (confirmado pelo TRT-9). Folga em órgãos públicos estaduais",
+        "Lei nº 18.384/2014, arts. 1º e 2º. Válido só para servidores públicos estaduais do PR: não é feriado civil (TRT-9); a lei autoriza ponto facultativo em data definida por decreto",
     },
   ],
   PE: [{ month: 3, day: 6, name: "Data Magna de Pernambuco", description: "Lei nº 16.241/2017, art. 49" }],
@@ -198,6 +213,13 @@ const TABLE: Record<string, Def[]> = {
   RS: [{ month: 9, day: 20, name: "Revolução Farroupilha (Dia do Gaúcho)", description: "Constituição Estadual, art. 6º" }],
   RO: [
     { month: 1, day: 4, name: "Criação do Estado", description: "Lei nº 2.291/2010" },
+    {
+      month: 10,
+      day: 28,
+      name: "Dia do Servidor Público",
+      servantsOnly: true,
+      description: "LC nº 68/1992, art. 279 (ponto facultativo). Válido só para servidores públicos estaduais de RO; o decreto anual costuma mudar a data",
+    },
   ],
   RR: [{ month: 10, day: 5, name: "Criação do Estado", description: "Constituição Estadual, art. 9º" }],
   SC: [
@@ -210,7 +232,24 @@ const TABLE: Record<string, Def[]> = {
     },
   ],
   SP: [{ month: 7, day: 9, name: "Revolução Constitucionalista de 1932", description: "Lei nº 9.497/1997" }],
-  SE: [{ month: 7, day: 8, name: "Emancipação Política de Sergipe", description: "Constituição Estadual, art. 269" }],
+  SE: [
+    { month: 7, day: 8, name: "Emancipação Política de Sergipe", description: "Constituição Estadual, art. 269" },
+    // Lei 2.148/1977 (servants' statute) art. 249: no work in state offices.
+    {
+      month: 10,
+      day: 24,
+      name: "Adesão de Sergipe à Independência",
+      servantsOnly: true,
+      description: "Lei nº 2.148/1977, art. 249. Válido só para servidores públicos estaduais de SE; o decreto anual recente não costuma listar esta data",
+    },
+    {
+      month: 10,
+      day: 28,
+      name: "Dia do Funcionário Público Estadual",
+      servantsOnly: true,
+      description: "Lei nº 2.148/1977, art. 249. Válido só para servidores públicos estaduais de SE; o governo pode transferir a data (art. 248)",
+    },
+  ],
   TO: [
     { month: 9, day: 8, name: "N. Sra. da Natividade", description: "Lei nº 627/1993" },
     { month: 10, day: 5, name: "Criação do Estado", description: "Lei nº 98/1989" },
@@ -219,7 +258,8 @@ const TABLE: Record<string, Def[]> = {
 
 /**
  * State holidays for a UF and year, computed from the rule table. Any year.
- * Servants-only entries come back as `observance: "optional"`.
+ * Servants-only entries come back as `observance: "optional"` with
+ * `audience: "servants"`.
  */
 export function brStateHolidays(uf: string, year: number): Holiday[] {
   const defs = TABLE[uf] ?? [];
@@ -228,6 +268,7 @@ export function brStateHolidays(uf: string, year: number): Holiday[] {
     name: def.name,
     level: "regional" as const,
     observance: def.servantsOnly ? ("optional" as const) : ("official" as const),
+    ...(def.servantsOnly ? { audience: "servants" as const } : {}),
     ...(def.description ? { description: def.description } : {}),
   }));
 }

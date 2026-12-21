@@ -20,6 +20,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  box-sizing: border-box;
+  /* Same height as the inputs and the mode switch beside them. */
+  min-height: 2.5rem;
   padding: 0.4rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -54,6 +57,8 @@
 }
 
 .more {
+  box-sizing: border-box;
+  min-height: 2.5rem;
   padding: 0.4rem 0.7rem;
   border: 1px dashed var(--border);
   border-radius: 8px;

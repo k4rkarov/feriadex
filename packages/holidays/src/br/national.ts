@@ -95,6 +95,18 @@ export function brNationalHolidays(year: number): Holiday[] {
     },
   ].map((h): Holiday => ({ ...h, level: "national", observance: "optional" }));
 
+  // Dia do Servidor Público: a day off for civil servants only (Lei 8.112/1990
+  // art. 236 names the day; the federal Portaria often moves the day off).
+  optional.push({
+    date: fixed(year, 10, 28),
+    name: "Dia do Servidor Público",
+    level: "national",
+    observance: "optional",
+    audience: "servants",
+    description:
+      "Lei nº 8.112/1990, art. 236. Válido só para servidores públicos: federais pela portaria anual; estaduais e municipais quando o decreto local concede. A folga costuma ser remarcada para outro dia",
+  });
+
   return [...official, ...optional].sort((a, b) =>
     a.date < b.date ? -1 : a.date > b.date ? 1 : 0,
   );

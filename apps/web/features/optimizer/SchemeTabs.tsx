@@ -18,7 +18,9 @@ export function SchemeTabs({
   onSelect: (i: number) => void;
 }) {
   const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? schemes : schemes.slice(0, CAP);
+  // A selection past the cap (e.g. restored from a link) stays visible.
+  const expanded = showAll || selected >= CAP;
+  const visible = expanded ? schemes : schemes.slice(0, CAP);
 
   return (
     <div className={s.wrap}>
@@ -33,7 +35,7 @@ export function SchemeTabs({
             {sc.parts.join("+")}
           </button>
         ))}
-        {schemes.length > CAP && (
+        {schemes.length > CAP && selected < CAP && (
           <button
             type="button"
             className={s.more}

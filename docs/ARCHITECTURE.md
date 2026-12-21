@@ -27,7 +27,7 @@
 
 | Term | Meaning |
 |---|---|
-| **Holiday** | A non-working calendar day from a jurisdiction (national / regional / municipal). |
+| **Holiday** | A non-working calendar day from a jurisdiction (national / regional / municipal). `audience: "servants"` marks a day off for civil servants only (shown only for the servidor regime). |
 | **Working-week mask** | 7-bit pattern of which weekdays are normally worked (varies by country/user). |
 | **Bridge (emenda)** | Extending time off so vacation days glue onto weekends + holidays. |
 | **Window** | A candidate vacation block: start date, days spent, extra free days gained, total consecutive rest. |
@@ -96,7 +96,7 @@ feriadex/
 │   ├── policies/                # labor-policy packs per jurisdiction
 │   │   └── src/
 │   │       ├── policy.ts        # LaborPolicy interface + SplitScheme model
-│   │       └── packs/br/        # CLT Art.134 rules + common RH presets
+│   │       └── packs/br/        # CLT Art.134 + RH presets, PJ (free), Servidor (Lei 8.112)
 │   ├── i18n/                    # locale config, message catalogs, formats
 │   ├── ui/                      # shared shadcn-based components (design system)
 │   └── config/                  # shared tsconfig / eslint / tailwind presets
@@ -140,6 +140,15 @@ its weekend), so mode `attach` prefers attaching when it fits and falls back
 to a separate block (`chooseExtraPlan`); with a month rule the user picks
 the period.
 
+**Policy-driven variants.** A `LaborPolicy` may also carry
+`suggestMinBlockDays` (smallest block for *suggested* schemes when the law
+has no minimum, e.g. servidor), `fixedParts` + `blockPerSlice` (raios X: two
+20-day blocks, one per half of the window via core `splitRange`) and
+`countsWorkingDays` (MG servants: blocks in working days — core
+`optimizeSingleBlock({ unit: "working" })`, windows flagged
+`workingDaysOnly`, rest days inside colored as free). The web app maps each
+regime / "Dias disponíveis" option to a policy (`apps/web/lib/regime.ts`).
+
 Input contract:
 ```ts
 interface OptimizeInput {
@@ -165,8 +174,9 @@ Four axes of country variance, each isolated:
    per country/source. Core never knows *where* holidays came from.
 2. **Labor rules** → `packages/policies` `LaborPolicy` interface. Each pack
    encodes split constraints, min block sizes, deadlines, buy-back rules,
-   default working week. BR/CLT is the first pack; adding a country = new pack,
-   no engine change.
+   default working week. Brazil ships CLT, PJ and the servidor family
+   (Lei 8.112 + teacher / judge-MP / raios X / MG variants); adding a
+   country = new pack, no engine change.
 3. **UI language** → `packages/i18n` message catalogs, locale-routed pages
    (`/[locale]/...`). ICU for plurals/gender.
 4. **Locale formatting** → date/number formats, **week start day** (Sun vs Mon),

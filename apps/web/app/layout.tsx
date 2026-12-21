@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     "feriados",
     "emendar feriado",
     "CLT",
+    "PJ",
+    "servidor público",
     "calendário",
     "descanso",
     "planejamento de férias",

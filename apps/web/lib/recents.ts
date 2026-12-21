@@ -1,5 +1,6 @@
 import { ANY_DATE } from "@feriadex/core";
 import { encodeStudy, parseStudy, type Study } from "./share";
+import { DEFAULT_REGIME, isRegime } from "./regime";
 
 const KEY = "feriadex:recents";
 const MAX = 8;
@@ -37,12 +38,17 @@ export function loadRecents(): RecentStudy[] {
   return read().flatMap((r) => {
     try {
       if (typeof r?.savedAt !== "number") return [];
-      const p = parseStudy(encodeStudy(r.study));
+      // Entries saved before the 3-way regime selector carry `clt: boolean`.
+      const legacy = r.study as Study & { clt?: boolean };
+      const raw: Study = isRegime(legacy.regime)
+        ? legacy
+        : { ...legacy, regime: legacy.clt === false ? "pj" : DEFAULT_REGIME };
+      const p = parseStudy(encodeStudy(raw));
       if (!p.from || !p.to || p.availableDays === undefined || !p.week) return [];
       const study: Study = {
         uf: p.uf ?? "",
         city: p.city ?? null,
-        clt: p.clt ?? true,
+        regime: p.regime ?? DEFAULT_REGIME,
         availableDays: p.availableDays,
         div: p.div ?? [],
         banco: p.banco ?? 0,
@@ -55,6 +61,9 @@ export function loadRecents(): RecentStudy[] {
         excluded: p.excluded ?? [],
         picks: p.picks ?? [],
         custom: p.custom ?? [],
+        optIn: p.optIn ?? [],
+        entitlement: p.entitlement,
+        ownBlocks: p.ownBlocks,
       };
       const cityName =
         study.city != null && typeof r.cityName === "string" ? r.cityName.slice(0, 100) : undefined;

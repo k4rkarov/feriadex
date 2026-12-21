@@ -19,6 +19,8 @@ export interface SplitConstraints {
   minMainBlockDays: number;
   /** Every other block must be >= this. */
   minOtherBlockDays: number;
+  /** When set, the only valid split is exactly these blocks (any order). */
+  fixedParts?: readonly number[];
 }
 
 export interface ValidationResult {
@@ -58,6 +60,13 @@ export function validateScheme(
   }
   if (sorted.slice(1).some((p) => p < c.minOtherBlockDays)) {
     errors.push(`every other block must be >= ${c.minOtherBlockDays} days`);
+  }
+
+  if (c.fixedParts) {
+    const key = (xs: readonly number[]) => [...xs].sort((a, b) => a - b).join(",");
+    if (key(parts) !== key(c.fixedParts)) {
+      errors.push(`blocks must be exactly ${c.fixedParts.join(" + ")}`);
+    }
   }
 
   return { valid: errors.length === 0, errors };

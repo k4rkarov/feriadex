@@ -3,7 +3,7 @@ export const ptBR = {
   "app.title": "Feriadex",
   "app.pageTitle": "Feriadex – Multiplique suas férias",
   "app.tagline":
-    "Planeje suas férias de forma inteligente: o Feriadex cruza os feriados nacionais, estaduais e municipais com os fins de semana e a lei da CLT para mostrar as melhores datas de emendar, descansar mais dias corridos e sacrificar menos dias úteis de trabalho.",
+    "Planeje suas férias de forma inteligente: o Feriadex cruza os feriados nacionais, estaduais e municipais com os fins de semana e as regras do seu regime de trabalho (CLT, PJ ou servidor público) para mostrar as melhores datas de emendar, descansar mais dias corridos e sacrificar menos dias úteis de trabalho.",
 
   "hero.title": "Multiplique seus dias de descanso",
   "hero.subtitle":
@@ -16,12 +16,18 @@ export const ptBR = {
   "celebrate.none": "Nenhuma emenda nessas datas — tente outro mês.",
   "celebrate.sub.a": "Tirando",
   "celebrate.sub.b": "dias de férias",
+  "celebrate.sub.bWorking": "dias úteis de férias",
   "celebrate.sub.banco": "de banco",
   "celebrate.sub.rest": ", você descansa",
   "celebrate.sub.c": "dias.",
 
-  "header.lawInfo":
-    "Regras CLT (Art. 134): até 3 períodos, um ≥14 dias, demais ≥5, e não iniciar 2 dias antes de feriado/folga. Clique para ler a lei.",
+  "how.stepsTitle": "Como usar",
+  "how.step1": "Escolha o regime, o estado e a cidade: os feriados entram sozinhos.",
+  "how.step2": "Nos contadores, desmarque o dia em que vai trabalhar ou adicione os seus em \"Meus feriados\".",
+  "how.step3": "Informe os dias de férias, o banco de horas e em quantos períodos dividir.",
+  "how.step4": "Escolha o melhor mês de cada período, compartilhe o link ou exporte para a agenda.",
+  "how.regimes": "Regras por regime:",
+  "how.privacy": "Tudo roda no seu navegador; nada é enviado a servidores.",
   "common.close": "Fechar",
   "theme.toggle": "Alternar tema claro/escuro",
 
@@ -70,9 +76,9 @@ export const ptBR = {
   "form.rangeTooLong": "Escolha um período de no máximo 2 anos.",
   "form.openCalendar": "Abrir calendário",
   "form.includeOptional": "Considerar pontos facultativos (Carnaval, Corpus Christi)",
-  "form.followClt": "Regime CLT",
-  "form.followClt.info":
-    "Ligado: respeita a lei (até 3 períodos, um ≥14, demais ≥5, sem iniciar 2 dias antes de folga). Desligado: modo livre, sem travas.",
+  "form.regime": "Regime",
+  "form.regime.info":
+    "PJ: livre, sem travas. CLT: até 3 períodos, um ≥14 dias, demais ≥5, sem iniciar 2 dias antes de folga. Servidor: até 3 períodos (Lei 8.112) e mostra as folgas exclusivas de servidor.",
   "form.state.info": "Estado onde você trabalha — define os feriados estaduais.",
   "form.city.info": "Cidade onde você trabalha — adiciona os feriados municipais.",
   "form.workingWeek.info":
@@ -81,9 +87,19 @@ export const ptBR = {
   "counter.info":
     "Feriados no período. Desmarque um dia específico se você for trabalhar nele.",
   "counter.all": "Todos",
+  "regime.pj": "PJ",
+  "regime.clt": "CLT",
+  "regime.fp": "Servidor",
+  "regime.bond": "Vínculo",
+  "regime.bond.info":
+    "Estatutário: segue o estatuto (Lei 8.112 ou o do seu estado/município). Celetista (empregado público): férias pela CLT; as folgas de servidor aparecem desmarcadas, marque se o seu órgão fechar (em estatal, siga o acordo coletivo).",
+  "regime.bond.fp": "Estatutário",
+  "regime.bond.fpc": "Celetista",
+  "regime.hint.pj": "PJ: organização livre, quantos períodos e do tamanho que quiser.",
   "regime.hint.clt":
-    "CLT: segue a lei (Art. 134) — até 3 períodos, um ≥14 dias, demais ≥5, e não inicia 2 dias antes de feriado/folga.",
-  "regime.hint.pj": "PJ: organização livre, sem as travas da CLT.",
+    "CLT (Art. 134): até 3 períodos, um ≥14 dias, demais ≥5, sem iniciar 2 dias antes de feriado/folga, e pode vender até 10 dias.",
+  "regime.hint.fp":
+    "Servidor estatutário: segue o estatuto (Lei 8.112/1990): 30 dias em até 3 períodos, sem tamanho mínimo; 45 para docentes federais; 60 para juízes e MP; 20 + 20 para raios X; 25 dias úteis em MG. Inclui as folgas só de servidor. Servidor celetista: segue a CLT, com as folgas de servidor desmarcadas. Estados e municípios podem ter regras próprias, e as datas dependem de aprovação da chefia.",
 
   "split.heading": "Parcelamento",
   "split.heading.info":
@@ -94,13 +110,21 @@ export const ptBR = {
   "split.equalize": "Equilibrar",
   "split.entitlement": "Dias disponíveis",
   "split.entitlement.info":
-    "Dias de férias a programar. CLT: 30, ou 20 vendendo 10 de abono.",
+    "Dias de férias a programar. CLT: 30, ou 20 vendendo 10 de abono. Servidor: 30 (Lei 8.112), 45 para docentes federais (Lei 12.772, art. 36), 60 para juízes e MP (até 2 períodos de 30). \"Outro valor\": férias acumuladas ou estatuto próprio do seu estado/município.",
   "split.avail30": "30 dias",
   "split.avail20": "20 dias (abono 10)",
   "split.availOther": "Outro valor",
+  "split.availServant30": "30 dias (regra geral)",
+  "split.availTeacher": "45 dias (docentes federais)",
+  "split.availJudge": "60 dias (magistratura e MP)",
+  "split.availXray": "20 + 20 dias (raios X, um por semestre)",
+  "split.availMg": "25 dias úteis (servidor estadual de MG)",
+  "split.buildOwn": "Montar o meu",
+  "split.useSuggestions": "Sugestões",
+  "split.mode": "Modo de divisão",
   "split.periods": "Dividir em",
   "split.periods.info":
-    "Em quantos períodos partir as férias. CLT permite até 3.",
+    "Em quantos períodos partir as férias. CLT e servidor: até 3.",
   "split.banco": "Banco de horas",
   "split.banco.info":
     "Dias extras (banco de horas, folga de aniversário…) além das férias. Só contam dias úteis; dá para juntar a um período de férias ou usar à parte.",

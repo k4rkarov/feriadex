@@ -31,7 +31,8 @@ export function describeWindow(cal: Calendar, w: VacationWindow): DayMark[] {
     const inBlock =
       compareDate(date, w.startDate) >= 0 && compareDate(date, w.endDate) <= 0;
     // A block made only of extra days has rest days inside it: those are free.
-    if (inBlock && !extrasOnly) {
+    // Ditto for a block booked in working days (dias úteis).
+    if (inBlock && !extrasOnly && !(w.workingDaysOnly && cal.isRestDay(date))) {
       return { date, kind: "vacation" };
     }
     return { date, kind: cal.isHoliday(date) ? "extra-holiday" : "extra" };

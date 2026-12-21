@@ -26,7 +26,16 @@
   provision (researched via each state's official gazette/legislative portal
   where reachable, else consistent secondary sources — confidence noted per
   entry in the research, not in code). The audit found the table had drifted
-  from current law in 4 places, now fixed:
+  from current law in 4 places, now fixed (see below). **Servants-only audit
+  (2026-12-21, every state statute read):** only GO (Lei 20.756/2020 art.
+  269), SE (Lei 2.148/1977 art. 249: 24/10 + 28/10), RO (LC 68/1992 art.
+  279), DF (LC 840/2011 art. 278, via the yearly decree) and PR (Lei
+  18.384/2014) set a servants-only day by permanent law; the rest only
+  "commemorate" 28/10 and grant it by yearly decree, often moved (2026 → 30/10
+  in most states). AL São João/São Pedro kept general (TRT-19 liminares say
+  public-service only, but STF ADI 7898/ADI 4092 favor cultural state
+  holidays). **Open:** AP (Lei 66/1993) and TO (Lei 1.818/2007) statute texts
+  not readable online — unverified.
   - **PE** was modeled as "first Sunday of March" (Lei nº 13.386/2007,
     revoked). Current law (Lei nº 16.059/2017) fixes Data Magna de Pernambuco
     on a plain **March 6** — changed to a fixed date, movable-rule mechanism
@@ -103,6 +112,17 @@
   the search window? Needs a clear input contract in `OptimizeInput`.
 - **G-P3 — Sell-back rules.** Confirm CLT abono pecuniário limit (≤1/3) and how
   it interacts with min-block sizes across schemes.
+
+- **G-P4 — Servidor abono (Lei 8.112 art. 78 §1).** Planalto's consolidated
+  text, read as plain text, shows §1 (convert 1/3 into abono) without a
+  "Revogado" note, but struck-through text is lost in that reading (the same
+  pass wrongly reported art. 79 as revoked). Federal practice is no sale;
+  the app models Servidor without abono. Confirm against the original
+  Lei 9.527/1997 text.
+- **G-P5 — Pending reform.** PEC 38/2025 (administrative reform) would cap
+  public agents' vacation at 30 days (teachers/health exempt; current members
+  reportedly keep theirs). Not voted as of 2026-03. Revisit the 45/60-day
+  options if it passes.
 
 ## Algorithm
 - **G-A3 — Period overlap — RESOLVED (2026-07-10).** Overlap is defined on the

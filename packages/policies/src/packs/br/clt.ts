@@ -13,6 +13,7 @@ export const CLT: LaborPolicy = {
   id: "br-clt",
   countryCode: "BR",
   label: "Brasil — CLT Art. 134",
+  annualDays: 30,
   maxPeriods: 3,
   minMainBlockDays: 14,
   minOtherBlockDays: 5,

@@ -1,20 +1,26 @@
 # PROJECT_STATE
 
 > Living snapshot of where Feriadex is. Update every working session.
-> Last updated: 2026-12-10.
+> Last updated: 2026-12-21.
 
 ## Phase
 **v1 live on GitHub Pages; UI refresh + hardening merged (2026-12-10).** Engine +
-data + compliance + full front-end. 85 tests green; typecheck + lint clean;
+data + compliance + full front-end. 140 tests green; typecheck + lint clean;
 `next build` static export clean.
 
 Working app (`apps/web`):
-- **Regime toggle** (CLT on/off = free), searchable accent-insensitive **state
+- **Regime selector** (`Segmented`: PJ | CLT | Servidor → `PJ` / `CLT` /
+  `SERVIDOR` policy via `lib/regime.ts`; header law link follows it through
+  `lib/regimeStore.ts`; share param `reg`, old `clt=0/1` still read). Servidor
+  has a bond selector (Estatutário | Celetista = `fpc`, CLT rules, servants-only
+  days unchecked via `optIn`) and a per-category "Dias disponíveis" menu
+  (`ENTITLEMENTS_OF`, see COMPLIANCE): ranked suggestions + "Montar o meu";
+  raios X one block per semester; MG in working days. Searchable accent-insensitive **state
   + city** dropdowns (`SearchSelect`), working-week picker, custom period
   (`DateField`, always `DD/MM/AAAA`; native OS picker on touch).
 - **Look**: hero headline, Outfit font (`next/font`, self-hosted), blue accent +
   warm `--warm` orange, background = mesh-gradient glows + faint tiled vacation
-  doodles; header "Como funciona" popover + law link + theme toggle.
+  doodles; header "Como funciona" popover (summary, 4 steps, rules per regime) + law link that follows the regime + theme toggle.
 - **Holiday counter**, 4 levels — national / regional / municipal /
   **facultativo** — clickable to list dates; per-day checkboxes (+ "Todos" per
   category) to exclude days you'll work. The legal basis (law/decree) is
@@ -26,7 +32,9 @@ Working app (`apps/web`):
   yearly, saved in localStorage, deletable, count as rest; shared via `meus`.
   Data-quality roadmap: BACKLOG D14–D19. State table (re-audited
   2026-12-14) supports fixed, Easter-relative and "following Sunday" rules;
-  servants-only state holidays (GO) are listed with the facultativos.
+  servants-only days off (`audience: "servants"`: GO statute, PR 19/12,
+  national Dia do Servidor 28/10) appear only for the Servidor regime, as
+  facultativos.
 - **Split**: CLT → all law-valid partitions ranked as tabs (`SchemeTabs`);
   free → block-stepper builder; **banco de horas** (`BancoEditor`): mode
   "Junto às férias" (attach when it fits, else separate) / "Separado"; rule
@@ -118,7 +126,7 @@ bundled in one file) — see BACKLOG.md and SESSION_SUMMARY for detail.
 0. **E7 — make `bestAssignment` polynomial** (5+ equal blocks blow up; capped
    at `MAX_BLOCKS = 5` meanwhile). See BACKLOG E7.
 1. **Polish** — shadcn components, empty/error states. (E5)
-2. **F3/F4** — compare scenarios side by side; profile presets (CLT/servidor/PJ).
+2. **F3** — compare scenarios side by side.
 3. **Enrich municipal names** — replace generic "Feriado Municipal" entries
    directly in `src/br/data/{UF}.json` (D8, deferred by owner for now).
 5. i18n/2nd country (Epic G), monetization (Epic J), persistence/scale

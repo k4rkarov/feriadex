@@ -49,6 +49,7 @@ export function CalendarView({
   to,
   onShare,
   copied,
+  workingDays = false,
   initialPicks,
   onPicksApplied,
 }: {
@@ -60,6 +61,8 @@ export function CalendarView({
   /** Receives the start date of the window chosen in each period. */
   onShare: (picks: string[]) => void;
   copied: boolean;
+  /** Vacation counted in working days (dias úteis). */
+  workingDays?: boolean;
   /** Windows to select from a shared link / recent (start date per period). */
   initialPicks?: string[] | null;
   onPicksApplied?: () => void;
@@ -162,6 +165,7 @@ export function CalendarView({
         vacationDays={vacationDays}
         bancoDays={bancoDays}
         restDays={restDays}
+        workingDays={workingDays}
       />
       <div className={s.periodTabs}>
         {periods.map((p, i) => {

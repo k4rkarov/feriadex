@@ -894,3 +894,68 @@ banco days may be used; (2) merge free banco days into a vacation period.
 - README rewritten in pt-BR and brought up to date (live URL, 114 tests,
   state/municipal data, monthly refresh). CLAUDE.md and CONVENTIONS record
   the exception: root README in pt-BR, every other doc in English.
+
+## Session — 2026-12-21 — regime selector (PJ | CLT | Servidor)
+
+- Tester feedback: the CLT on/off toggle became a 3-way segmented control
+  (`components/Segmented.tsx`, 8px radius): PJ | CLT | Servidor.
+  `lib/regime.ts` maps each to a policy and to the header law
+  (13.467/2017 for PJ/CLT, 8.112/1990 for Servidor); `lib/regimeStore.ts`
+  (useSyncExternalStore) lets the server-rendered header follow the form
+  (`components/LawLink.tsx`).
+- New policy pack `SERVIDOR` (Lei 8.112/1990 art. 77): up to 3 periods, no
+  minimum, no sell-back, no §3 start rule. Uses the free block editor,
+  capped at `policy.maxPeriods` (blocks trimmed when switching from PJ).
+- `Holiday.audience = "servants"` (core type): GO statute days, PR 19/12 and
+  a new national facultativo Dia do Servidor Público (28/10, art. 236; the
+  description warns the day off may be moved). `loadHolidays(..., servant)`
+  drops them for PJ/CLT; for Servidor they're facultativos (checked,
+  uncheckable). A state facultativo replaces a national one on the same
+  date (GO Carnaval / 28/10), so no date is listed twice.
+- Share: `reg=pj|clt|fp`; old links with `clt=1/0` still parse.
+- Copy made regime-neutral: tagline, "Como funciona" now lists the 3
+  regimes, InfoTips, README, COMPLIANCE (new Servidor table), BACKLOG F4 done.
+- 119 tests; typecheck + lint clean; isolated build checked in headless
+  Chrome (GO CLT 4 facultativos → Servidor 7, PR Servidor shows 28/10 and
+  19/12, header law switches, old clt=1 link restores CLT).
+- Follow-up: state picker shows "UF | Nome", sorted by UF. Servidor gets
+  "Dias disponíveis" as 30 / Outro valor (no abono): new
+  `LaborPolicy.annualDays` (CLT/Servidor 30, PJ none → free number).
+- Servants-only audit of all 27 state statutes (3 research agents): added
+  SE 24/10 + 28/10 (Lei 2.148/1977 art. 249), RO 28/10 (LC 68/1992 art.
+  279), DF 28/10 (LC 840/2011 art. 278); PR 19/12 description now says the
+  law authorizes a decree-dated ponto facultativo. RJ, SP, ES, MG and the
+  others only "commemorate" 28/10 (yearly decree) → nothing added. AP/TO
+  unverified (G-H5). 121 tests.
+- Servidor categories (research agent, official texts): estatutário menu
+  30 (8.112) / 45 docentes federais (Lei 12.772 art. 36) / 60 magistratura
+  e MP (LOMAN art. 66, LC 75 art. 220) / 20+20 raios X (art. 79) / 25 dias
+  úteis MG (Lei 869/1952 art. 152, Decreto 44.693/2007) / outro. New policy
+  fields `suggestMinBlockDays`, `fixedParts`, `blockPerSlice`,
+  `countsWorkingDays`; core `splitRange` and `optimizeSingleBlock({unit:
+  "working"})` + `workingSpan` (rest days inside a working-day block are
+  colored as free; headline says "dias úteis"). Servidor now gets ranked
+  scheme tabs (blocks ≥5) plus "Montar o meu".
+- Bond Estatutário | Celetista (`fpc` = CLT policy + law; servants-only days
+  listed unchecked, `optIn`/`inc`; for a celetista the general national
+  facultativo wins over a same-date state servants-only one, e.g. GO
+  Carnaval). Share adds `cat` (menu id) and `mb` (own blocks).
+- Open: G-P4 (art. 78 §1 abono reading), G-P5 (PEC 38/2025). 138 tests;
+  isolated build checked in headless Chrome.
+- Layout: split editor in two lines — line 1 Dias disponíveis · Banco ·
+  Dividir em · scheme tabs; line 2 "Sugestões | Montar o meu" (servidor) and
+  the hand-built blocks (PJ / own), inline "Bloco N [x]". "Como funciona"
+  now has summary, 4 steps, rules per regime and a privacy note.
+- Review pass (2 independent reviewers) — fixed: recents dropped `optIn` /
+  `entitlement` / `ownBlocks` and read old `clt` entries as CLT; a
+  servants-only day unchecked as estatutário couldn't be re-checked as
+  celetista; re-clicking "Servidor" reset celetista; a restored split was
+  matched against the previous settings and any recompute reset it (now
+  matched once the restored config arrives, and the selection resets only
+  when the ranked list changes); a selected scheme past the 6-tab cap was
+  hidden; off-by-default dates also hid a general holiday on the same date;
+  `Segmented` is now a proper radio group (roving tabindex, arrow keys);
+  `validateScheme` enforces `fixedParts` (raios X [40] invalid);
+  `optimizeSingleBlock` guards the length; 28/10 description no longer
+  names a year. 140 tests.
+

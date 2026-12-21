@@ -7,6 +7,7 @@ export {
   dayOfWeek,
   diffDays,
   eachDay,
+  splitRange,
   toISO,
   toUTC,
 } from "./calendar/date";

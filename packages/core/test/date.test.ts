@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, dayOfWeek, diffDays, eachDay } from "../src/calendar/date";
+import { addDays, dayOfWeek, diffDays, eachDay, splitRange } from "../src/calendar/date";
 
 describe("date utils", () => {
   it("knows day of week (0=Sun..6=Sat)", () => {
@@ -31,5 +31,13 @@ describe("date utils", () => {
 
   it("rejects malformed dates", () => {
     expect(() => addDays("2024-1-1", 1)).toThrow();
+  });
+
+  it("splits a range into consecutive near-equal slices", () => {
+    expect(splitRange("2027-01-01", "2027-12-31", 2)).toEqual([
+      ["2027-01-01", "2027-07-02"],
+      ["2027-07-03", "2027-12-31"],
+    ]);
+    expect(splitRange("2027-01-01", "2027-01-01", 2)).toEqual([]);
   });
 });

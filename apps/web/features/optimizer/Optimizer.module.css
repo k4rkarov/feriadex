@@ -31,9 +31,6 @@
   .weekWrap {
     flex-basis: 100%;
   }
-  .toggleWrap {
-    justify-content: flex-start;
-  }
   .h2 {
     justify-content: center;
     width: 100%;
@@ -148,12 +145,6 @@
 
 .toggle {
   font-weight: 600;
-}
-
-.toggleWrap {
-  display: flex;
-  align-items: center;
-  min-height: 2.4rem;
 }
 
 .hint {

@@ -75,7 +75,7 @@
 - [x] `done` R5.4 Removed the top-5 single-window list (`PlanView`).
 
 ## Epic E — Web app / MVP UI (P1) — v1 done (bar E4/E5)
-- [x] `done` E1. Input form: regime toggle, searchable state + city, working-week, custom period, banco de horas, available-days.
+- [x] `done` E1. Input form: regime selector (PJ | CLT | Servidor + vínculo), searchable state + city, working-week, custom period, banco de horas, available-days.
 - [x] `done` E2. Split picker: preset dropdown **+ custom editor with live CLT validation** (`SplitEditor`) → `solveSplit`. (fulfils C6)
 - [x] `done` E3. Result view: **visual calendar** (`CalendarView`) per block with color legend + Início/Retorno/Extras/Total.
 - [x] `done` E4. Shareable study via URL-encoded state (readable params, hydration-safe restore; `ini` keeps the chosen month per period; all params validated/bounded) + localStorage recents (up to 8, saved on share, click-to-reapply, removable, labelled "Cidade/UF").
@@ -101,7 +101,8 @@
       the booked block. Shareable-image export deferred (separate scope, not
       requested this round).
 - [ ] `todo` F3. Compare scenarios side by side (10 vs 15 days, split vs not).
-- [ ] `todo` F4. Profile presets (CLT, public servant, PJ).
+- [x] `done` F5. Servidor: bond estatutário | celetista; per-category entitlements (30 / 45 docentes / 60 magistratura-MP / 20+20 raios X per semester / 25 dias úteis MG) with ranked suggestions + "Montar o meu"; core `unit: "working"` and `splitRange`.
+- [x] `done` F4. Regime selector PJ | CLT | Servidor (Lei 8.112/1990 pack `SERVIDOR`); servants-only days off (`Holiday.audience`) shown only for Servidor; header law link per regime.
 
 ## Epic G — Internationalization (P3)
 - [ ] `wip`  G1. `packages/i18n`: minimal `t()` + pt-BR catalog **done**; next-intl locale routing (`/[locale]`), ICU, week-start per country **todo**.

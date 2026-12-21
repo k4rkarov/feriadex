@@ -24,6 +24,14 @@ describe("brNationalHolidays", () => {
     expect(byDate.get("2026-06-04")?.name).toBe("Corpus Christi");
   });
 
+  it("lists Dia do Servidor (28/10) as a servants-only facultativo", () => {
+    const d = y2026.find((h) => h.date === "2026-10-28");
+    expect(d).toMatchObject({ observance: "optional", audience: "servants" });
+    expect(d?.description).toMatch(/servidores públicos/);
+    // General days off carry no audience.
+    expect(y2026.filter((h) => h.audience).length).toBe(1);
+  });
+
   it("tags Good Friday official and Carnaval optional", () => {
     expect(byDate.get("2026-04-03")?.observance).toBe("official");
     expect(byDate.get("2026-02-17")?.observance).toBe("optional");
@@ -45,8 +53,8 @@ describe("brProvider", () => {
     const hs = brProvider.holidays(2026, 2027);
     expect(hs.some((h) => h.date.startsWith("2026-"))).toBe(true);
     expect(hs.some((h) => h.date.startsWith("2027-"))).toBe(true);
-    // 13 national entries per year (9 fixed official + Good Friday +
-    // Consciência Negra + 4 optional − Good Friday counted once) × 2 years.
+    // 14 national entries per year (9 fixed official + Good Friday +
+    // Consciência Negra + 5 optional − Good Friday counted once) × 2 years.
     expect(hs.length).toBe(brNationalHolidays(2026).length * 2);
   });
 });

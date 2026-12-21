@@ -4,9 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   addDays,
   ANY_DATE,
-  bestSplit,
   chooseExtraPlan,
   diffDays,
+  splitRange,
   type ExtraTarget,
   type WorkingWeek,
 } from "@feriadex/core";
@@ -16,7 +16,6 @@ import {
   BR_STATES,
   type BrCity,
 } from "@feriadex/holidays";
-import { CLT, PJ } from "@feriadex/policies";
 import { t } from "@feriadex/i18n";
 import {
   bancoPlacement,
@@ -45,9 +44,19 @@ import {
 } from "../../lib/customHolidays";
 import { holidayReportUrl } from "../../lib/report";
 import { MAX_RANGE_DAYS } from "../../lib/limits";
+import {
+  DEFAULT_REGIME,
+  POLICY_OF,
+  REGIME_GROUPS,
+  SERVANT_BONDS,
+  groupOf,
+  isServant,
+  type Regime,
+} from "../../lib/regime";
+import { setCurrentRegime } from "../../lib/regimeStore";
 import { loadRecents, removeRecent, saveRecent, type RecentStudy } from "../../lib/recents";
 import { InfoTip } from "../../components/InfoTip";
-import { Toggle } from "../../components/Toggle";
+import { Segmented } from "../../components/Segmented";
 import { SearchSelect } from "../../components/SearchSelect";
 import { DateField } from "../../components/DateField";
 import { WorkingWeekPicker } from "./WorkingWeekPicker";
@@ -66,8 +75,11 @@ export function Optimizer() {
   const [week, setWeek] = useState<WorkingWeek>(DEFAULT_WEEK);
   const [from, setFrom] = useState(todayISO());
   const [to, setTo] = useState(addDays(plusYearsISO(todayISO(), 1), -1));
-  const [followClt, setFollowClt] = useState(true);
+  const [regime, setRegime] = useState<Regime>(DEFAULT_REGIME);
   const [excluded, setExcluded] = useState<ReadonlySet<string>>(new Set());
+  // Days that start unchecked (servants-only days for a celetista) and the
+  // user turned on.
+  const [optIn, setOptIn] = useState<ReadonlySet<string>>(new Set());
   const [sets, setSets] = useState<HolidaySets | null>(null);
   const [config, setConfig] = useState<SplitConfig | null>(null);
   const [copied, setCopied] = useState(false);
@@ -96,11 +108,12 @@ export function Optimizer() {
   const applyStudy = (p: Partial<Study>) => {
     if (p.uf !== undefined) setUf(p.uf);
     if (p.city !== undefined) setCityIbge(p.city);
-    if (p.clt !== undefined) setFollowClt(p.clt);
+    if (p.regime !== undefined) setRegime(p.regime);
     if (p.week) setWeek(p.week);
     if (p.from) setFrom(p.from);
     if (p.to) setTo(p.to);
     if (p.excluded) setExcluded(new Set(p.excluded));
+    setOptIn(new Set(p.optIn ?? []));
     if (p.custom?.length) updateCustom((prev) => mergeCustom(prev, p.custom!));
     appliedDiv.current = false;
     setWantDiv(p.div ?? null);
@@ -112,7 +125,8 @@ export function Optimizer() {
       periods: p.div?.length,
       banco: p.banco,
       bancoSettings: { mode: p.bancoMode, rule: p.bancoRule },
-      blocks: p.clt === false ? p.div : undefined,
+      blocks: p.regime === "pj" || p.ownBlocks ? p.div : undefined,
+      entitlement: p.entitlement,
     });
   };
 
@@ -125,7 +139,10 @@ export function Optimizer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const policy = followClt ? CLT : PJ;
+  // Split rules: the picked "Dias disponíveis" option's, else the regime's.
+  const policy = config?.policy ?? POLICY_OF[regime];
+  // The header shows the law of the picked regime.
+  useEffect(() => setCurrentRegime(regime), [regime]);
 
   // Load the city list when the state changes (keeps a restored city on mount;
   // the city is reset in the state selector's onChange, not here).
@@ -153,13 +170,19 @@ export function Optimizer() {
       return;
     }
     let live = true;
-    loadHolidays(uf, cityIbge, from, to).then((res) => {
+    loadHolidays(
+      uf,
+      cityIbge,
+      from,
+      to,
+      regime === "fp" ? "statutory" : regime === "fpc" ? "celetista" : undefined,
+    ).then((res) => {
       if (live) setSets(res);
     });
     return () => {
       live = false;
     };
-  }, [uf, cityIbge, from, to, rangeError]);
+  }, [uf, cityIbge, from, to, rangeError, regime]);
 
   // Official sets + the user's own holidays for the window.
   const customDates = useMemo(() => expandCustom(custom, from, to), [custom, from, to]);
@@ -167,6 +190,61 @@ export function Optimizer() {
     () => (sets ? { ...sets, custom: customDates } : null),
     [sets, customDates],
   );
+
+  // A celetista servant sees the servants-only days unchecked: they count
+  // only if the user turns them on (`optIn`).
+  // (A date that is also a general holiday — municipal, "Meus feriados"… —
+  // stays on: the check is per date.)
+  const offByDefault = useMemo(() => {
+    if (regime !== "fpc" || !allSets) return new Set<string>();
+    const general = new Set(
+      [
+        ...allSets.national,
+        ...allSets.regional,
+        ...allSets.municipal,
+        ...allSets.facultative,
+        ...allSets.custom,
+      ]
+        .filter((h) => h.audience !== "servants")
+        .map((h) => h.date),
+    );
+    return new Set(
+      allSets.facultative
+        .filter((h) => h.audience === "servants" && !general.has(h.date))
+        .map((h) => h.date),
+    );
+  }, [allSets, regime]);
+  const effExcluded = useMemo(() => {
+    if (!offByDefault.size) return excluded;
+    const next = new Set(excluded);
+    for (const d of offByDefault) if (!optIn.has(d)) next.add(d);
+    return next;
+  }, [excluded, offByDefault, optIn]);
+  const toggleDates = (dates: string[], include: boolean) => {
+    const def = dates.filter((d) => offByDefault.has(d));
+    // Off-by-default dates are decided by `optIn` only, but may still sit in
+    // `excluded` from another regime (unchecked as estatutário): clear them
+    // when turning them on.
+    const rest = include ? dates : dates.filter((d) => !offByDefault.has(d));
+    if (def.length)
+      setOptIn((prev) => {
+        const next = new Set(prev);
+        for (const d of def) {
+          if (include) next.add(d);
+          else next.delete(d);
+        }
+        return next;
+      });
+    if (rest.length)
+      setExcluded((prev) => {
+        const next = new Set(prev);
+        for (const d of rest) {
+          if (include) next.delete(d);
+          else next.add(d);
+        }
+        return next;
+      });
+  };
 
   const lists = sets
     ? holidayLists(
@@ -180,26 +258,18 @@ export function Optimizer() {
   // Valid split schemes (ranked), for the current inputs.
   const schemeData = useMemo(() => {
     if (!config || !allSets) return null;
-    const calendar = buildCalendar(week, allSets, excluded);
+    const calendar = buildCalendar(week, allSets, effExcluded);
     const allowStart = policy.vacationStartAllowed;
-    const isPJ = policy.minMainBlockDays <= 1;
     const extra = bancoPlacement(config, from, to);
 
     let schemes: Scheme[];
     if (config.customParts) {
       schemes = [{ parts: config.customParts, isRH: false, maxRest: 0 }];
-    } else if (isPJ) {
-      const b = bestSplit(
-        calendar,
-        config.availableDays,
-        config.periods,
-        from,
-        to,
-        policy,
-        { allowStart, extra },
-      );
-      schemes = b ? [{ parts: b.scheme.parts, isRH: false, maxRest: 0 }] : [];
+    } else if (policy.fixedParts) {
+      schemes = [{ parts: [...policy.fixedParts], isRH: false, maxRest: 0 }];
     } else {
+      // Suggestions skip tiny blocks when the law has no minimum (servidor).
+      const sugMin = policy.suggestMinBlockDays ?? 0;
       const rh = policy.presets
         .filter((p) => p.totalDays === config.availableDays)
         .map((p) => p.parts);
@@ -208,31 +278,52 @@ export function Optimizer() {
         config.availableDays,
         config.periods,
         extra,
-        policy.minMainBlockDays,
-        policy.minOtherBlockDays,
+        Math.max(policy.minMainBlockDays, sugMin),
+        Math.max(policy.minOtherBlockDays, sugMin),
         from,
         to,
         allowStart,
         rh,
+        policy.countsWorkingDays,
       );
     }
-    return schemes.length ? { schemes, cal: calendar, allowStart, extra } : null;
-  }, [config, allSets, week, policy, from, to, excluded]);
+    // One block per slice of the window (raios X: one per semester).
+    const ranges = policy.blockPerSlice
+      ? splitRange(from, to, schemes[0]?.parts.length ?? 1)
+      : undefined;
+    const workingDays = Boolean(policy.countsWorkingDays);
+    return schemes.length
+      ? { schemes, cal: calendar, allowStart, extra, ranges, workingDays }
+      : null;
+  }, [config, allSets, week, policy, from, to, effExcluded]);
 
   const [schemeIdx, setSchemeIdx] = useState(0);
+  // The scheme list last shown: the selection resets only when it changes
+  // (a recompute with the same ranked list keeps the user's / restored pick).
+  const shownSchemes = useRef("");
   useEffect(() => {
-    if (!schemeData) return;
-    // On each restore (URL or a recent), select the scheme matching its `div`.
-    if (!appliedDiv.current && followClt && wantDiv?.length) {
-      appliedDiv.current = true;
-      const key = [...wantDiv].sort((a, b) => a - b).join(",");
-      const i = schemeData.schemes.findIndex(
-        (sc) => [...sc.parts].sort((a, b) => a - b).join(",") === key,
-      );
-      setSchemeIdx(i >= 0 ? i : 0);
-    } else {
-      setSchemeIdx(0);
+    if (!schemeData || !config) return;
+    const listKey = schemeData.schemes.map((sc) => sc.parts.join("+")).join("|");
+    const changed = listKey !== shownSchemes.current;
+    shownSchemes.current = listKey;
+    // On each restore (URL or a recent), select the scheme matching its `div`
+    // — once the restored split settings have reached `config` (SplitEditor
+    // re-seeds a render later; matching earlier would test the old schemes).
+    if (!appliedDiv.current && wantDiv?.length) {
+      const total = wantDiv.reduce((a, b) => a + b, 0);
+      if (config.customParts) {
+        appliedDiv.current = true;
+      } else if (config.periods === wantDiv.length && config.availableDays === total) {
+        appliedDiv.current = true;
+        const key = [...wantDiv].sort((a, b) => a - b).join(",");
+        const i = schemeData.schemes.findIndex(
+          (sc) => [...sc.parts].sort((a, b) => a - b).join(",") === key,
+        );
+        setSchemeIdx(i >= 0 ? i : 0);
+        return;
+      }
     }
+    if (changed) setSchemeIdx(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [schemeData]);
 
@@ -242,7 +333,15 @@ export function Optimizer() {
     if (!schemeData || !config) return null;
     const sc = schemeData.schemes[Math.min(schemeIdx, schemeData.schemes.length - 1)];
     if (!sc) return null;
-    const base = computePeriods(schemeData.cal, sc.parts, from, to, schemeData.allowStart);
+    const base = computePeriods(
+      schemeData.cal,
+      sc.parts,
+      from,
+      to,
+      schemeData.allowStart,
+      schemeData.ranges,
+      schemeData.workingDays,
+    );
     if (base.some((p) => p.options.length === 0)) return null;
     const banco = schemeData.extra
       ? computeBancoOptions(schemeData.cal, base, schemeData.extra, from, to)
@@ -307,7 +406,7 @@ export function Optimizer() {
     const study: Study = {
       uf,
       city: cityIbge,
-      clt: followClt,
+      regime,
       availableDays: config?.availableDays ?? 30,
       div: config?.customParts ?? cur?.parts ?? [],
       banco: config?.banco ?? 0,
@@ -318,6 +417,9 @@ export function Optimizer() {
       to,
       week,
       excluded: [...excluded],
+      optIn: [...optIn].filter((d) => offByDefault.has(d)),
+      entitlement: config?.entitlement ?? undefined,
+      ownBlocks: regime !== "pj" && config?.customParts != null,
       picks,
       custom,
     };
@@ -342,17 +444,38 @@ export function Optimizer() {
       <div className={s.controls}>
         <div className={s.field}>
           <span>
-            {t("form.followClt")}
-            <InfoTip text={t("form.followClt.info")} />
+            {t("form.regime")}
+            <InfoTip text={t("form.regime.info")} />
           </span>
-          <div className={s.toggleWrap}>
-            <Toggle
-              checked={followClt}
-              onChange={setFollowClt}
-              label={t("form.followClt")}
+          <Segmented
+            value={groupOf(regime)}
+            // Re-clicking "Servidor" keeps the picked bond (celetista).
+            onChange={(g) => {
+              if (g !== groupOf(regime)) setRegime(g);
+            }}
+            label={t("form.regime")}
+            options={REGIME_GROUPS.map((r) => ({
+              value: r,
+              label: t(`regime.${r}`),
+              title: t(`regime.hint.${r}`),
+            }))}
+          />
+        </div>
+
+        {isServant(regime) && (
+          <div className={s.field}>
+            <span>
+              {t("regime.bond")}
+              <InfoTip text={t("regime.bond.info")} />
+            </span>
+            <Segmented
+              value={regime as (typeof SERVANT_BONDS)[number]}
+              onChange={setRegime}
+              label={t("regime.bond")}
+              options={SERVANT_BONDS.map((b) => ({ value: b, label: t(`regime.bond.${b}`) }))}
             />
           </div>
-        </div>
+        )}
 
         <div className={s.field}>
           <span>
@@ -367,7 +490,9 @@ export function Optimizer() {
             }}
             options={[
               { value: "", label: t("form.stateNone") },
-              ...BR_STATES.map((st) => ({ value: st.uf, label: st.name })),
+              ...[...BR_STATES]
+                .sort((a, b) => a.uf.localeCompare(b.uf))
+                .map((st) => ({ value: st.uf, label: `${st.uf} | ${st.name}` })),
             ]}
           />
         </div>
@@ -391,15 +516,8 @@ export function Optimizer() {
       {lists && (
         <HolidayCounter
           lists={lists}
-          excluded={excluded}
-          onToggleDate={(date) =>
-            setExcluded((prev) => {
-              const next = new Set(prev);
-              if (next.has(date)) next.delete(date);
-              else next.add(date);
-              return next;
-            })
-          }
+          excluded={effExcluded}
+          onToggleDate={(date) => toggleDates([date], effExcluded.has(date))}
           custom={custom}
           customDefaultDate={from}
           onAddCustom={(h) => updateCustom((prev) => mergeCustom(prev, [h]))}
@@ -410,16 +528,7 @@ export function Optimizer() {
             [cities.find((c) => c.ibge === cityIbge)?.name, uf].filter(Boolean).join("/") ||
               t("form.stateNone"),
           )}
-          onToggleAll={(dates, include) =>
-            setExcluded((prev) => {
-              const next = new Set(prev);
-              for (const d of dates) {
-                if (include) next.delete(d);
-                else next.add(d);
-              }
-              return next;
-            })
-          }
+          onToggleAll={toggleDates}
         />
       )}
 
@@ -443,7 +552,7 @@ export function Optimizer() {
           <InfoTip text={t("split.heading.info")} />
         </h2>
         <SplitEditor
-          policy={policy}
+          regime={regime}
           onChange={setConfig}
           schemes={schemeData?.schemes ?? []}
           selectedScheme={
@@ -471,6 +580,7 @@ export function Optimizer() {
             names={holidayNames}
             from={from}
             to={to}
+            workingDays={schemeData.workingDays}
             onShare={copyLink}
             copied={copied}
             // Restored picks index the restored banco placement: wait for it.

@@ -17,7 +17,8 @@ export interface SolveOptions {
    * caller comparing many partitions (e.g. `bestSplit`, or ranking scheme
    * presets) avoid recomputing `optimizeSingleBlock` for a length that
    * recurs across partitions (very common — e.g. "5" appears in almost
-   * every CLT partition of 30 days). Callers own the Map's lifetime.
+   * every CLT partition of 30 days). Callers own the Map's lifetime, and must
+   * not share one Map across different `unit`s (keys are lengths only).
    */
   candidateCache?: Map<number, VacationWindow[]>;
   /**
@@ -28,6 +29,8 @@ export interface SolveOptions {
   extra?: ExtraPlacement;
   /** Like `candidateCache`, for the extra-day candidates (same extra config). */
   extraCache?: ExtraCache;
+  /** Block lengths are working days (dias úteis); see `OptimizeOptions.unit`. */
+  unit?: "calendar" | "working";
 }
 
 export interface ExtraPlacement extends ExtraDays {
@@ -60,8 +63,9 @@ function candidatesByRest(
   from: ISODate,
   to: ISODate,
   allowStart: SolveOptions["allowStart"],
+  unit?: SolveOptions["unit"],
 ): VacationWindow[] {
-  return optimizeSingleBlock(cal, { lengthDays, from, to, limit: Infinity, allowStart }).sort(
+  return optimizeSingleBlock(cal, { lengthDays, from, to, limit: Infinity, allowStart, unit }).sort(
     (a, b) => b.totalRestDays - a.totalRestDays || compareDate(a.startDate, b.startDate),
   );
 }
@@ -99,7 +103,7 @@ export function solveSplit(
   const perBlock = parts.map((len) => {
     let list = cache?.get(len);
     if (!list) {
-      list = candidatesByRest(cal, len, from, to, opts.allowStart);
+      list = candidatesByRest(cal, len, from, to, opts.allowStart, opts.unit);
       cache?.set(len, list);
     }
     return list;

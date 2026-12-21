@@ -1,6 +1,7 @@
 import type { DateRule, ExtraMode, ExtraTarget, WorkingWeek } from "@feriadex/core";
 import { BR_STATES } from "@feriadex/holidays";
 import { isISODate } from "./brDate";
+import { isRegime, type Regime } from "./regime";
 import { decodeCustom, encodeCustom, type CustomHoliday } from "./customHolidays";
 import {
   MAX_AVAILABLE_DAYS,
@@ -13,7 +14,7 @@ import {
 export interface Study {
   uf: string;
   city: number | null;
-  clt: boolean;
+  regime: Regime;
   availableDays: number;
   div: number[]; // selected block sizes, e.g. [14, 11, 5]
   banco: number;
@@ -25,6 +26,12 @@ export interface Study {
   to: string;
   week: WorkingWeek;
   excluded: string[]; // holiday dates the user unchecked
+  /** Off-by-default dates the user checked (servants-only days, celetista). */
+  optIn?: string[];
+  /** "Dias disponíveis" menu id when it isn't implied by the days (e.g. "doc"). */
+  entitlement?: string;
+  /** Blocks built by hand ("Montar o meu") instead of a suggestion. */
+  ownBlocks?: boolean;
   picks: string[]; // start date of the window chosen in each period
   custom: CustomHoliday[]; // "Meus feriados"
 }
@@ -53,7 +60,7 @@ export function encodeStudy(s: Study): string {
   const p = new URLSearchParams();
   if (s.uf) p.set("uf", s.uf);
   if (s.city != null) p.set("city", String(s.city));
-  p.set("clt", s.clt ? "1" : "0");
+  p.set("reg", s.regime);
   p.set("dias", String(s.availableDays));
   if (s.div.length) p.set("div", s.div.join("-"));
   if (s.banco) {
@@ -68,6 +75,9 @@ export function encodeStudy(s: Study): string {
   p.set("ate", s.to);
   p.set("sem", weekToStr(s.week));
   if (s.excluded.length) p.set("exc", s.excluded.join(","));
+  if (s.optIn?.length) p.set("inc", s.optIn.join(","));
+  if (s.entitlement && /^[a-z]{2,5}$/.test(s.entitlement)) p.set("cat", s.entitlement);
+  if (s.ownBlocks) p.set("mb", "1");
   if (s.picks?.length) p.set("ini", s.picks.join(","));
   if (s.custom?.length) p.set("meus", encodeCustom(s.custom));
   return p.toString();
@@ -95,7 +105,10 @@ export function parseStudy(qs: string): Partial<Study> {
     if (uf === "" || UFS.has(uf)) out.uf = uf;
   }
   if (p.has("city")) out.city = intIn(p.get("city"), 1, 9_999_999) ?? null;
-  if (p.has("clt")) out.clt = p.get("clt") === "1";
+  const reg = p.get("reg");
+  if (isRegime(reg)) out.regime = reg;
+  // Links from before the 3-way selector: clt=1 (CLT) / clt=0 (PJ).
+  else if (p.has("clt")) out.regime = p.get("clt") === "1" ? "clt" : "pj";
   if (p.has("dias")) out.availableDays = intIn(p.get("dias"), 1, MAX_AVAILABLE_DAYS);
   if (p.has("div")) {
     const div = p.get("div")!.split("-").map((n) => intIn(n, 1, MAX_AVAILABLE_DAYS));
@@ -119,6 +132,11 @@ export function parseStudy(qs: string): Partial<Study> {
   if (p.has("sem")) out.week = strToWeek(p.get("sem")!);
   if (p.has("exc"))
     out.excluded = p.get("exc")!.split(",").filter(isISODate).slice(0, MAX_EXCLUDED);
+  if (p.has("inc"))
+    out.optIn = p.get("inc")!.split(",").filter(isISODate).slice(0, MAX_EXCLUDED);
+  const cat = p.get("cat");
+  if (cat && /^[a-z]{2,5}$/.test(cat)) out.entitlement = cat;
+  if (p.get("mb") === "1") out.ownBlocks = true;
   if (p.has("ini")) {
     const picks = p.get("ini")!.split(",");
     // +1: banco days placed as a block of their own are an extra period.

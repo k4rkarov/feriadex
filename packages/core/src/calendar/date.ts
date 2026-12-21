@@ -57,3 +57,24 @@ export function eachDay(from: ISODate, to: ISODate): ISODate[] {
   for (let d = from; compareDate(d, to) <= 0; d = addDays(d, 1)) out.push(d);
   return out;
 }
+
+/**
+ * Split `[from, to]` into `n` consecutive slices of near-equal length (the
+ * earlier slices get the extra day). E.g. a 1-year search window → 2
+ * semesters, for regimes that require one block per semester.
+ */
+export function splitRange(from: ISODate, to: ISODate, n: number): [ISODate, ISODate][] {
+  const span = diffDays(to, from) + 1;
+  if (n < 1 || span < n) return [];
+  const base = Math.floor(span / n);
+  const rem = span % n;
+  const out: [ISODate, ISODate][] = [];
+  let start = from;
+  for (let i = 0; i < n; i++) {
+    const len = base + (i < rem ? 1 : 0);
+    const end = addDays(start, len - 1);
+    out.push([start, end]);
+    start = addDays(end, 1);
+  }
+  return out;
+}

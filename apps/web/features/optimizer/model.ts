@@ -24,6 +24,7 @@ import {
   brNationalHolidays,
   brStateHolidays,
 } from "@feriadex/holidays";
+import type { LaborPolicy } from "@feriadex/policies";
 import { asset } from "../../lib/asset";
 
 /** Mon–Fri default working week (index 0 = Sunday). */
@@ -64,7 +65,11 @@ export interface HolidaySets {
 export interface SplitConfig {
   availableDays: number;
   periods: number;
-  /** Explicit block sizes (PJ custom only). Null → app generates schemes. */
+  /** Split rules for the picked "Dias disponíveis" option (or the regime's). */
+  policy: LaborPolicy;
+  /** Picked "Dias disponíveis" menu id (null when typed freely, PJ). */
+  entitlement: string | null;
+  /** Explicit block sizes ("monte o seu"). Null → app generates schemes. */
   customParts: number[] | null;
   /** Banco de horas: extra (non-vacation) days off. */
   banco: number;
@@ -123,6 +128,8 @@ export function buildSchemes(
   to: string,
   allowStart: ((startDate: string, cal: Calendar) => boolean) | undefined,
   rhPresets: number[][],
+  /** Block lengths are working days (dias úteis). */
+  workingDays = false,
 ): Scheme[] {
   const partitions = partitionsInto(availableDays, periods, minOther).filter(
     (p) => Math.max(...p) >= minMain,
@@ -144,6 +151,7 @@ export function buildSchemes(
           candidateCache,
           extra,
           extraCache,
+          unit: workingDays ? "working" : "calendar",
         }).totalRestDays;
       } catch {
         // No non-overlapping placement fits this partition in the window —
@@ -163,22 +171,44 @@ export async function loadHolidays(
   cityIbge: number | null,
   from: string,
   to: string,
+  /**
+   * Civil-servant bond: include servants-only days off. `statutory`: a state
+   * servants-only day replaces a national facultativo on the same date (more
+   * specific); `celetista`: the general national one wins (the servants-only
+   * days start unchecked for a celetista).
+   */
+  servant?: "statutory" | "celetista",
 ): Promise<HolidaySets> {
   const fy = Number(from.slice(0, 4));
   const ty = Number(to.slice(0, 4));
   const national: Holiday[] = [];
   const facultative: Holiday[] = [];
   const regional: Holiday[] = [];
+  // Servants-only days off exist only for the civil-servant regime.
+  const forUser = (h: Holiday) => servant != null || h.audience !== "servants";
   for (let y = fy; y <= ty; y++) {
-    for (const h of brNationalHolidays(y)) {
-      (h.observance === "optional" ? facultative : national).push(h);
+    const stateOptional: Holiday[] = [];
+    // Optional state days (servants-only) aren't general days off: list them
+    // with the facultativos so the user decides.
+    for (const h of brStateHolidays(uf, y).filter(forUser)) {
+      (h.observance === "optional" ? stateOptional : regional).push(h);
     }
-    // Servants-only state holidays aren't general days off: list them with
-    // the facultativos so the user decides.
-    for (const h of brStateHolidays(uf, y)) {
-      (h.observance === "optional" ? facultative : regional).push(h);
+    // One facultativo per date (e.g. GO Carnaval / Dia do Servidor exist at
+    // both levels): see `servant` for which one wins.
+    const nat = brNationalHolidays(y).filter(forUser);
+    for (const h of nat) if (h.observance !== "optional") national.push(h);
+    const natOpt = nat.filter((h) => h.observance === "optional");
+    const general = (h: Holiday) => h.audience !== "servants";
+    const winner = (st: Holiday, n: Holiday) =>
+      servant === "celetista" && general(n) && !general(st) ? n : st;
+    const byDate = new Map(natOpt.map((h) => [h.date, h]));
+    for (const st of stateOptional) {
+      const n = byDate.get(st.date);
+      byDate.set(st.date, n ? winner(st, n) : st);
     }
+    facultative.push(...byDate.values());
   }
+  facultative.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   const municipal =
     cityIbge != null
       ? await brMunicipalHolidays(uf, cityIbge, fy, ty, asset("/data/holidays"))
@@ -255,12 +285,18 @@ export function computePeriods(
   from: string,
   to: string,
   allowStart?: (startDate: string, cal: Calendar) => boolean,
+  /** Per-period search range (e.g. one semester each); default `[from, to]`. */
+  ranges?: readonly [string, string][],
+  /** Block lengths are working days (dias úteis). */
+  workingDays = false,
 ): PeriodOptions[] {
-  return parts.map((length) => {
+  return parts.map((length, i) => {
+    const [lo, hi] = ranges?.[i] ?? [from, to];
     const all = optimizeSingleBlock(cal, {
       lengthDays: length,
-      from,
-      to,
+      from: lo,
+      to: hi,
+      unit: workingDays ? "working" : "calendar",
       limit: Infinity,
       allowStart,
     });
