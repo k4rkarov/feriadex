@@ -1,9 +1,58 @@
-# Monetization Plan (ads) — deferred
+# Monetization — Pix donation (live) + ads plan (deferred)
 
-> To execute **after the product is ready** (usable, some content, custom
-> domain, privacy compliance). Ads on a thin/new site get rejected and earn
-> nothing without traffic. the reference app monetized with Google AdSense — same path
-> is viable here.
+> Ads are to be executed **after the site ranks** (usable, some content,
+> custom domain, privacy compliance, real traffic). Ads on a thin/new site
+> get rejected and earn nothing without traffic. the reference app monetized with
+> Google AdSense — same path is viable here.
+
+## Donations (Pix) — live since 2026-12-26 (BACKLOG J5)
+- **Why Pix:** the most used way to tip in Brazil; zero fee, no platform
+  account, everyone knows it. Buy Me a Coffee / Ko-fi don't take Pix.
+- **Key:** a random key ("chave aleatória") created only for this site, in
+  `apps/web/lib/donate.ts` — no CPF / e-mail / phone published.
+- **QR:** `apps/web/public/images/pix-qr.svg`, a static BR Code (EMV:
+  `br.gov.bcb.pix` + key, merchant `FERIADEX`, city `BRASIL`, txid `***`,
+  CRC16-CCITT) generated once with python `qrcode` and decoded back to
+  verify. **Regenerate it if the key changes.**
+- **UI:** "☕ Apoie o Feriadex" in the footer and "Curtiu? Me paga um café ☕"
+  in the result card (only when extras > 0) open `DonateDialog` (native
+  `<dialog>`; QR on a white frame for dark theme; "Copiar chave Pix"). No
+  page of its own (owner choice). No popup, no sticky banner.
+- **Privacy:** no third-party script → no consent needed. The payer always
+  sees the receiver's **full name**, bank and masked CPF (true for any Pix
+  key). Only an intermediary (LivePix, Apoia.se — fee per donation) or a
+  company account hides it; a MEI does not (its name is the owner's name +
+  CPF). Owner accepted the direct key. Privacy policy and terms have a
+  "Doações" section (what the receiver sees; voluntary; refunds via Pix's
+  own devolução, never a manual transfer — "Pix por engano" scam).
+- **Swap to an intermediary:** change the dialog to a link (keep the two
+  buttons); remove the QR and update the policy section.
+
+## Ads decision (2026-12-26) — wait until the site shows up on Google
+The owner wants ads in the empty left/right rails on desktop. Agreed to
+**wait**, for these reasons:
+- **No traffic yet.** The site barely appears on Google (BACKLOG K1/K2
+  open); with few visits, ads earn cents per month.
+- **Speed hurts ranking.** The AdSense script is heavy and worsens Core Web
+  Vitals (LCP/INP), which Google uses to rank — exactly during the phase
+  where we're trying to climb.
+- **Approval.** AdSense often rejects tool sites with little text and few
+  visits ("low-value content"). The FAQ and the "Melhores datas 2027" page
+  (K3) help pass review.
+- **Screen space.** Content is 896 px wide (`max-w-4xl`); a 160×600 side
+  unit only fits on screens ≥ ~1280 px. On phones, where most of the
+  audience is, rails don't show.
+
+**Already ready:** the LGPD consent banner has the `ads` category and only
+loads the script after "Aceitar" (J1). What's missing when it's time:
+`NEXT_PUBLIC_ADSENSE_CLIENT` + two fixed side slots (only ≥1280 px, size
+reserved so the page doesn't jump). AdSense Auto ads also has a "side
+rail" format, with less control over placement.
+
+**Order:** index and rank (K1–K3) → apply to AdSense once there's steady
+traffic (Search Console showing regular clicks) → turn on the rails (J3),
+then watch RPM and Core Web Vitals for 2–4 weeks (J4). Pix covers tips
+until then.
 
 ## Prerequisites (must exist before applying to any ad network)
 1. **Custom domain** (not `*.github.io`) with HTTPS.

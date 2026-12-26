@@ -5,12 +5,14 @@
 > Status: `todo` / `wip` / `done` / `dropped`. **(owner)** = needs the repo
 > owner (accounts, DNS, outreach); everything else can be done in code.
 
-## Now — open work in priority order (updated 2026-12-21)
+## Now — open work in priority order (updated 2026-12-26)
 
 Shipped this cycle (see the epics): regime selector PJ | CLT | Servidor
 with vínculo and per-category rules (F4, F5), servants-only holidays (D15
 follow-up), weekday-rule holidays (D20), privacy policy + terms + LGPD
-consent infra (J1), SEO quick pass (I5). Open, most valuable first:
+consent infra (J1), SEO quick pass (I5), Pix donation (J5), "Como funciona"
+vs FAQ cleanup (E8). Open, most
+valuable first:
 
 1. **K1 (owner)** Google Search Console + Bing Webmaster: verify the domain,
    submit the sitemap, request indexing. Nothing ranks before this.
@@ -28,7 +30,11 @@ consent infra (J1), SEO quick pass (I5). Open, most valuable first:
    PEC 38/2025 follow-up.
 9. **I7 (owner)** GitHub settings: Enforce HTTPS, `www` CNAME, Actions may
    open PRs (monthly holiday refresh).
-10. F3, E5, then monetization (J2–J4) and Epics G / H when wanted.
+10. F3, E5, then Epics G / H when wanted.
+
+**Ads (J2–J4) wait** until the site shows up on Google: see
+`docs/MONETIZATION.md` § "Ads decision (2026-12-26)" for the reasoning and
+the trigger to revisit.
 
 ## Epic A — Foundation (P0)
 - [x] `done` A1. Scaffold pnpm+Turborepo monorepo; `apps/web` + `packages/*`.
@@ -116,6 +122,7 @@ consent infra (J1), SEO quick pass (I5). Open, most valuable first:
 - [x] `done` E8. **Banco de horas placement**: "Junto às férias" (attach, fallback separate) / "Separado" + rule any date / specific month with "Ativar no período" radio; shared via `bm`/`bq`/`bp`.
 
 - [ ] `todo` E7. **Make `core` `bestAssignment` polynomial** (`bridge/overlap.ts`): equal-size periods defeat the branch-and-bound pruning (5 blocks ≈ 1s, 6 ≈ 11s, 7+ freezes). Symmetry-break equal-length periods or DP over the timeline; then raise `MAX_BLOCKS` in `apps/web/lib/limits.ts`.
+- [x] `done` E8 (2026-12-26). "Como funciona" popover overlapped the home FAQ (steps ≈ faq.q1, regime rules ≈ q3/q4, privacy ≈ q5). Keep the popover as quick help (4 steps + "Dúvidas? Veja as perguntas frequentes ↓" linking to the FAQ anchor) and let the FAQ own the rules and the privacy note. Keep the FAQ (SEO + FAQPage JSON-LD). Done: popover = tagline + steps + "Regras de cada regime e outras dúvidas: perguntas frequentes ↓" (`/#faq`, works from the legal pages; `HashScroll` re-aligns while the planner fills in); FAQ q3/q4/q5 absorbed the rules and privacy details; new q6 "O que são os dias extras de férias?" and q7 "Qual o melhor dia para tirar férias?" (K2 phrases).
 
 ## Epic F — Differentiator features (P2)
 - [x] `done` F1. Annual calendar efficiency heatmap, per period ("Ver mapa de
@@ -164,8 +171,9 @@ phrases.
 ## Epic J — Monetization (P3, deferred) — see docs/MONETIZATION.md
 - [x] `done` J1 (2026-12-21). `/politica-privacidade` and `/termos` (content in `packages/i18n/src/legal/pt-BR.ts`, rendered by `features/legal/LegalPage`); LGPD consent: `lib/consent.ts` (categories exist only when `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_ADSENSE_CLIENT` is set at build), `ConsentBanner` (accept = reject in prominence, "Personalizar"), footer "Preferências de privacidade", `ConsentGate` for scripts. No banner today (nothing optional loads).
 - [ ] `todo` J2. GA4 analytics: set `NEXT_PUBLIC_GA_ID`, load the gtag script inside `<ConsentGate category="analytics">`; update the privacy policy ("Cookies, estatísticas e anúncios") and bump `CONSENT_VERSION` if purposes change.
-- [ ] `todo` J3. Modular `Ads` component inside `<ConsentGate category="ads">` (`NEXT_PUBLIC_ADSENSE_CLIENT`); AdSense on the custom domain; same policy update.
+- [ ] `todo` J3 (deferred until after K1–K3, see MONETIZATION "Ads decision"). Modular `Ads` component inside `<ConsentGate category="ads">` (`NEXT_PUBLIC_ADSENSE_CLIENT`); AdSense on the custom domain; same policy update. Owner wants the empty left/right rails on desktop: two fixed 160×600 slots, only at ≥1280 px, size reserved (no CLS).
 - [ ] `todo` J4. Non-intrusive placements; monitor RPM + Core Web Vitals.
+- [x] `done` J5 (2026-12-26). Pix donation: "☕ Apoie o Feriadex" (footer) and "Curtiu? Me paga um café ☕" (result card, when extras > 0) open `DonateDialog` with a static BR Code QR (`public/images/pix-qr.svg`) + "Copiar chave Pix"; random key in `apps/web/lib/donate.ts` (regenerate the QR if it changes). No page of its own (owner choice), no third-party script. Privacy policy + terms got a "Doações" section; README "Apoie o projeto".
 
 ## Epic H — Persistence & scale (P3)
 - [ ] `todo` H1. Postgres for durable studies + custom/company policy presets.

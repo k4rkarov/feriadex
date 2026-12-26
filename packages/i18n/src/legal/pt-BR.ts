@@ -15,7 +15,7 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
-const UPDATED = "Última atualização: 21/12/2026";
+const UPDATED = "Última atualização: 26/12/2026";
 
 export const privacyPtBR: LegalDoc = {
   title: "Política de Privacidade",
@@ -57,6 +57,12 @@ export const privacyPtBR: LegalDoc = {
         "• Google Agenda: ao exportar, o Google abre com os dados do evento já preenchidos; o que acontece depois segue a política do Google. O arquivo .ics é gerado no seu aparelho.",
         "• Reportar um feriado: abre uma issue pública no GitHub, com a sua conta de lá.",
         "As fontes e os dados de feriados são servidos pelo próprio site.",
+      ],
+    },
+    {
+      title: "Doações por Pix",
+      body: [
+        "A doação é opcional e feita no aplicativo do seu banco; o site só mostra a chave Pix e o QR code, sem coletar nada. Como em qualquer Pix, quem recebe vê o nome de quem pagou, a instituição e parte do CPF, além da mensagem, se você escrever uma. Esses dados são usados apenas para identificar a doação e não são compartilhados.",
       ],
     },
     {
@@ -112,6 +118,12 @@ export const termsPtBR: LegalDoc = {
       title: "Uso",
       body: [
         "Use o site de boa-fé. Não tente sobrecarregá-lo, nem copiar a marca Feriadex para se passar por ele. O código-fonte está publicado em {repo}.",
+      ],
+    },
+    {
+      title: "Doações",
+      body: [
+        "Doações por Pix são voluntárias, não dão acesso a recursos extras nem a suporte prioritário e não criam vínculo. O Feriadex continua gratuito para todos. Se enviou por engano, abra uma issue em {issues} (sem dados pessoais) e a devolução é feita pela função de devolução do próprio Pix.",
       ],
     },
     {

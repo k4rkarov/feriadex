@@ -50,6 +50,9 @@ calculados ou vêm embutidos no site, e todo o cálculo roda no navegador.
   [termos de uso](https://feriadex.com/termos). Se um dia houver estatísticas
   ou anúncios, eles só carregam depois do consentimento (LGPD), com
   "Preferências de privacidade" no rodapé.
+- **Apoie com Pix:** "☕ Apoie o Feriadex" no rodapé (e "Curtiu? Me paga um
+  café" no resultado) abre o QR code e copia a chave. Veja
+  [Apoie o projeto](#apoie-o-projeto).
 - **Compartilhe** o estudo por link (guarda tudo, inclusive o mês escolhido em
   cada período), **exporte** para o Google Calendar ou `.ics`, e reabra os
   **estudos recentes** (salvos no navegador, com "Cidade/UF").
@@ -77,3 +80,11 @@ calculados ou vêm embutidos no site, e todo o cálculo roda no navegador.
     e as datas dependem de aprovação da chefia.
 
   Mapeamento em [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md).
+## Apoie o projeto
+
+O Feriadex é gratuito e sem cadastro. Se ele te ajudou a ganhar uns dias de
+folga, um Pix de qualquer valor ajuda a manter o projeto no ar ☕
+
+**Chave Pix (aleatória):** `9336bbbd-87ab-4cee-b479-bb6713cc7906`
+
+No site, o botão "☕ Apoie o Feriadex" (rodapé) mostra o QR code.

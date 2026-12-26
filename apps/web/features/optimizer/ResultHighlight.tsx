@@ -1,4 +1,5 @@
 import { t } from "@feriadex/i18n";
+import { DonateButton } from "../../components/DonateButton";
 import s from "./ResultHighlight.module.css";
 
 /**
@@ -44,6 +45,7 @@ export function ResultHighlight({
         )}
         {t("celebrate.sub.rest")} <strong>{restDays}</strong> {t("celebrate.sub.c")}
       </p>
+      {extras > 0 && <DonateButton className={s.donate} label={t("donate.nudge")} />}
     </div>
   );
 }

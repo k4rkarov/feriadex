@@ -158,3 +158,6 @@
   if/when Feriadex monetizes; affects privacy policy + consent (GDPR/LGPD).
   Consent infra and policy are ready (BACKLOG J1); when monetizing, the
   policy's "Cookies, estatísticas e anúncios" section must name the tools.
+  Partly decided 2026-12-26: Pix donations are live (J5); ads deferred
+  until the site ranks (MONETIZATION "Ads decision"). Open: when traffic
+  justifies applying to AdSense.

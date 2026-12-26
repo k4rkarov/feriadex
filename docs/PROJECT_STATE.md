@@ -20,7 +20,12 @@ Working app (`apps/web`):
   (`DateField`, always `DD/MM/AAAA`; native OS picker on touch).
 - **Look**: hero headline, Outfit font (`next/font`, self-hosted), blue accent +
   warm `--warm` orange, background = mesh-gradient glows + faint tiled vacation
-  doodles; header "Como funciona" popover (summary, 4 steps, rules per regime) + law link that follows the regime + theme toggle.
+  doodles; header "Como funciona" popover (summary, 4 steps, link to the home FAQ `#faq`; the FAQ owns the regime rules and privacy, 7 questions + FAQPage JSON-LD) + law link that follows the regime + theme toggle.
+- **Donation (Pix)**: "☕ Apoie o Feriadex" in the footer and "Curtiu? Me paga
+  um café" under the result headline open `DonateDialog` (native `<dialog>`,
+  `lib/donateStore.ts`): static QR (`public/images/pix-qr.svg`, BR Code for
+  the random key in `lib/donate.ts`, merchant FERIADEX) + "Copiar chave Pix".
+  No third-party script, so no consent needed.
 - **Holiday counter**, 4 levels — national / regional / municipal /
   **facultativo** — clickable to list dates; per-day checkboxes (+ "Todos" per
   category) to exclude days you'll work. The legal basis (law/decree) is

@@ -73,10 +73,15 @@
   font-weight: 700;
 }
 
-.note {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.8rem;
+.more {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.more:hover {
+  text-decoration: underline;
 }
 
 .list {

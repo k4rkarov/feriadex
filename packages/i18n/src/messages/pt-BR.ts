@@ -40,23 +40,38 @@ export const ptBR = {
     "Os feriados nacionais, os estaduais dos 27 estados e os municipais de todas as cidades do Brasil, além dos pontos facultativos (como Carnaval e Corpus Christi). Você pode desmarcar o dia em que vai trabalhar e adicionar suas próprias folgas.",
   "faq.q3": "Posso dividir as férias em mais de um período?",
   "faq.a3":
-    "Sim. Na CLT, em até 3 períodos, sendo um de pelo menos 14 dias e os outros de pelo menos 5, sem começar nos 2 dias antes de feriado ou folga. O Feriadex mostra todas as divisões válidas, ordenadas pelo maior descanso.",
+    "Sim. Na CLT, em até 3 períodos, sendo um de pelo menos 14 dias e os outros de pelo menos 5, sem começar nos 2 dias antes de feriado ou folga, e dá para vender até 10 dias (abono). O Feriadex mostra todas as divisões válidas, ordenadas pelo maior descanso.",
   "faq.q4": "Funciona para servidor público e PJ?",
   "faq.a4":
-    "Sim. Para servidor estatutário, segue a Lei 8.112 (e as regras de docentes, magistratura e MP, raios X e servidores de MG) e inclui as folgas só de servidor. Servidor celetista segue a CLT. PJ monta os períodos livremente.",
+    "Sim. Para servidor estatutário, segue a Lei 8.112: até 3 períodos, sem tamanho mínimo e sem venda de dias, com as categorias de docentes (45 dias), magistratura e MP (60), raios X (20 + 20) e servidores de MG (25 dias úteis), e inclui as folgas só de servidor, como o Dia do Servidor (28/10). Servidor celetista segue a CLT. PJ monta os períodos livremente, quantos e do tamanho que quiser.",
+  "faq.q6": "O que são os dias extras de férias?",
+  "faq.a6":
+    "São os dias de folga que você ganha sem gastar férias: fins de semana e feriados que ficam colados no seu período. Por exemplo, 30 dias de férias bem posicionados podem virar 46 dias de descanso, ou seja, 16 dias extras. É esse número que o Feriadex mostra como \"+N dias de folga de graça\".",
+  "faq.q7": "Qual o melhor dia para tirar férias?",
+  "faq.a7":
+    "Depende dos feriados do seu estado e da sua cidade. Em geral, rende mais quando as férias encostam em feriados e fins de semana, antes e depois do período. O Feriadex calcula a melhor data de início em cada mês do ano.",
   "faq.q5": "O Feriadex é gratuito? Meus dados ficam salvos?",
   "faq.a5":
-    "É gratuito e não precisa de cadastro. Tudo roda no seu navegador: nenhum dado das suas férias é enviado para servidores.",
+    "É gratuito e não precisa de cadastro. Tudo roda no seu navegador: nenhum dado das suas férias é enviado para servidores. As simulações recentes e os feriados que você cadastrar ficam salvos só no seu aparelho.",
   "how.stepsTitle": "Como usar",
   "how.step1": "Escolha o regime, o estado e a cidade: os feriados entram sozinhos.",
   "how.step2": "Nos contadores, desmarque o dia em que vai trabalhar ou adicione os seus em \"Meus feriados\".",
   "how.step3": "Informe os dias de férias, o banco de horas e em quantos períodos dividir.",
   "how.step4": "Escolha o melhor mês de cada período, compartilhe o link ou exporte para a agenda.",
-  "how.regimes": "Regras por regime:",
-  "how.privacy": "Tudo roda no seu navegador; nada é enviado a servidores.",
+  "how.faqLink": "Regras de cada regime e outras dúvidas: perguntas frequentes ↓",
   "common.close": "Fechar",
   "theme.toggle": "Alternar tema claro/escuro",
 
+  "donate.cta": "☕ Apoie o Feriadex",
+  "donate.nudge": "Curtiu? Me paga um café ☕",
+  "donate.title": "Apoie o Feriadex",
+  "donate.text":
+    "O Feriadex é gratuito e sem cadastro. Se ele te ajudou a ganhar uns dias de folga, um Pix de qualquer valor ajuda a manter o projeto no ar.",
+  "donate.qrAlt": "QR code Pix para doação ao Feriadex",
+  "donate.scan": "Escaneie com o app do seu banco ou copie a chave Pix:",
+  "donate.copy": "Copiar chave Pix",
+  "donate.copied": "Chave copiada!",
+  "donate.close": "Fechar",
   "footer.privacy": "Política de privacidade",
   "footer.rights": "Todos os direitos reservados.",
   "footer.by": "Desenvolvido por",

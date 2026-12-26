@@ -61,18 +61,24 @@
 feriadex/
 ├── apps/
 │   └── web/                     # Next.js static-export app (no server)
-│       ├── app/                 # layout, page, /politica-privacidade
+│       ├── app/                 # layout, page, /politica-privacidade, /termos,
+│       │                        #   sitemap, robots, manifest
 │       ├── components/          # shared: Header, Footer, Hero, HowItWorks,
-│       │                        #   ThemeToggle, Toggle, InfoTip, SearchSelect,
-│       │                        #   DateField, Background (+ .module.css each;
-│       │                        #   Background.doodles.svg colocated mask asset)
+│       │                        #   HomeInfo (FAQ), JsonLd, LawLink, Segmented,
+│       │                        #   ThemeToggle, InfoTip, SearchSelect, DateField,
+│       │                        #   ConsentBanner/Gate, PrivacyPrefsLink,
+│       │                        #   DonateDialog/Button (Pix), Background
+│       │                        #   (+ .module.css each; Background.doodles.svg
+│       │                        #   colocated mask asset)
+│       ├── features/legal/      # LegalPage (privacy + terms renderer)
 │       ├── features/optimizer/  # Optimizer, SplitEditor, SchemeTabs,
 │       │                        #   CalendarView, ResultHighlight, HolidayCounter,
 │       │                        #   HeatmapView, MonthGrid, RecentStudies,
 │       │                        #   WorkingWeekPicker, model.ts (+ CSS modules)
 │       ├── lib/                 # app-only helpers: share (URL ⇄ study), recents,
 │       │                        #   brDate, limits, fonts (next/font), calendarExport,
-│       │                        #   asset, site
+│       │                        #   asset, site, seo, regime(+Store), consent(+Store),
+│       │                        #   donate(+Store: Pix key, dialog state)
 │       └── styles/globals.css   # reset + design-token variables + color-scheme
 ├── packages/
 │   ├── core/                    # PURE engine (no I/O, no deps)

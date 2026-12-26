@@ -3,6 +3,7 @@ import { t } from "@feriadex/i18n";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { ConsentBanner } from "../components/ConsentBanner";
+import { DonateDialog } from "../components/DonateDialog";
 import { Background } from "../components/Background";
 import { asset } from "../lib/asset";
 import { SITE_URL } from "../lib/site";
@@ -65,6 +66,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </div>
+        <DonateDialog />
         <ConsentBanner />
       </body>
     </html>

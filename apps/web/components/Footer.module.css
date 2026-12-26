@@ -48,3 +48,17 @@
 .linkBtn:hover {
   text-decoration: underline;
 }
+
+.donate {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--warm);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.donate:hover {
+  text-decoration: underline;
+}

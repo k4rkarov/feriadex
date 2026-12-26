@@ -1019,3 +1019,32 @@ banco days may be used; (2) merge free banco days into a vacation period.
   fixed date), C10 (servidor abono / PEC), I7 (owner GitHub settings); D19
   status (SP next). I5 SEO work still uncommitted at this point.
 
+
+## Session — 2026-12-26 — Pix donation
+
+- Owner created a random Pix key just for the site (no CPF/e-mail/phone
+  published). `lib/donate.ts` holds the key; `public/images/pix-qr.svg` is a
+  static BR Code (merchant FERIADEX, city BRASIL, CRC16 checked, decoded back
+  with zxing) generated once with python `qrcode` — regenerate if the key
+  changes.
+- `DonateDialog` (native `<dialog>`: Esc, backdrop click, focus on "Copiar
+  chave Pix"), opened by `DonateButton` from the footer ("☕ Apoie o
+  Feriadex") and from the result card when extras > 0. QR on a white frame
+  for dark theme. README "Apoie o projeto".
+- No page of its own (owner preference). Note: a Pix payer always sees the
+  receiver's full name; only an intermediary (LivePix, Apoia.se) or a
+  company account hides it.
+- Docs: privacy policy + terms "Doações" sections (date 26/12/2026);
+  MONETIZATION now covers the live Pix setup and the **ads decision** (wait
+  until the site ranks: no traffic, AdSense script hurts Core Web Vitals,
+  approval needs content, rails only fit ≥1280 px); BACKLOG J5 done, J3
+  deferred with the side-rail plan, new E8 (trim "Como funciona" to steps +
+  FAQ link); G-L2 partly decided; ARCHITECTURE tree refreshed.
+- E8: "Como funciona" trimmed to tagline + 4 steps + link to `/#faq`
+  (`how.regimes` / `how.privacy` removed); the FAQ owns the rules: q3 adds
+  the 10-day abono, q4 the servant categories and Dia do Servidor, q5 local
+  storage; new q6 "dias extras de férias" and q7 "melhor dia para tirar
+  férias" (searched phrases, K2) — 7 questions in the FAQPage JSON-LD.
+  `components/HashScroll.tsx` keeps `#faq` in view while the planner
+  renders (the browser's initial jump landed too high). Checked in headless
+  Chrome from /termos and from the home.

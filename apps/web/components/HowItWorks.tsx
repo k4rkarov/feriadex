@@ -2,12 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { t } from "@feriadex/i18n";
-import { REGIME_GROUPS } from "../lib/regime";
+import { asset } from "../lib/asset";
 import s from "./HowItWorks.module.css";
 
 const STEPS = ["how.step1", "how.step2", "how.step3", "how.step4"] as const;
 
-/** Header button that opens a short explanation of what Feriadex does. */
+/**
+ * Header button with quick help: the tagline and the 4 steps. Rules per
+ * regime and privacy live only in the home FAQ (HomeInfo), linked here.
+ */
 export function HowItWorks() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -53,13 +56,9 @@ export function HowItWorks() {
                 <li key={k}>{t(k)}</li>
               ))}
             </ol>
-            <p className={s.heading}>{t("how.regimes")}</p>
-            <ul className={s.list}>
-              {REGIME_GROUPS.map((r) => (
-                <li key={r}>{t(`regime.hint.${r}`)}</li>
-              ))}
-            </ul>
-            <p className={s.note}>{t("how.privacy")}</p>
+            <a className={s.more} href={`${asset("/")}#faq`} onClick={() => setOpen(false)}>
+              {t("how.faqLink")}
+            </a>
           </div>
           <button
             type="button"

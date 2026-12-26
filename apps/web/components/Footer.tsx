@@ -1,12 +1,14 @@
 import { t } from "@feriadex/i18n";
 import { asset } from "../lib/asset";
 import { PrivacyPrefsLink } from "./PrivacyPrefsLink";
+import { DonateButton } from "./DonateButton";
 import s from "./Footer.module.css";
 
 export function Footer() {
   return (
     <footer className={s.footer}>
       <nav className={s.links} aria-label={t("footer.legal")}>
+        <DonateButton className={s.donate} label={t("donate.cta")} />
         <a className={s.link} href={asset("/politica-privacidade")}>
           {t("footer.privacy")}
         </a>

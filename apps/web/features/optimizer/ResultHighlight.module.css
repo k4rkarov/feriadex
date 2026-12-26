@@ -43,6 +43,22 @@
   color: var(--fg);
 }
 
+.donate {
+  margin-top: 0.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.donate:hover {
+  text-decoration: underline;
+}
+
 @keyframes pop {
   from {
     opacity: 0;
